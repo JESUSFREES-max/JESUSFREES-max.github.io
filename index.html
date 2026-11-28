@@ -188,7 +188,7 @@
       font-family: inherit; font-size: 13px; white-space: pre-wrap; margin: 8px 0;
     }
     /* Inspection Suite Styles */
-    .tab-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: thin; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+    .tab-strip { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; }
     .tab-btn {
       padding: 8px 12px; font-size: 12.5px; font-weight: 700; border-radius: 8px;
       flex: none; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f2439; white-space: nowrap; cursor: pointer;
@@ -587,7 +587,7 @@
             <div class="btn-row"><button type="button" data-copy="zelle" class="btn-navy" style="font-size:12px; padding:7px 10px;">Copy Zelle Email</button></div>
           </div>
           <div class="pay-card">
-            <div><span class="pay-badge" style="background:#003087;">PAYPAL / PAY IN 4</span><div style="font-size:13px; font-weight:800; margin-top:6px; overflow-wrap:anywhere;" id="dispPayPal">paypal.me/RedemptionMobileServ</div><div style="font-size:12px; color:#64748b;">PayPal, Credit, Debit, or Pay in 4</div></div>
+            <div><span class="pay-badge" style="background:#003087;">PAYPAL / PAY IN 4</span><div style="font-size:12px; font-weight:800; margin-top:6px; white-space:nowrap; letter-spacing:-0.2px;" id="dispPayPal">paypal.me/RedemptionMobileServ</div><div style="font-size:12px; color:#64748b;">PayPal, Credit, Debit, or Pay in 4</div></div>
             <div class="btn-row"><a id="linkPayPal" href="https://paypal.me/RedemptionMobileServ/150" target="_blank" rel="noopener" class="btn-navy" style="text-decoration:none; font-size:12px; padding:7px 10px;">Pay w/ PayPal</a></div>
           </div>
         </div>
@@ -791,7 +791,6 @@
             <label class="lbl">Vehicle Weight (Optional — Estimated From Your Selection Above)</label>
             <div class="flex-gap"><input id="buyWeight" type="number" min="0" step="50" value="3300" placeholder="e.g. 3000"><span style="font-size:12px; color:#64748b; white-space:nowrap;">= <span id="buyTons">0.00</span> tons</span></div>
             <div class="btn-row" style="margin-top:8px;">
-              <button type="button" class="amt-btn buy-wt" data-lbs="2600" style="padding:6px 10px; font-size:12px;">Compact ~2,600</button>
               <button type="button" class="amt-btn buy-wt" data-lbs="2600" style="padding:6px 10px; font-size:12px;">Compact ~2,600</button>
               <button type="button" class="amt-btn buy-wt" data-lbs="3300" style="padding:6px 10px; font-size:12px;">Sedan ~3,300</button>
               <button type="button" class="amt-btn buy-wt" data-lbs="4500" style="padding:6px 10px; font-size:12px;">SUV ~4,500</button>
