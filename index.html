@@ -314,7 +314,7 @@
       <div id="installHelp" class="hidden" style="flex-basis:100%; font-size:13px; line-height:1.6;"></div>
     </div>
     <section class="card">
-      <div class="card-head">1. Enter Your Vehicle (VIN Auto-Decode or Year / Make / Model)</div>
+      <div class="card-head">1. Enter Your Vehicle (VIN Auto-Decode or Type / Year / Make / Model)</div>
       <div class="card-body">
         <div class="grid-2" style="margin-bottom: 12px;">
           <div>
@@ -338,11 +338,13 @@
             </details>
           </div>
         </div>
-        <div class="grid-4">
-          <div><label class="lbl">Year</label><input id="vehYear" type="text" placeholder="2018"></div>
-          <div><label class="lbl">Make</label><input id="vehMake" type="text" placeholder="Toyota"></div>
-          <div><label class="lbl">Model</label><input id="vehModel" type="text" placeholder="Camry"></div>
-          <div><label class="lbl">Engine / Trim</label><input id="vehEngine" type="text" placeholder="2.5L 4-Cyl"></div>
+        <div class="grid-4" id="vehPickerGrid">
+          <div id="wrapVehType"><label class="lbl">Vehicle Type</label><select id="vehType"></select></div>
+          <div id="wrapVehYear" style="display:none;"><label class="lbl">Year</label><select id="vehYear"></select></div>
+          <div id="wrapVehMake" style="display:none;"><label class="lbl">Make</label><select id="vehMake"></select><input id="vehMakeOther" type="text" placeholder="Type make" style="display:none; margin-top:6px;"></div>
+          <div id="wrapVehModel" style="display:none;"><label class="lbl">Model</label><select id="vehModel"></select><input id="vehModelText" type="text" placeholder="Type model" style="display:none; margin-top:6px;"></div>
+          <div id="wrapVehTrim" style="display:none;"><label class="lbl">Trim</label><select id="vehTrim"></select></div>
+          <div id="wrapVehEngine" style="display:none;"><label class="lbl">Engine</label><select id="vehEngine"></select></div>
         </div>
       </div>
     </section>
@@ -1160,13 +1162,1210 @@
     var epnCampId = '5339257663';
     function ebayLink(q) { return 'https://rover.ebay.com/rover/1/711-53200-19255-0/1?campid=' + epnCampId + '&mpre=' + encodeURIComponent('https://www.ebay.com/sch/i.html?_nkw=' + q); }
 
-    function getVehicleLabel() {
-      var arr = [];
-      ['vehYear', 'vehMake', 'vehModel'].forEach(function(id) {
-        var v = document.getElementById(id).value.trim();
-        if (v) arr.push(v);
+    // ================= QUOTE VEHICLE PICKER (Parts Finder-style cascade) =================
+    // De, 2026-12-12: the quote form picks a vehicle the same way the Parts
+    // Finder does — Vehicle Type -> Year -> Make -> Model -> Trim -> Engine,
+    // auto-applying on every change (no "Next" buttons). A step renders ONLY
+    // when it applies: Trim appears only when the TRIMS table has 2+ options
+    // for the picked make+model+year range; Engine appears only when an
+    // ENGINE_LINEUPS entry (or the heavy-duty engine list) has 2+ options.
+    // No applicable step = no box at all, never an empty/disabled one.
+    // The trim/engine tables are seeded for high-volume models and grow
+    // over time (De, 2026-12-12: "with time").
+    // === QUOTE PICKER DATA ===
+    var QP_TYPES = ['Car', 'SUV / Crossover', 'Pickup Truck', 'Van / Minivan', 'Medium & Heavy-Duty Truck (Semi)', 'Machinery & Equipment', 'Generator', 'Trailer', 'Other Equipment'];
+    var QP_TYPE_CLASS = { 'Car': '1', 'SUV / Crossover': '1.15', 'Van / Minivan': '1.15', 'Pickup Truck': '1.3', 'Medium & Heavy-Duty Truck (Semi)': '1.3', 'Machinery & Equipment': '1.3', 'Generator': '1.3', 'Trailer': '1.3', 'Other Equipment': '1.3' };
+    var QP_CONSUMER_TYPES = { 'Car': true, 'SUV / Crossover': true, 'Pickup Truck': true, 'Van / Minivan': true };
+    var QP_HEAVY_TYPE = 'Medium & Heavy-Duty Truck (Semi)';
+    var QP_SEMI_MAKES = ['Freightliner', 'Kenworth', 'Peterbilt', 'International', 'Volvo Trucks', 'Mack', 'Western Star', 'Ford', 'Chevrolet', 'GMC', 'Ram', 'Hino', 'Isuzu'];
+    var QP_SEMI_ENGINES = ['Cummins X15', 'Cummins ISX15', 'Detroit DD15', 'Detroit DD13', 'PACCAR MX-13', 'Caterpillar C15', 'Volvo D13', 'Mack MP8', 'International A26', 'Other / Not Sure'];
+    var QP_MACH_MAKES = ['Caterpillar', 'John Deere', 'Kubota', 'Bobcat', 'Case IH', 'New Holland', 'Komatsu', 'Hitachi', 'JCB', 'Takeuchi', 'Yanmar'];
+    var QP_GEN_MAKES = ['Generac', 'Cummins', 'Kohler', 'Honda Power', 'Champion', 'Westinghouse', 'Predator', 'Yamaha', 'Briggs & Stratton'];
+    var QP_TRAILER_MAKES = ['Big Tex', 'PJ Trailers', 'Load Trail', 'Haulmark', 'Wells Cargo'];
+    var QP_MAKES_MODELS = {
+      "Toyota": [
+        "Camry",
+        "Corolla",
+        "Corolla Cross",
+        "Corolla Cross Hybrid",
+        "GR Corolla",
+        "GR86",
+        "GR Supra",
+        "Prius",
+        "RAV4",
+        "Tacoma",
+        "Tundra",
+        "Sequoia",
+        "Highlander",
+        "Grand Highlander",
+        "Grand Highlander Hybrid",
+        "Grand Highlander Hybrid MAX",
+        "Sienna",
+        "Avalon",
+        "Yaris",
+        "4Runner",
+        "C-HR",
+        "Venza",
+        "Crown",
+        "Crown Hybrid MAX",
+        "Crown Signia",
+        "Land Cruiser",
+        "bZ4X"
+      ],
+      "Honda": [
+        "Accord",
+        "Accord Hybrid",
+        "Civic",
+        "Civic Si",
+        "Civic Type R",
+        "CR-V",
+        "CR-V Hybrid",
+        "Pilot",
+        "Odyssey",
+        "Fit",
+        "HR-V",
+        "Ridgeline",
+        "Passport",
+        "Prologue"
+      ],
+      "Ford": [
+        "Mustang Mach-E",
+        "F-150 Lightning",
+        "F-150",
+        "F-250 Super Duty",
+        "F-350 Super Duty",
+        "F-450 Super Duty",
+        "F-550 Super Duty",
+        "Escape",
+        "Bronco",
+        "Bronco Sport",
+        "Maverick",
+        "Explorer",
+        "Expedition",
+        "Fusion",
+        "Taurus",
+        "Focus",
+        "Fiesta",
+        "Mustang",
+        "Edge",
+        "Ranger",
+        "Transit"
+      ],
+      "Chevrolet": [
+        "Corvette",
+        "Camaro",
+        "Bolt EV",
+        "Bolt EUV",
+        "Blazer EV",
+        "Silverado EV",
+        "Equinox EV",
+        "Express",
+        "Silverado 1500",
+        "Silverado 2500HD",
+        "Silverado 3500HD",
+        "Equinox",
+        "Malibu",
+        "Tahoe",
+        "Suburban",
+        "Traverse",
+        "Colorado",
+        "Impala",
+        "Cruze",
+        "Sonic",
+        "Trax",
+        "Blazer",
+        "Trailblazer",
+        "Monte Carlo"
+      ],
+      "GMC": [
+        "Hummer EV Pickup",
+        "Savana",
+        "Sierra 1500",
+        "Sierra 2500HD",
+        "Sierra 3500HD",
+        "Acadia",
+        "Yukon",
+        "Yukon XL",
+        "Canyon",
+        "Terrain"
+      ],
+      "Buick": [
+        "Encore",
+        "Envision",
+        "Encore GX",
+        "Envista",
+        "Enclave"
+      ],
+      "Ram": [
+        "1500",
+        "2500",
+        "3500",
+        "ProMaster"
+      ],
+      "Dodge": [
+        "Charger Daytona",
+        "Charger",
+        "Challenger",
+        "Durango",
+        "Dart",
+        "Grand Caravan",
+        "Hornet",
+        "Journey"
+      ],
+      "Jeep": [
+        "Wagoneer S",
+        "Wrangler",
+        "Grand Cherokee",
+        "Cherokee",
+        "Compass",
+        "Gladiator",
+        "Renegade",
+        "Wagoneer"
+      ],
+      "Nissan": [
+        "Altima",
+        "Sentra",
+        "Rogue",
+        "Kicks",
+        "Versa",
+        "Maxima",
+        "Frontier",
+        "Titan",
+        "Pathfinder",
+        "Z",
+        "Murano",
+        "Armada",
+        "Ariya",
+        "Leaf"
+      ],
+      "Subaru": [
+        "Outback",
+        "Forester",
+        "Crosstrek",
+        "Impreza",
+        "Legacy",
+        "Ascent",
+        "BRZ",
+        "WRX",
+        "Solterra"
+      ],
+      "Hyundai": [
+        "Kona Electric",
+        "Elantra",
+        "Sonata",
+        "Tucson",
+        "Santa Fe",
+        "Santa Cruz",
+        "Accent",
+        "Ioniq Hybrid",
+        "Ioniq 5",
+        "Ioniq 6",
+        "Palisade",
+        "Kona",
+        "Venue",
+        "Veloster",
+        "Ioniq 9"
+      ],
+      "Kia": [
+        "Rio",
+        "Stinger",
+        "Niro EV",
+        "Optima",
+        "Forte",
+        "Sorento",
+        "Sportage",
+        "Soul",
+        "Telluride",
+        "Seltos",
+        "K5",
+        "K4",
+        "Carnival",
+        "Niro",
+        "EV6",
+        "EV9"
+      ],
+      "Mazda": [
+        "Mazda3",
+        "Mazda6",
+        "CX-5",
+        "CX-9",
+        "CX-30",
+        "CX-50",
+        "CX-70",
+        "CX-90",
+        "MX-5 Miata"
+      ],
+      "Cadillac": [
+        "Lyriq",
+        "Escalade",
+        "XT5",
+        "XT6",
+        "XT4",
+        "CT4",
+        "CT5",
+        "Optiq",
+        "Vistiq",
+        "Escalade IQ"
+      ],
+      "Lincoln": [
+        "Navigator",
+        "Corsair",
+        "Nautilus",
+        "Aviator"
+      ],
+      "Volkswagen": [
+        "ID. Buzz",
+        "ID.4",
+        "Jetta",
+        "Passat",
+        "Tiguan",
+        "Taos",
+        "Atlas",
+        "Atlas Cross Sport",
+        "Golf",
+        "Golf GTI",
+        "Golf R"
+      ],
+      "BMW": [
+        "i4",
+        "iX",
+        "2 Series",
+        "2 Series Gran Coupe",
+        "3 Series",
+        "4 Series",
+        "5 Series",
+        "7 Series",
+        "X1",
+        "X2",
+        "X3",
+        "X3 M40i",
+        "X4",
+        "X4 M40i",
+        "X5",
+        "X6",
+        "X7",
+        "Z4 M40i",
+        "M240i",
+        "M340i",
+        "M440i",
+        "M440i Gran Coupe",
+        "X7 M60i",
+        "X5 M60i",
+        "X6 M60i",
+        "i5",
+        "i7"
+      ],
+      "Mercedes-Benz": [
+        "EQS SUV",
+        "EQE SUV",
+        "G-Class",
+        "EQB",
+        "A-Class",
+        "C-Class",
+        "E-Class",
+        "S-Class",
+        "GLC",
+        "GLA",
+        "GLB",
+        "GLE",
+        "GLS",
+        "CLA",
+        "CLA 35 AMG",
+        "A 35 AMG",
+        "GLB 35 AMG",
+        "GLA 35 AMG",
+        "GLC 43 AMG",
+        "GLC 63 AMG",
+        "GLE 63 AMG",
+        "GLS 63 AMG",
+        "C 43 AMG",
+        "GLE 53 AMG",
+        "EQS",
+        "EQE"
+      ],
+      "Lexus": [
+        "LC 500",
+        "RC",
+        "ES",
+        "RX",
+        "RX 350",
+        "RX 350h",
+        "RX 450h",
+        "RX 500h",
+        "IS",
+        "IS 500",
+        "GS",
+        "LS",
+        "LX 600",
+        "TX 350",
+        "TX 500h",
+        "GX 460",
+        "GX 550",
+        "NX 350",
+        "NX 250",
+        "NX 350h",
+        "CT 200h",
+        "RZ",
+        "UX 300h"
+      ],
+      "Acura": [
+        "ADX",
+        "Integra",
+        "Integra Type S",
+        "TLX",
+        "RDX",
+        "MDX",
+        "ILX",
+        "ZDX"
+      ],
+      "Infiniti": [
+        "Q50",
+        "Q60",
+        "QX50",
+        "QX55",
+        "QX60",
+        "QX80"
+      ],
+      "Audi": [
+        "Q6 e-tron",
+        "A6 e-tron",
+        "e-tron GT",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "Q3",
+        "Q5",
+        "Q7",
+        "Q8",
+        "S3",
+        "S4",
+        "S5",
+        "SQ5",
+        "SQ7",
+        "SQ8",
+        "RS Q8",
+        "RS 6 Avant",
+        "Q4 e-tron",
+        "Q8 e-tron"
+      ],
+      "Chrysler": [
+        "Pacifica"
+      ],
+      "Volvo": [
+        "C40 Recharge",
+        "EX40",
+        "XC60",
+        "XC90",
+        "XC40",
+        "S60",
+        "V60",
+        "S90",
+        "V90",
+        "EX30",
+        "EX90"
+      ],
+      "Mitsubishi": [
+        "Outlander",
+        "Outlander PHEV",
+        "Eclipse Cross",
+        "Mirage"
+      ],
+      "Genesis": [
+        "Electrified GV70",
+        "Electrified G80",
+        "G70",
+        "G80",
+        "G90",
+        "GV60",
+        "GV70",
+        "GV80"
+      ],
+      "Porsche": [
+        "Macan EV",
+        "Macan",
+        "Cayenne",
+        "Panamera",
+        "Taycan",
+        "911"
+      ],
+      "Tesla": [
+        "Model 3",
+        "Model Y",
+        "Model S",
+        "Model X",
+        "Cybertruck"
+      ],
+      "Land Rover": [
+        "Discovery Sport",
+        "Range Rover Evoque",
+        "Range Rover Velar",
+        "Defender",
+        "Range Rover Sport",
+        "Range Rover",
+        "Discovery"
+      ],
+      "Alfa Romeo": [
+        "Giulia",
+        "Stelvio",
+        "Tonale"
+      ],
+      "MINI": [
+        "Countryman SE",
+        "Cooper Hardtop",
+        "Countryman"
+      ],
+      "Jaguar": [
+        "F-Pace",
+        "E-Pace"
+      ],
+      "Rivian": [
+        "R1T",
+        "R1S"
+      ],
+      "Lucid": [
+        "Air",
+        "Gravity"
+      ],
+      "Polestar": [
+        "2",
+        "3",
+        "4"
+      ],
+      "Fiat": [
+        "500e"
+      ]
+    };
+    var QP_ENGINE_LINEUPS = {
+      "Ford|Ranger": [
+        {
+          "label": "2.3L EcoBoost",
+          "y0": 2019,
+          "y1": 2025
+        },
+        {
+          "label": "2.7L EcoBoost",
+          "y0": 2024,
+          "y1": 2025
+        }
+      ],
+      "Hyundai|Santa Cruz": [
+        {
+          "label": "2.5L",
+          "y0": 2022,
+          "y1": 2025
+        },
+        {
+          "label": "2.5L Turbo",
+          "y0": 2022,
+          "y1": 2025
+        }
+      ],
+      "Lincoln|Aviator": [
+        {
+          "label": "3.0L EcoBoost",
+          "y0": 2020,
+          "y1": 2024
+        }
+      ],
+      "Cadillac|XT5": [
+        {
+          "label": "2.0L Turbo",
+          "y0": 2020,
+          "y1": 2025
+        },
+        {
+          "label": "3.6L V6",
+          "y0": 2017,
+          "y1": 2025
+        }
+      ],
+      "Cadillac|XT6": [
+        {
+          "label": "2.0L Turbo",
+          "y0": 2021,
+          "y1": 2025
+        },
+        {
+          "label": "3.6L V6",
+          "y0": 2020,
+          "y1": 2025
+        }
+      ],
+      "Cadillac|CT4": [
+        {
+          "label": "2.0L Turbo",
+          "y0": 2020,
+          "y1": 2025
+        },
+        {
+          "label": "2.7L Turbo",
+          "y0": 2020,
+          "y1": 2025
+        },
+        {
+          "label": "3.6L V6 LF4 (V-Series Blackwing)",
+          "y0": 2025,
+          "y1": 2025
+        }
+      ],
+      "Cadillac|CT5": [
+        {
+          "label": "2.0L Turbo",
+          "y0": 2020,
+          "y1": 2025
+        },
+        {
+          "label": "3.0L Twin-Turbo V6",
+          "y0": 2020,
+          "y1": 2025
+        },
+        {
+          "label": "6.2L V8 LT4 (V-Series Blackwing)",
+          "y0": 2025,
+          "y1": 2025
+        }
+      ],
+      "Lincoln|Corsair": [
+        {
+          "label": "2.0L EcoBoost",
+          "y0": 2020,
+          "y1": 2024
+        },
+        {
+          "label": "2.3L EcoBoost",
+          "y0": 2020,
+          "y1": 2022
+        },
+        {
+          "label": "2.5L Hybrid (Grand Touring)",
+          "y0": 2021,
+          "y1": 2024
+        }
+      ],
+      "Lincoln|Nautilus": [
+        {
+          "label": "2.0L EcoBoost",
+          "y0": 2019,
+          "y1": 2023
+        },
+        {
+          "label": "2.7L EcoBoost",
+          "y0": 2019,
+          "y1": 2023
+        }
+      ],
+      "Hyundai|Tucson": [
+        {
+          "label": "2.4L",
+          "y0": 2018,
+          "y1": 2021
+        },
+        {
+          "label": "1.6L Turbo",
+          "y0": 2016,
+          "y1": 2018
+        }
+      ],
+      "GMC|Terrain": [
+        {
+          "label": "1.5L Turbo",
+          "y0": 2018,
+          "y1": 2025
+        },
+        {
+          "label": "2.0L Turbo",
+          "y0": 2018,
+          "y1": 2020
+        },
+        {
+          "label": "1.6L Diesel",
+          "y0": 2018,
+          "y1": 2019
+        }
+      ],
+      "Chevrolet|Equinox": [
+        {
+          "label": "2.0L Turbo",
+          "y0": 2018,
+          "y1": 2022
+        }
+      ],
+      "Subaru|Outback": [
+        {
+          "label": "2.5L",
+          "y0": 2020,
+          "y1": 2025
+        },
+        {
+          "label": "2.4L Turbo",
+          "y0": 2020,
+          "y1": 2025
+        }
+      ],
+      "Ford|Fiesta": [
+        {
+          "label": "1.0L EcoBoost",
+          "y0": 2014,
+          "y1": 2019
+        },
+        {
+          "label": "1.6L EcoBoost",
+          "y0": 2014,
+          "y1": 2019
+        }
+      ],
+      "Buick|Encore": [
+        {
+          "label": "1.4L Turbo (LE2)",
+          "y0": 2016,
+          "y1": 2019
+        }
+      ],
+      "Ford|Focus": [
+        {
+          "label": "1.0L EcoBoost",
+          "y0": 2015,
+          "y1": 2018
+        },
+        {
+          "label": "2.0L EcoBoost",
+          "y0": 2013,
+          "y1": 2018
+        }
+      ],
+      "Hyundai|Santa Fe": [
+        {
+          "label": "2.5L",
+          "y0": 2024,
+          "y1": 2025
+        },
+        {
+          "label": "2.5L Turbo",
+          "y0": 2024,
+          "y1": 2025
+        }
+      ],
+      "Kia|K4": [
+        {
+          "label": "2.0L",
+          "y0": 2025,
+          "y1": 2026
+        },
+        {
+          "label": "1.6L Turbo",
+          "y0": 2025,
+          "y1": 2026
+        }
+      ],
+      "Ford|F-250 Super Duty": [
+        {
+          "label": "6.8L V8",
+          "y0": 2023,
+          "y1": 2025
+        },
+        {
+          "label": "7.3L V8",
+          "y0": 2023,
+          "y1": 2025
+        },
+        {
+          "label": "6.7L Diesel",
+          "y0": 2023,
+          "y1": 2025
+        }
+      ],
+      "Ford|F-350 Super Duty": [
+        {
+          "label": "6.8L V8",
+          "y0": 2023,
+          "y1": 2025
+        },
+        {
+          "label": "7.3L V8",
+          "y0": 2023,
+          "y1": 2025
+        },
+        {
+          "label": "6.7L Diesel",
+          "y0": 2023,
+          "y1": 2025
+        }
+      ],
+      "Ford|F-450 Super Duty": [
+        {
+          "label": "7.3L V8",
+          "y0": 2023,
+          "y1": 2025
+        },
+        {
+          "label": "6.7L Diesel",
+          "y0": 2023,
+          "y1": 2025
+        }
+      ],
+      "Ford|F-550 Super Duty": [
+        {
+          "label": "7.3L V8",
+          "y0": 2023,
+          "y1": 2025
+        },
+        {
+          "label": "6.7L Diesel",
+          "y0": 2023,
+          "y1": 2025
+        }
+      ],
+      "Chevrolet|Express": [
+        {
+          "label": "4.3L V6",
+          "y0": 2019,
+          "y1": 2024
+        },
+        {
+          "label": "6.0L V8",
+          "y0": 2019,
+          "y1": 2020
+        },
+        {
+          "label": "6.6L V8",
+          "y0": 2021,
+          "y1": 2024
+        }
+      ],
+      "GMC|Savana": [
+        {
+          "label": "4.3L V6",
+          "y0": 2019,
+          "y1": 2024
+        },
+        {
+          "label": "6.0L V8",
+          "y0": 2019,
+          "y1": 2020
+        },
+        {
+          "label": "6.6L V8",
+          "y0": 2021,
+          "y1": 2024
+        }
+      ],
+      "Lexus|IS": [
+        {
+          "label": "2.0L Turbo",
+          "y0": 2016,
+          "y1": 2024
+        },
+        {
+          "label": "3.5L V6",
+          "y0": 2014,
+          "y1": 2024
+        }
+      ],
+      "Chevrolet|Silverado 1500": [
+        {
+          "label": "2.7L Turbo",
+          "y0": 2019,
+          "y1": 2025
+        },
+        {
+          "label": "5.3L V8",
+          "y0": 2019,
+          "y1": 2025
+        },
+        {
+          "label": "6.2L V8",
+          "y0": 2019,
+          "y1": 2025
+        },
+        {
+          "label": "3.0L Diesel",
+          "y0": 2020,
+          "y1": 2025
+        }
+      ],
+      "GMC|Sierra 1500": [
+        {
+          "label": "2.7L Turbo",
+          "y0": 2019,
+          "y1": 2025
+        },
+        {
+          "label": "5.3L V8",
+          "y0": 2019,
+          "y1": 2025
+        },
+        {
+          "label": "6.2L V8",
+          "y0": 2019,
+          "y1": 2025
+        },
+        {
+          "label": "3.0L Diesel",
+          "y0": 2020,
+          "y1": 2025
+        }
+      ],
+      "Mercedes-Benz|C-Class": [
+        {
+          "label": "2.0L (M274)",
+          "y0": 2015,
+          "y1": 2018
+        },
+        {
+          "label": "2.0L (M264)",
+          "y0": 2019,
+          "y1": 2021
+        }
+      ],
+      "Mercedes-Benz|GLC": [
+        {
+          "label": "2.0L (M274)",
+          "y0": 2016,
+          "y1": 2019
+        },
+        {
+          "label": "2.0L (M264)",
+          "y0": 2020,
+          "y1": 2022
+        }
+      ],
+      "Mercedes-Benz|E-Class": [
+        {
+          "label": "2.0L (M274)",
+          "y0": 2017,
+          "y1": 2019
+        },
+        {
+          "label": "2.0L (M264)",
+          "y0": 2020,
+          "y1": 2023
+        }
+      ],
+      "Audi|Q7": [
+        {
+          "label": "2.0L Turbo",
+          "y0": 2017,
+          "y1": 2024
+        },
+        {
+          "label": "3.0L V6 Supercharged",
+          "y0": 2017,
+          "y1": 2019
+        },
+        {
+          "label": "3.0L V6 Turbo",
+          "y0": 2020,
+          "y1": 2024
+        }
+      ],
+      "Kia|Soul": [
+        {
+          "label": "2.0L",
+          "y0": 2020,
+          "y1": 2025
+        }
+      ]
+    };
+    // Starter TRIMS table (well-known US trims, high-volume models only).
+    var QP_TRIMS = {
+      'Ford|F-150': [{label:'XL',y0:2015,y1:2026},{label:'XLT',y0:2015,y1:2026},{label:'Lariat',y0:2015,y1:2026},{label:'King Ranch',y0:2015,y1:2026},{label:'Platinum',y0:2015,y1:2026},{label:'Limited',y0:2015,y1:2026},{label:'Tremor',y0:2015,y1:2026},{label:'Raptor',y0:2015,y1:2026}],
+      'Chevrolet|Silverado 1500': [{label:'WT',y0:2014,y1:2026},{label:'Custom',y0:2014,y1:2026},{label:'LT',y0:2014,y1:2026},{label:'RST',y0:2014,y1:2026},{label:'LTZ',y0:2014,y1:2026},{label:'High Country',y0:2014,y1:2026}],
+      'Ram|1500': [{label:'Tradesman',y0:2013,y1:2026},{label:'Big Horn',y0:2013,y1:2026},{label:'Laramie',y0:2013,y1:2026},{label:'Rebel',y0:2013,y1:2026},{label:'Limited',y0:2013,y1:2026}],
+      'Toyota|Tacoma': [{label:'SR',y0:2016,y1:2026},{label:'SR5',y0:2016,y1:2026},{label:'TRD Sport',y0:2016,y1:2026},{label:'TRD Off-Road',y0:2016,y1:2026},{label:'Limited',y0:2016,y1:2026},{label:'TRD Pro',y0:2016,y1:2026}],
+      'Toyota|Camry': [{label:'LE',y0:2018,y1:2026},{label:'SE',y0:2018,y1:2026},{label:'XLE',y0:2018,y1:2026},{label:'XSE',y0:2018,y1:2026},{label:'TRD',y0:2018,y1:2026}],
+      'Honda|Accord': [{label:'LX',y0:2013,y1:2026},{label:'Sport',y0:2013,y1:2026},{label:'EX',y0:2013,y1:2026},{label:'EX-L',y0:2013,y1:2026},{label:'Touring',y0:2013,y1:2026}],
+      'Honda|CR-V': [{label:'LX',y0:2012,y1:2026},{label:'EX',y0:2012,y1:2026},{label:'EX-L',y0:2012,y1:2026},{label:'Touring',y0:2012,y1:2026}],
+      'Toyota|RAV4': [{label:'LE',y0:2013,y1:2026},{label:'XLE',y0:2013,y1:2026},{label:'XLE Premium',y0:2013,y1:2026},{label:'Adventure',y0:2013,y1:2026},{label:'Limited',y0:2013,y1:2026},{label:'TRD Off-Road',y0:2013,y1:2026}],
+      'Jeep|Wrangler': [{label:'Sport',y0:2012,y1:2026},{label:'Sport S',y0:2012,y1:2026},{label:'Sahara',y0:2012,y1:2026},{label:'Rubicon',y0:2012,y1:2026}],
+      'Chevrolet|Equinox': [{label:'LS',y0:2010,y1:2026},{label:'LT',y0:2010,y1:2026},{label:'RS',y0:2010,y1:2026},{label:'Premier',y0:2010,y1:2026}]
+    };
+    // === QUOTE PICKER LOGIC (pure) ===
+    function qpYearNum(y) {
+      if (!y) return 0;
+      if (y === '1995-') return 1995;
+      var n = parseInt(y, 10);
+      return isNaN(n) ? 0 : n;
+    }
+    function qpFilterByYear(entries, year) {
+      var yn = qpYearNum(year), out = [];
+      if (!entries || !yn) return out;
+      for (var i = 0; i < entries.length; i++) {
+        if (yn >= entries[i].y0 && yn <= entries[i].y1 && out.indexOf(entries[i].label) === -1) out.push(entries[i].label);
+      }
+      return out;
+    }
+    function qpMakesForType(type) {
+      if (QP_CONSUMER_TYPES[type]) {
+        var ks = [];
+        for (var k in QP_MAKES_MODELS) ks.push(k);
+        ks.sort(function(a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+        return ks;
+      }
+      if (type === QP_HEAVY_TYPE) return QP_SEMI_MAKES.slice();
+      if (type === 'Machinery & Equipment') return QP_MACH_MAKES.slice();
+      if (type === 'Generator') return QP_GEN_MAKES.slice();
+      if (type === 'Trailer') return QP_TRAILER_MAKES.slice();
+      return null; // Other Equipment: free-text make
+    }
+    function qpModelsFor(type, make) {
+      if (QP_CONSUMER_TYPES[type] && make && QP_MAKES_MODELS[make]) return QP_MAKES_MODELS[make].slice();
+      return null; // free-text model
+    }
+    function qpTrimOptions(make, model, year) {
+      if (!make || !model) return [];
+      return qpFilterByYear(QP_TRIMS[make + '|' + model], year);
+    }
+    function qpEngineOptions(type, make, model, year) {
+      if (type === QP_HEAVY_TYPE) return QP_SEMI_ENGINES.slice();
+      if (!QP_CONSUMER_TYPES[type] || !make || !model) return [];
+      return qpFilterByYear(QP_ENGINE_LINEUPS[make + '|' + model], year);
+    }
+    function qpStepState(st) {
+      var makes = st.type ? qpMakesForType(st.type) : null;
+      var models = (st.type && st.make) ? qpModelsFor(st.type, st.make) : null;
+      var trims = qpTrimOptions(st.make, st.model, st.year);
+      var engines = (st.type === QP_HEAVY_TYPE)
+        ? (st.make ? qpEngineOptions(st.type, st.make, st.model, st.year) : [])
+        : qpEngineOptions(st.type, st.make, st.model, st.year);
+      return {
+        showYear: !!st.type,
+        showMake: !!st.type,
+        makeMode: !st.type ? 'none' : (makes ? 'select' : 'text'),
+        makes: makes || [],
+        showModel: !!st.type && !!st.make,
+        modelMode: (!st.type || !st.make) ? 'none' : (models ? 'select' : 'text'),
+        models: models || [],
+        showTrim: trims.length >= 2,
+        trimOptions: trims,
+        showEngine: engines.length >= 2,
+        engineOptions: engines
+      };
+    }
+    function qpCompose(st) {
+      var ymm = [];
+      if (st.year) ymm.push(st.year === '1995-' ? '1995 or older' : st.year);
+      if (st.make) ymm.push(st.make);
+      if (st.model) ymm.push(st.model);
+      if (st.trim) ymm.push(st.trim);
+      var eng = st.engine || st.engineNote || '';
+      if (eng) ymm.push(eng);
+      var label = ymm.join(' ');
+      return { label: label, full: st.type ? (st.type + (label ? ' · ' : '') + label) : label };
+    }
+    // === END QUOTE PICKER LOGIC ===
+    // ---- Quote picker DOM wiring ----
+    var vehState = { type: '', year: '', make: '', model: '', trim: '', engine: '', engineNote: '' };
+    function qpEl(id) { return document.getElementById(id); }
+    function qpFillOptions(sel, placeholder, options, current) {
+      var h = '<option value="">' + placeholder + '</option>';
+      for (var i = 0; i < options.length; i++) {
+        h += '<option value="' + options[i] + '"' + (options[i] === current ? ' selected' : '') + '>' + options[i] + '</option>';
+      }
+      sel.innerHTML = h;
+      sel.value = (current && options.indexOf(current) >= 0) ? current : '';
+    }
+    function qpBuildMakeOptions() {
+      var makes = qpMakesForType(vehState.type) || [];
+      var h = '<option value="">Make</option>';
+      for (var i = 0; i < makes.length; i++) h += '<option value="' + makes[i] + '">' + makes[i] + '</option>';
+      if (vehState.type) h += '<option value="__other__">Other / Not Listed</option>';
+      qpEl('vehMake').innerHTML = h;
+    }
+    function qpBuildModelOptions() {
+      var models = qpModelsFor(vehState.type, vehState.make) || [];
+      var h = '<option value="">Model</option>';
+      for (var i = 0; i < models.length; i++) h += '<option value="' + models[i] + '">' + models[i] + '</option>';
+      if (vehState.type && vehState.make) h += '<option value="__other__">Other / Not Listed</option>';
+      qpEl('vehModel').innerHTML = h;
+    }
+    function qpResolvedMake() {
+      var ss = qpStepState(vehState);
+      if (ss.makeMode === 'text') return qpEl('vehMakeOther').value.trim();
+      var v = qpEl('vehMake').value;
+      if (v === '__other__') return qpEl('vehMakeOther').value.trim();
+      return v || '';
+    }
+    function qpResolvedModel() {
+      var ss = qpStepState(vehState);
+      if (ss.modelMode === 'text') return qpEl('vehModelText').value.trim();
+      if (ss.modelMode !== 'select') return '';
+      var v = qpEl('vehModel').value;
+      if (v === '__other__') return qpEl('vehModelText').value.trim();
+      return v || '';
+    }
+    function renderVehicleSteps() {
+      var ss = qpStepState(vehState);
+      qpEl('wrapVehYear').style.display = ss.showYear ? '' : 'none';
+      qpEl('wrapVehMake').style.display = ss.showMake ? '' : 'none';
+      qpEl('wrapVehModel').style.display = ss.showModel ? '' : 'none';
+      var makeSel = qpEl('vehMake'), makeTxt = qpEl('vehMakeOther');
+      if (ss.makeMode === 'text') { makeSel.style.display = 'none'; makeTxt.style.display = ''; }
+      else { makeSel.style.display = ''; makeTxt.style.display = (makeSel.value === '__other__') ? '' : 'none'; }
+      var modSel = qpEl('vehModel'), modTxt = qpEl('vehModelText');
+      if (ss.modelMode === 'text') { modSel.style.display = 'none'; modTxt.style.display = ''; }
+      else if (ss.modelMode === 'select') { modSel.style.display = ''; modTxt.style.display = (modSel.value === '__other__') ? '' : 'none'; }
+      else { modSel.style.display = ''; modTxt.style.display = 'none'; }
+      qpEl('wrapVehTrim').style.display = ss.showTrim ? '' : 'none';
+      if (ss.showTrim) qpFillOptions(qpEl('vehTrim'), 'Trim', ss.trimOptions, vehState.trim);
+      else vehState.trim = '';
+      qpEl('wrapVehEngine').style.display = ss.showEngine ? '' : 'none';
+      if (ss.showEngine) qpFillOptions(qpEl('vehEngine'), 'Engine', ss.engineOptions, vehState.engine);
+      else vehState.engine = '';
+    }
+    function qpTitle(s) {
+      s = String(s || '').trim();
+      if (!s) return '';
+      if (s === s.toUpperCase() && /[A-Z]/.test(s)) {
+        return s.toLowerCase().replace(/(^|\s|\-)([a-z])/g, function(m, p, c) { return p + c.toUpperCase(); });
+      }
+      return s;
+    }
+    function qpMatchOption(sel, text) {
+      if (!sel || !text) return '';
+      var words = String(text).trim().toLowerCase().split(/\s+/);
+      while (words.length) {
+        var cand = words.join(' ');
+        var i, v;
+        for (i = 0; i < sel.options.length; i++) {
+          v = sel.options[i].value;
+          if (v && v !== '__other__' && v.toLowerCase() === cand) return v;
+        }
+        for (i = 0; i < sel.options.length; i++) {
+          v = sel.options[i].value;
+          if (v && v !== '__other__' && v.toLowerCase().indexOf(cand) === 0) return v;
+        }
+        words.pop();
+      }
+      return '';
+    }
+    function qpTypeFromBody(bodyClass, vehicleType) {
+      var bc = ((bodyClass || '') + ' ' + (vehicleType || '')).toLowerCase();
+      if (bc.indexOf('pickup') >= 0) return 'Pickup Truck';
+      if (bc.indexOf('minivan') >= 0 || bc.indexOf('van') >= 0) return 'Van / Minivan';
+      if (bc.indexOf('sport utility') >= 0 || bc.indexOf('suv') >= 0 || bc.indexOf('crossover') >= 0) return 'SUV / Crossover';
+      if (bc.indexOf('truck') >= 0) return 'Pickup Truck';
+      return 'Car';
+    }
+    function qpTypeFromText(low) {
+      if (/(transit|sprinter|econoline|express|promaster|caravan|minivan|odyssey|sienna|pacifica)/.test(low)) return 'Van / Minivan';
+      if (/(f-?150|f-?250|f-?350|silverado|sierra|ram|tundra|tacoma|truck|pickup|colorado|canyon|frontier|ridgeline|maverick)/.test(low)) return 'Pickup Truck';
+      if (/(suv|cr-?v|rav4|explorer|tahoe|suburban|pilot|highlander|4runner|escape|equinox|rogue|jeep|cherokee)/.test(low)) return 'SUV / Crossover';
+      return 'Car';
+    }
+    // Sets the whole cascade from an external source (VIN decode, plate
+    // quick-fill): decoded values that are not in the lists fall back to
+    // "Other / Not Listed" with the decoded text in the free-text box.
+    function qpSetVehicle(o) {
+      o = o || {};
+      var typeSel = qpEl('vehType');
+      if (o.type && QP_TYPES.indexOf(o.type) >= 0) typeSel.value = o.type;
+      vehState.type = typeSel.value;
+      vehState.make = ''; vehState.model = ''; vehState.trim = ''; vehState.engine = '';
+      vehState.engineNote = o.engineNote || '';
+      if (vehState.type && QP_TYPE_CLASS[vehState.type]) qpEl('vehClass').value = QP_TYPE_CLASS[vehState.type];
+      qpBuildMakeOptions();
+      var ysel = qpEl('vehYear');
+      if (o.year) {
+        var yv = String(o.year), ok = false, i;
+        for (i = 0; i < ysel.options.length; i++) if (ysel.options[i].value === yv) { ok = true; break; }
+        if (!ok && parseInt(yv, 10) && parseInt(yv, 10) <= 1995) yv = '1995-';
+        ysel.value = yv;
+      }
+      vehState.year = ysel.value;
+      if (o.make) {
+        var msel = qpEl('vehMake');
+        var mv = qpMatchOption(msel, o.make);
+        if (mv) { msel.value = mv; qpEl('vehMakeOther').value = ''; }
+        else if (qpMakesForType(vehState.type)) { msel.value = '__other__'; qpEl('vehMakeOther').value = qpTitle(o.make); }
+        else qpEl('vehMakeOther').value = qpTitle(o.make);
+        vehState.make = qpResolvedMake();
+      }
+      qpBuildModelOptions();
+      if (o.model) {
+        var dsel = qpEl('vehModel');
+        var dv = (qpStepState(vehState).modelMode === 'select') ? qpMatchOption(dsel, o.model) : '';
+        if (dv) { dsel.value = dv; qpEl('vehModelText').value = ''; }
+        else {
+          if (qpStepState(vehState).modelMode === 'select') dsel.value = '__other__';
+          qpEl('vehModelText').value = qpTitle(o.model);
+        }
+        vehState.model = qpResolvedModel();
+      }
+      renderVehicleSteps();
+      var ss = qpStepState(vehState);
+      if (o.trim && ss.showTrim) {
+        var tv = qpMatchOption(qpEl('vehTrim'), o.trim);
+        if (tv) { qpEl('vehTrim').value = tv; vehState.trim = tv; }
+      }
+      if (vehState.engineNote && ss.showEngine) {
+        var disp = vehState.engineNote.split(' ')[0], matches = [], e;
+        for (e = 0; e < ss.engineOptions.length; e++) if (ss.engineOptions[e].indexOf(disp) === 0) matches.push(ss.engineOptions[e]);
+        if (matches.length === 1) { qpEl('vehEngine').value = matches[0]; vehState.engine = matches[0]; vehState.engineNote = ''; }
+      }
+      renderVehicleSteps();
+    }
+    function qpInitPicker() {
+      var th = '<option value="">Select type…</option>', i;
+      for (i = 0; i < QP_TYPES.length; i++) th += '<option value="' + QP_TYPES[i] + '">' + QP_TYPES[i] + '</option>';
+      qpEl('vehType').innerHTML = th;
+      var yh = '<option value="">Year</option>';
+      for (var y = 2026; y >= 1996; y--) yh += '<option value="' + y + '">' + y + '</option>';
+      yh += '<option value="1995-">1995 or older</option>';
+      qpEl('vehYear').innerHTML = yh;
+      qpBuildMakeOptions();
+      qpBuildModelOptions();
+      renderVehicleSteps();
+      qpEl('vehType').addEventListener('change', function() {
+        vehState.type = this.value;
+        vehState.make = ''; vehState.model = ''; vehState.trim = ''; vehState.engine = ''; vehState.engineNote = '';
+        qpEl('vehMakeOther').value = ''; qpEl('vehModelText').value = '';
+        if (vehState.type && QP_TYPE_CLASS[vehState.type]) qpEl('vehClass').value = QP_TYPE_CLASS[vehState.type];
+        qpBuildMakeOptions(); qpBuildModelOptions();
+        renderVehicleSteps(); renderServices();
       });
-      return arr.join(' ') || 'Vehicle';
+      qpEl('vehYear').addEventListener('change', function() {
+        vehState.year = this.value; vehState.engineNote = '';
+        renderVehicleSteps(); updateQuoteAndParts();
+      });
+      qpEl('vehMake').addEventListener('change', function() {
+        vehState.make = qpResolvedMake();
+        vehState.model = ''; vehState.trim = ''; vehState.engine = ''; vehState.engineNote = '';
+        qpEl('vehModelText').value = '';
+        qpBuildModelOptions(); renderVehicleSteps(); updateQuoteAndParts();
+      });
+      qpEl('vehMakeOther').addEventListener('input', function() {
+        vehState.make = this.value.trim();
+        vehState.model = ''; vehState.trim = ''; vehState.engine = '';
+        qpBuildModelOptions(); renderVehicleSteps(); updateQuoteAndParts();
+      });
+      qpEl('vehModel').addEventListener('change', function() {
+        vehState.model = qpResolvedModel();
+        vehState.trim = ''; vehState.engine = ''; vehState.engineNote = '';
+        renderVehicleSteps(); updateQuoteAndParts();
+      });
+      qpEl('vehModelText').addEventListener('input', function() {
+        vehState.model = this.value.trim();
+        vehState.trim = ''; vehState.engine = '';
+        renderVehicleSteps(); updateQuoteAndParts();
+      });
+      qpEl('vehTrim').addEventListener('change', function() { vehState.trim = this.value; updateQuoteAndParts(); });
+      qpEl('vehEngine').addEventListener('change', function() { vehState.engine = this.value; if (this.value) vehState.engineNote = ''; updateQuoteAndParts(); });
+    }
+    qpInitPicker();
+
+    function getVehicleString() {
+      var c = qpCompose(vehState);
+      return c.full || 'Vehicle';
+    }
+    function getVehicleLabel() {
+      var c = qpCompose(vehState);
+      return c.label || 'Vehicle';
+    }
+    function isVehicleKnown() {
+      return !!(vehState.year || vehState.make || vehState.model);
     }
 
     function renderServices() {
@@ -1208,7 +2407,7 @@
       document.getElementById('qClassNote').textContent = mult > 1 ? '(vehicle class x' + mult + ')' : '(standard class)';
       document.getElementById('qLabor').textContent = '$' + labor.toFixed(2);
       document.getElementById('qParts').textContent = custParts ? '$0.00 (Customer Supplied)' : '$' + parts.toFixed(2);
-      var vehKnown = ['vehYear','vehMake','vehModel'].some(function(id) { return document.getElementById(id).value.trim(); });
+      var vehKnown = isVehicleKnown();
       if (!vehKnown && chosen.length) {
         var lo = Math.round(total * 0.9), hi = Math.round(total * 1.15);
         document.getElementById('qTotal').textContent = '$' + lo + ' – $' + hi;
@@ -1296,7 +2495,7 @@
         }
       }
       var mult = parseFloat(document.getElementById('vehClass').value) || 1;
-      var vehKnown = ['vehYear','vehMake','vehModel'].some(function(id) { return document.getElementById('vehYear') && document.getElementById(id).value.trim(); });
+      var vehKnown = isVehicleKnown();
       var veh = getVehicleLabel();
       var html = '<div style="font-weight:800; margin-bottom:4px;">&#129302; Assistant estimate' + (vehKnown ? ' for your ' + veh : '') + ':</div>';
       var smsLines = ['Custom job request: ' + raw, 'Vehicle: ' + veh];
@@ -1376,13 +2575,17 @@
         .then(function(data) {
           var r = data && data.Results && data.Results[0];
           if (r && r.Make) {
-            document.getElementById('vehYear').value = r.ModelYear || '';
-            document.getElementById('vehMake').value = r.Make || '';
-            document.getElementById('vehModel').value = r.Model || '';
             var eng = [];
             if (r.DisplacementL) eng.push(parseFloat(r.DisplacementL).toFixed(1) + 'L');
             if (r.EngineCylinders) eng.push(r.EngineCylinders + '-Cyl');
-            document.getElementById('vehEngine').value = eng.join(' ');
+            qpSetVehicle({
+              type: qpTypeFromBody(r.BodyClass || '', r.VehicleType || ''),
+              year: r.ModelYear || '',
+              make: r.Make || '',
+              model: r.Model || '',
+              trim: r.Trim || '',
+              engineNote: eng.join(' ')
+            });
             var bc = (r.BodyClass || r.VehicleType || '').toLowerCase();
             if (bc.indexOf('truck') >= 0 || bc.indexOf('pickup') >= 0 || bc.indexOf('van') >= 0) document.getElementById('vehClass').value = '1.3';
             else if (bc.indexOf('suv') >= 0 || bc.indexOf('sport utility') >= 0 || bc.indexOf('crossover') >= 0) document.getElementById('vehClass').value = '1.15';
@@ -1406,10 +2609,8 @@
       var raw = this.value.trim();
       var m = raw.match(/^(19\d\d|20\d\d)\s+([A-Za-z0-9-]+)\s+(.+)$/);
       if (m) {
-        document.getElementById('vehYear').value = m[1];
-        document.getElementById('vehMake').value = m[2];
-        document.getElementById('vehModel').value = m[3];
         var low = raw.toLowerCase();
+        qpSetVehicle({ type: qpTypeFromText(low), year: m[1], make: m[2], model: m[3] });
         if (/(transit|sprinter|f-?150|f-?250|f-?350|silverado|sierra|ram|tundra|tacoma|van|truck|econoline|express)/.test(low)) {
           document.getElementById('vehClass').value = '1.3';
         } else if (/(suv|cr-?v|rav4|explorer|tahoe|suburban|pilot|highlander|4runner|escape|equinox|rogue|jeep|cherokee)/.test(low)) {
@@ -1450,7 +2651,7 @@
       renderServices();
     });
     document.getElementById('chkCustomerParts').addEventListener('change', updateQuoteAndParts);
-    ['vehYear', 'vehMake', 'vehModel'].forEach(function(id) { document.getElementById(id).addEventListener('input', updateQuoteAndParts); });
+    // Vehicle picker change handlers are wired in qpInitPicker() above; they call updateQuoteAndParts().
     document.getElementById('slotContainer').addEventListener('click', function(e) {
       var btn = e.target.closest('[data-slot]');
       if (!btn) return;
@@ -1478,7 +2679,7 @@
         'Address: ' + document.getElementById('bookAddress').value.trim(),
         'Email: ' + (document.getElementById('bookEmail').value.trim() || '(not given)'),
         'Date / Window: ' + document.getElementById('bookDate').value + ' • ' + selectedSlot,
-        'Vehicle: ' + getVehicleLabel() + ' | VIN: ' + (document.getElementById('vinInput').value.trim() || 'N/A'),
+        'Vehicle: ' + getVehicleString() + ' | VIN: ' + (document.getElementById('vinInput').value.trim() || 'N/A'),
         'Services: ' + (chosen.join(', ') || 'General Inspection'),
         'Est. Total: ' + document.getElementById('qTotal').textContent,
         'Service Call: $65 — paid AFTER the appointment is confirmed, by card link or Venmo/Cash App/Zelle/PayPal. Fully refundable if cancelled 2+ hrs before the window. Full diagnostic (if needed) $150 at diagnosis — credited toward the repair if labor is $300+.',
@@ -1623,7 +2824,7 @@
 
     // Hook booking submit to also save to local calendar
     document.getElementById('bookingForm').addEventListener('submit', function() {
-      bookings.push({ date: selectedDateStr, slot: selectedSlot, veh: getVehicleLabel() });
+      bookings.push({ date: selectedDateStr, slot: selectedSlot, veh: getVehicleString() });
       try { localStorage.setItem('redemption_bookings', JSON.stringify(bookings)); } catch (e) {}
     renderCalendar();
     });
