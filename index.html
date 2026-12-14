@@ -395,7 +395,7 @@
             <div><strong>Mobile Service Call:</strong> <span id="qCallFee">$65.00</span></div>
             <div><strong>Labor Counter:</strong> <span id="qHours">0.0 hrs</span> &times; $150/hr <span id="qClassNote"></span> = <span id="qLabor">$0.00</span></div>
             <div><strong>Estimated Parts:</strong> <span id="qParts">$0.00</span></div>
-            <div id="qCreditRow" style="display:none; color:#15803d;"><strong>Diagnosis Credit (repair labor $300+):</strong> <span id="qCredit">−$150.00</span> — your diagnosis goes toward the job</div>
+            <div id="qCreditRow" style="display:none; color:#15803d;"><strong>Diagnosis Credit (repair labor $450+):</strong> <span id="qCredit">−$150.00</span> — your diagnosis goes toward the job</div>
           </div>
           <div>
             <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#64748b;">Estimated Total</div>
@@ -414,7 +414,7 @@
     <section class="card">
       <div class="card-head">4. Book Your Mobile Mechanic Date &amp; Time</div>
       <div style="background:#f0fdf4; border-bottom:1px solid #bbf7d0; padding:10px 14px; font-size:13px; color:#14532d; line-height:1.55;">
-        <strong>How booking works:</strong> request your appointment below — <strong>no payment yet</strong>. We confirm your date and window by text, and only then do you pay the <strong>$65 service call</strong> (secure SwipeSimple card link, or Venmo, Cash App, Zelle or PayPal) to lock in your spot. It covers our trip out to you, and it stays as the trip charge. <strong>Cancel 2 or more hours before your appointment window and the $65 is refunded in full — no cancellation fees, ever.</strong> If your vehicle needs in-depth testing, a full diagnostic is <strong>$150</strong>, paid when we diagnose (up to an hour of testing — some faults are genuinely time-consuming to trace). And if you hire us for a repair with <strong>$300 or more in labor</strong>, the $150 diagnostic is credited toward the repair bill — so on a $300 labor job, you only pay $150 more in labor when the work is done.
+        <strong>How booking works:</strong> request your appointment below — <strong>no payment yet</strong>. We confirm your date and window by text, and only then do you pay the <strong>$65 service call</strong> (secure SwipeSimple card link, or Venmo, Cash App, Zelle or PayPal) to lock in your spot. It covers our trip out to you, and it stays as the trip charge. <strong>Cancel 2 or more hours before your appointment window and the $65 is refunded in full — no cancellation fees, ever.</strong> If your vehicle needs in-depth testing, a full diagnostic is <strong>$150</strong>, paid when we diagnose (up to an hour of testing — some faults are genuinely time-consuming to trace). And if you hire us for a repair with <strong>$450 or more in labor</strong>, the $150 diagnostic is credited toward the repair bill — so on a $450 labor job, you only pay $300 more in labor when the work is done.
       </div>
       <div class="card-body">
         <form id="bookingForm">
@@ -2398,7 +2398,7 @@
         var cs = chosen[k], csLabor = Math.round(cs.hrs * mult * LABOR_RATE);
         if (cs.id === 'diag') diagLabor = csLabor; else repairLabor += csLabor;
       }
-      var credit = (diagLabor > 0 && repairLabor >= 300) ? diagLabor : 0;
+      var credit = (diagLabor > 0 && repairLabor >= 450) ? diagLabor : 0;
       var total = SERVICE_CALL_FEE + labor + parts - credit;
       document.getElementById('qCreditRow').style.display = credit ? '' : 'none';
       if (credit) document.getElementById('qCredit').textContent = '\u2212$' + credit.toFixed(2);
@@ -2509,13 +2509,13 @@
           rows += '<div>' + s.name + ' — <strong>$' + lab + '</strong> labor' + (s.parts ? ' + ~$' + s.parts + ' parts' : '') + '</div>';
         });
         var labor = Math.round(rawHrs * mult * LABOR_RATE);
-        var credit = (diagLabor > 0 && repairLabor >= 300) ? diagLabor : 0;
+        var credit = (diagLabor > 0 && repairLabor >= 450) ? diagLabor : 0;
         var total = SERVICE_CALL_FEE + labor + parts - credit;
         html += rows;
         html += '<div style="margin-top:6px;">Mobile Service Call: <strong>$' + SERVICE_CALL_FEE.toFixed(2) + '</strong></div>';
         html += '<div>Labor Counter: ' + (rawHrs * mult).toFixed(2).replace(/\.00$/, '.0') + ' hrs &times; $150/hr = <strong>$' + labor.toFixed(2) + '</strong></div>';
         if (parts) html += '<div>Estimated Parts: <strong>$' + parts.toFixed(2) + '</strong></div>';
-        if (credit) html += '<div style="color:#15803d;"><strong>Diagnosis Credit (repair labor $300+): −$' + credit.toFixed(2) + '</strong> — your diagnosis goes toward the job</div>';
+        if (credit) html += '<div style="color:#15803d;"><strong>Diagnosis Credit (repair labor $450+): −$' + credit.toFixed(2) + '</strong> — your diagnosis goes toward the job</div>';
         if (!vehKnown) { html += '<div style="font-size:16px; margin-top:6px;">Estimated Total: <strong>$' + Math.round(total * 0.9) + ' – $' + Math.round(total * 1.15) + '</strong></div><div style="font-size:11.5px; color:#64748b;">General range — enter your vehicle above for an exact figure.</div>'; }
         else { html += '<div style="font-size:16px; margin-top:6px;">Estimated Total: <strong>$' + total.toFixed(2) + '</strong></div>'; }
         var selExtra = Object.keys(selectedIds).filter(function(k) { return selectedIds[k] && matched.indexOf(k) === -1; });
@@ -2523,7 +2523,7 @@
           var uHrs = 0, uParts = 0, uDiag = 0, uRep = 0, uSeen = {};
           matched.concat(selExtra).forEach(function(id) { if (uSeen[id]) return; uSeen[id] = true; var s = aiSvc(id); if (!s) return; var lab = Math.round(s.hrs * mult * LABOR_RATE); uHrs += s.hrs; uParts += s.parts; if (id === 'diag') uDiag = lab; else uRep += lab; });
           var uLabor = Math.round(uHrs * mult * LABOR_RATE);
-          var uCredit = (uDiag > 0 && uRep >= 300) ? uDiag : 0;
+          var uCredit = (uDiag > 0 && uRep >= 450) ? uDiag : 0;
           var uTotal = SERVICE_CALL_FEE + uLabor + uParts - uCredit;
           if (!vehKnown) { html += '<div style="margin-top:6px; color:#0f2439;">Combined with the ' + selExtra.length + ' service' + (selExtra.length > 1 ? 's' : '') + ' already in your quote: <strong>$' + Math.round(uTotal * 0.9) + ' \u2013 $' + Math.round(uTotal * 1.15) + '</strong> together (one service call).</div>'; }
           else { html += '<div style="margin-top:6px; color:#0f2439;">Combined with the ' + selExtra.length + ' service' + (selExtra.length > 1 ? 's' : '') + ' already in your quote: <strong>$' + uTotal.toFixed(2) + '</strong> together (one service call).</div>'; }
@@ -2552,10 +2552,10 @@
         html += '<div>That\'s a custom job — not a fixed menu item, so here\'s an honest labor range instead of a made-up number:</div>';
         html += '<div style="margin-top:6px;">Estimated labor: <strong>' + lo + '–' + hi + ' book hrs</strong> &times; $150/hr, plus the <strong>$65</strong> service call. Parts priced after inspection.</div>';
         html += '<div style="font-size:16px; margin-top:6px;">Estimated Total: <strong>$' + loCost + ' – $' + hiCost + '</strong> + parts</div>';
-        html += '<div style="margin-top:6px; color:#475569;">Best next step: text De your request — he\'ll confirm the exact price before any work begins. A $150 Full Diagnostic can pin it down first, and it\'s credited toward the job when the repair labor is $300 or more.</div>';
+        html += '<div style="margin-top:6px; color:#475569;">Best next step: text De your request — he\'ll confirm the exact price before any work begins. A $150 Full Diagnostic can pin it down first, and it\'s credited toward the job when the repair labor is $450 or more.</div>';
         smsLines.push('Assistant estimate: $' + loCost + ' – $' + hiCost + ' + parts (custom job, ' + lo + '–' + hi + ' hrs labor)');
       } else {
-        html += '<div>I couldn\'t match that to a standard job — and I won\'t invent a price. The right first step is the <strong>$150 Full Diagnostic</strong>: De finds the exact problem, and the $150 is credited toward the repair when the repair labor is $300 or more. The $65 service call applies as usual.</div>';
+        html += '<div>I couldn\'t match that to a standard job — and I won\'t invent a price. The right first step is the <strong>$150 Full Diagnostic</strong>: De finds the exact problem, and the $150 is credited toward the repair when the repair labor is $450 or more. The $65 service call applies as usual.</div>';
         html += '<div style="margin-top:6px; color:#475569;">Or text De your request in your own words — he answers personally.</div>';
         smsLines.push('Assistant note: needs diagnostic / owner quote');
       }
@@ -2682,7 +2682,7 @@
         'Vehicle: ' + getVehicleString() + ' | VIN: ' + (document.getElementById('vinInput').value.trim() || 'N/A'),
         'Services: ' + (chosen.join(', ') || 'General Inspection'),
         'Est. Total: ' + document.getElementById('qTotal').textContent,
-        'Service Call: $65 — paid AFTER the appointment is confirmed, by card link or Venmo/Cash App/Zelle/PayPal. Fully refundable if cancelled 2+ hrs before the window. Full diagnostic (if needed) $150 at diagnosis — credited toward the repair if labor is $300+.',
+        'Service Call: $65 — paid AFTER the appointment is confirmed, by card link or Venmo/Cash App/Zelle/PayPal. Fully refundable if cancelled 2+ hrs before the window. Full diagnostic (if needed) $150 at diagnosis — credited toward the repair if labor is $450+.',
         'Notes: ' + (document.getElementById('bookNotes').value.trim() || 'None')
       ].join('\n');
       document.getElementById('confirmText').textContent = summary;
