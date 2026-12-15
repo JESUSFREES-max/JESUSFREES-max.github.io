@@ -721,9 +721,9 @@
         </div>
         <div class="grid-2" style="margin-bottom:12px;">
           <div>
-            <label class="lbl">Compare Any Part or Tool Side-by-Side Across Stores</label>
+            <label class="lbl">Compare Any Tool or Gear Side-by-Side Across Stores</label>
             <div class="flex-gap">
-              <input id="shopSearchInput" type="text" placeholder="e.g. 2018 Camry alternator, impact wrench, OBD2...">
+              <input id="shopSearchInput" type="text" placeholder="e.g. impact wrench, OBD2 scanner, floor jack...">
               <button id="btnShopSearch" type="button" class="btn-navy">Compare Stores</button>
             </div>
           </div>
@@ -4440,15 +4440,25 @@
     ];
     var activeShopCat = 'All';
 
+    function renderShopPartRedirect(query) {
+      var box = document.getElementById('shopCompareBox');
+      box.innerHTML = '<div style="padding:14px 16px;">' +
+        '<div style="font-size:15px; font-weight:800; color:#0f2439;">Looking for a car part? It lives in the Parts Finder.</div>' +
+        '<p style="font-size:13px; color:#475569; margin:6px 0 10px;">This shop compares tools &amp; gear. For parts, use the Parts Finder: enter your vehicle, pick the exact part, compare store prices &mdash; then De comes to you and installs it (service call $65).</p>' +
+        '<button type="button" class="btn-navy" onclick="switchView(\'parts\')">Open the Parts Finder &rarr;</button>' +
+        '</div>';
+      box.classList.remove('hidden');
+    }
+
     function renderShopCompare(query) {
       var box = document.getElementById('shopCompareBox');
       var q = encodeURIComponent(query);
       var stores = [
         { name: 'Amazon (Your Affiliate)', badge: '#ff9900', tc: '#0f172a', note: 'Fast 1–2 day Prime shipping & verified buyer reviews', url: 'https://www.amazon.com/s?k=' + q + '&tag=' + encodeURIComponent(amazonTag) },
-        { name: 'RockAuto', badge: '#1d4ed8', tc: '#ffffff', note: 'Often lowest wholesale price on OEM & aftermarket parts', url: '' },
+        { name: 'RockAuto', badge: '#1d4ed8', tc: '#ffffff', note: 'Wholesale prices on tools & shop equipment too', url: '' },
         { name: 'Harbor Freight', badge: '#b91c1c', tc: '#ffffff', note: 'Best budget value on jacks, impact wrenches & hand tools', url: '' },
-        { name: 'AutoZone', badge: '#ea580c', tc: '#ffffff', note: 'Same-day local pickup & lifetime warranty on select parts', url: '' },
-        { name: 'eBay Motors', badge: '#0f766e', tc: '#ffffff', note: 'OEM take-offs, kits & hard-to-find parts', url: ebayLink(q) }
+        { name: 'AutoZone', badge: '#ea580c', tc: '#ffffff', note: 'Same-day local pickup on tools, jacks & garage gear', url: '' },
+        { name: 'eBay', badge: '#0f766e', tc: '#ffffff', note: 'Used tools, kits & hard-to-find gear', url: ebayLink(q) }
       ];
       var rows = stores.map(function(st) {
         return '<div class="part-row" style="margin-bottom:0; border:none; border-bottom:1px solid #e2e8f0; border-radius:0;">' +
@@ -4501,7 +4511,8 @@
 
     document.getElementById('btnShopSearch').addEventListener('click', function() {
       var q = document.getElementById('shopSearchInput').value.trim();
-      if (!q) { showToast('Enter a tool or part to compare'); return; }
+      if (!q) { showToast('Enter a tool or gear item to compare'); return; }
+      if (/\b(alternator|starter|brake|rotor|caliper|water pump|radiator|spark plug|control arm|strut|shock|cv axle|axle|wheel bearing|hub assembly|tie rod|ball joint|catalytic|muffler|exhaust|oxygen sensor|o2 sensor|mass airflow|throttle body|fuel pump|fuel injector|timing belt|timing chain|head gasket|valve cover|oil pan|clutch|flywheel|serpentine|thermostat|ignition coil|steering pump|compressor)\b/i.test(q)) { renderShopPartRedirect(q); return; }
       renderShopCompare(q);
     });
 
