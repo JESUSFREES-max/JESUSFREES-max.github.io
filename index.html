@@ -5119,21 +5119,46 @@
     }
   </script>
 <script>
-    // ================= PLACE MEMORY (added 2026-12-12) =================
-    // Remembers which view the visitor was on and how far they had
-    // scrolled, on their own device only (localStorage — nothing is
-    // sent anywhere), so leaving and coming back (e.g. Android killing
-    // the background window and reloading the page) lands them right
-    // where they left off instead of back at the top of the home view.
-    // 7-day expiry. An explicit ?view= / ?app= link always wins — the
-    // saved place is only restored on a plain load with no view in the
-    // address. Every storage access is wrapped so a storage failure
-    // can never break the page.
+    // ================= PLACE MEMORY (added 2026-12-12; app-launch restore added 2026-12-15) =================
+    // Remembers which page and view the visitor was on and how far
+    // they had scrolled, on their own device only (localStorage —
+    // nothing is sent anywhere), so leaving and coming back (e.g.
+    // Android killing the background window and reloading the page)
+    // lands them right where they left off instead of back at the
+    // top of the home view. 7-day expiry.
+    //
+    // How the restore is decided on this (home) page:
+    //  - An explicit ?view= link always wins — never overridden.
+    //  - ?app=contractor is the contractor app's launch — never
+    //    overridden.
+    //  - A saved place on ANOTHER page (e.g. the Toolbox) is only
+    //    restored on a genuine app cold launch: the installed app
+    //    window (standalone display mode) or the app start address
+    //    ?app=customer, and only on the first page load of a session.
+    //    sessionStorage survives in-session navigation but not an
+    //    app kill + relaunch, so following a link home later in the
+    //    same session can never bounce the visitor back out, and a
+    //    plain browser-tab visit to the homepage never redirects.
+    //  - A saved place on THIS page restores its view + scroll —
+    //    including on ?app=customer launches. (Before 2026-12-15 the
+    //    restore refused to run whenever ?app= was in the address,
+    //    which is exactly the installed app's start address, so the
+    //    app always opened on the home view. That was the bug.)
+    //  - Going Home on purpose always works: the nav buttons record
+    //    the home view as the saved place, and links home from the
+    //    other pages clear the saved place entirely.
+    // Every storage access is wrapped so a storage failure can
+    // never break the page.
     (function () {
       var RMS_PLACE_KEY = 'rms_place_v1';
+      var RMS_SESSION_KEY = 'rms_session_v1';
       var RMS_PLACE_MAX_AGE = 7 * 24 * 3600 * 1000;
       var RMS_VIEWS = { quote: 'viewQuote', inspect: 'viewInspect', pay: 'viewPay', portal: 'viewPortal', shop: 'viewShop', parts: 'viewParts', buy: 'viewBuy', hybrid: 'viewHybrid', resources: 'viewResources', gallery: 'viewGallery' };
       try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+      function rmsHere() {
+        var p = location.pathname;
+        return (p === '/index.html') ? '/' : p;
+      }
       function rmsCurrentView() {
         for (var k in RMS_VIEWS) {
           var el = document.getElementById(RMS_VIEWS[k]);
@@ -5143,7 +5168,7 @@
       }
       function rmsSave() {
         try {
-          localStorage.setItem(RMS_PLACE_KEY, JSON.stringify({ v: rmsCurrentView(), y: window.scrollY || window.pageYOffset || 0, t: Date.now() }));
+          localStorage.setItem(RMS_PLACE_KEY, JSON.stringify({ p: rmsHere(), v: rmsCurrentView(), y: window.scrollY || window.pageYOffset || 0, t: Date.now() }));
         } catch (e) {}
       }
       var rmsTimer = null;
@@ -5161,16 +5186,37 @@
         var rmsOrigSwitchView = switchView;
         switchView = function (which) {
           rmsOrigSwitchView(which);
-          try { localStorage.setItem(RMS_PLACE_KEY, JSON.stringify({ v: which, y: 0, t: Date.now() })); } catch (e) {}
+          try { localStorage.setItem(RMS_PLACE_KEY, JSON.stringify({ p: rmsHere(), v: which, y: 0, t: Date.now() })); } catch (e) {}
         };
+      }
+      function rmsIsAppLaunch() {
+        try { if (window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) {}
+        if (navigator.standalone) return true; // iOS home-screen app
+        return /[?&]app=customer/.test(location.search);
       }
       function rmsRestore() {
         try {
-          if (/[?&](view|app)=/.test(location.search)) return; // explicit link wins
+          if (/[?&]view=/.test(location.search)) return; // explicit link wins
+          if (/[?&]app=contractor/.test(location.search)) return; // contractor app launch
           var raw = localStorage.getItem(RMS_PLACE_KEY);
           if (!raw) return;
           var st = JSON.parse(raw);
           if (!st || !st.t || (Date.now() - st.t) > RMS_PLACE_MAX_AGE) return;
+          // Records saved before 2026-12-15 have no page field — they
+          // were written on this page, so they belong here.
+          var savedPath = st.p || rmsHere();
+          if (savedPath === '/index.html') savedPath = '/';
+          if (savedPath !== rmsHere()) {
+            // The saved place is another page. Bounce back to it
+            // only on a genuine app cold launch, once per session.
+            var fresh = false;
+            try {
+              fresh = !sessionStorage.getItem(RMS_SESSION_KEY);
+              if (fresh) sessionStorage.setItem(RMS_SESSION_KEY, '1');
+            } catch (e) {}
+            if (fresh && rmsIsAppLaunch()) location.replace(savedPath);
+            return;
+          }
           if (st.v && RMS_VIEWS[st.v] && st.v !== rmsCurrentView()) switchView(st.v);
           var y = parseInt(st.y, 10);
           if (y > 0) setTimeout(function () { window.scrollTo(0, y); }, 450);

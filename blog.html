@@ -164,5 +164,53 @@
     });
   })();
 </script>
+<script>
+    // ================= PLACE MEMORY — PAGE RECORDER (added 2026-12-15) =================
+    // Companion to the Place Memory block on the home page
+    // (index.html): records that the visitor was on THIS page, and
+    // how far they had scrolled, in the same localStorage record,
+    // so reopening the installed app can return them here instead
+    // of dumping them on the homepage. This page never redirects
+    // anyone — the restore decision lives on index.html and only
+    // fires on a genuine app cold launch. Everything is wrapped so
+    // a storage failure can never break the page.
+    (function () {
+      var RMS_PLACE_KEY = 'rms_place_v1';
+      var RMS_SESSION_KEY = 'rms_session_v1';
+      // Mark this session as underway: sessionStorage survives
+      // in-session navigation but not an app kill + relaunch, which
+      // is how the home page tells a cold launch from a link tap.
+      try { sessionStorage.setItem(RMS_SESSION_KEY, '1'); } catch (e) {}
+      function rmsSavePage() {
+        try {
+          localStorage.setItem(RMS_PLACE_KEY, JSON.stringify({ p: location.pathname, y: window.scrollY || window.pageYOffset || 0, t: Date.now() }));
+        } catch (e) {}
+      }
+      var rmsTimer = null;
+      window.addEventListener('scroll', function () {
+        if (rmsTimer) return;
+        rmsTimer = setTimeout(function () { rmsTimer = null; rmsSavePage(); }, 250);
+      }, { passive: true });
+      window.addEventListener('pagehide', rmsSavePage);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') rmsSavePage();
+      });
+      rmsSavePage();
+      // A tap on a plain link back to the home page is an explicit
+      // choice to go home: clear the saved place so Home always
+      // wins. (Links carrying ?view= are explicit too — they are
+      // left alone; the home page honors them itself.)
+      document.addEventListener('click', function (e) {
+        var a = (e.target && e.target.closest) ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        try {
+          var u = new URL(a.getAttribute('href'), location.href);
+          if (u.origin === location.origin && (u.pathname === '/' || u.pathname === '/index.html') && !/[?&]view=/.test(u.search)) {
+            localStorage.removeItem(RMS_PLACE_KEY);
+          }
+        } catch (err) {}
+      });
+    })();
+</script>
 </body>
 </html>
