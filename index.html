@@ -292,7 +292,7 @@
     <div class="trust-strip">
       <div class="trust-box"><div class="trust-title">12-Mo / 12,000-Mi Warranty</div><div class="trust-sub">We stand behind every repair—if it doesn't hold up, we fix it right.</div></div>
       <div class="trust-box"><div class="trust-title">We Come To You 24/7</div><div class="trust-sub">Home, office, or roadside in Beaverton, Gresham, Clackamas, Vancouver &amp; surrounding areas (about 30 miles) — no towing or waiting rooms.</div></div>
-      <div class="trust-box"><div class="trust-title">Transparent Quotes &amp; Parts</div><div class="trust-sub">Upfront labor + compare parts across Amazon, RockAuto &amp; local stores.</div></div>
+      <div class="trust-box"><div class="trust-title">Transparent Quotes &amp; Parts</div><div class="trust-sub">Upfront labor + compare parts across Amazon, CarParts &amp; eBay.</div></div>
       <div class="trust-box"><div class="trust-title">Top 5 in Clackamas (2 Yrs Running)</div><div class="trust-sub">Rated among the top mobile mechanics in Clackamas. <a href="https://g.page/r/CVQEPx356UovEBM/review" target="_blank" rel="noopener" style="color:#0f2439; font-weight:800;">See Google Reviews</a></div></div>
     </div>
     <div onclick="switchView('resources')" style="cursor:pointer; background:linear-gradient(90deg,#b48327,#d4a017); color:#fff; border-radius:10px; padding:14px 18px; margin:0 0 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; box-shadow:0 2px 8px rgba(180,131,39,.45);">
@@ -407,7 +407,7 @@
     </section>
 
     <section class="card">
-      <div class="card-head">3. Compare &amp; Buy Parts (Amazon Affiliate + Multi-Source)</div>
+      <div class="card-head">3. Compare &amp; Buy Parts (Amazon, CarParts &amp; eBay — Our Affiliate Partners)</div>
       <div id="partsContainer" class="card-body"></div>
     </section>
 
@@ -1096,6 +1096,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
+  <script src="availability.js"></script>
   <script>
     function showToast(msg) {
       var t = document.getElementById('toast');
@@ -4021,12 +4022,11 @@
           '</div></div>' +
           '<div class="btn-row">' +
           '<a href="https://www.amazon.com/s?k=' + q + '&tag=' + encodeURIComponent(amazonTag) + '" target="_blank" rel="noopener" class="src-btn src-amz">Amazon</a>' +
-          '<a href="https://www.rockauto.com/en/partsearch/?partnum=' + rockQ + '" target="_blank" rel="noopener" class="src-btn src-rock">RockAuto</a>' +
-          '<a href="https://www.autozone.com/searchresult?searchText=' + q + '" target="_blank" rel="noopener" class="src-btn src-az">AutoZone</a>' +
-          '<a href="https://www.oreillyauto.com/search?q=' + q + '" target="_blank" rel="noopener" class="src-btn src-or">O\'Reilly</a>' +
+          '<a href="https://click.linksynergy.com/deeplink?id=OsxjxD8Dok8&mid=53571&murl=' + encodeURIComponent('https://www.carparts.com/search?q=' + searchTxt) + '" target="_blank" rel="noopener" class="src-btn src-rock">CarParts.com</a>' +
+          '<a href="' + ebayLink(q) + '" target="_blank" rel="noopener" class="src-btn src-or">eBay</a>' +
           '</div></div>';
       }
-      document.getElementById('partsContainer').innerHTML = pHtml || '<p style="font-size:13px; color:#64748b; margin:0;">Select a repair with parts above to see Amazon, RockAuto, AutoZone, and O\'Reilly links.</p>';
+      document.getElementById('partsContainer').innerHTML = pHtml || '<p style="font-size:13px; color:#64748b; margin:0;">Select a repair with parts above to see Amazon, CarParts.com, and eBay links.</p>';
     }
 
     // ================= AI ASSISTANT — CUSTOM JOB CALCULATOR =================
@@ -4222,9 +4222,8 @@
             var q = encodeURIComponent(pnum ? pnum : (getVehicleLabel() + ' ' + svc.query));
             var links = row.querySelectorAll('a');
             if (links[0]) links[0].href = 'https://www.amazon.com/s?k=' + q + '&tag=' + encodeURIComponent(amazonTag);
-            if (links[1]) links[1].href = 'https://www.rockauto.com/en/partsearch/?partnum=' + q;
-            if (links[2]) links[2].href = 'https://www.autozone.com/searchresult?searchText=' + q;
-            if (links[3]) links[3].href = 'https://www.oreillyauto.com/search?q=' + q;
+            if (links[1]) links[1].href = 'https://click.linksynergy.com/deeplink?id=OsxjxD8Dok8&mid=53571&murl=' + encodeURIComponent('https://www.carparts.com/search?q=' + (pnum ? pnum : (getVehicleLabel() + ' ' + svc.query)));
+            if (links[2]) links[2].href = ebayLink(q);
           }
         }
       }
@@ -4363,7 +4362,7 @@
         var mm = String(mo + 1).padStart(2, '0'), dd = String(d).padStart(2, '0');
         var dStr = yr + '-' + mm + '-' + dd;
         var isPast = d < todayNum;
-        var hasB = bookings.some(function(bk) { return bk.date === dStr; });
+        var hasB = bookings.some(function(bk) { return bk.date === dStr; }) || (window.REDEMPTION_BOOKED && window.REDEMPTION_BOOKED[dStr]);
         var cls = 'cal-day' + (isPast ? ' past' : '') + (dStr === selectedDateStr ? ' active' : '') + (hasB ? ' has-booked' : '');
         html += '<button type="button" ' + (isPast ? 'disabled' : 'data-caldate="' + dStr + '"') + ' class="' + cls + '">' + d + '</button>';
       }
@@ -4376,6 +4375,7 @@
     function updateSlotAvailability() {
       var taken = {};
       bookings.forEach(function(bk) { if (bk.date === selectedDateStr) taken[bk.slot] = true; });
+      if (window.REDEMPTION_BOOKED && window.REDEMPTION_BOOKED[selectedDateStr]) window.REDEMPTION_BOOKED[selectedDateStr].forEach(function(sl) { taken[sl] = true; });
       var btns = document.querySelectorAll('#slotContainer .slot-btn');
       for (var i = 0; i < btns.length; i++) {
         var sl = btns[i].getAttribute('data-slot');
@@ -4464,6 +4464,7 @@
       { cat: 'Supplies', name: 'TE GET .64 Connector Terminals — 24–22 AWG (1393367-1)', desc: "Genuine TE Connectivity socket terminals for GET .64 sealed connectors (like the 18-way housing 2203663-5): tin-plated F-crimp for 24–22 AWG wire (0.22–0.35 mm²). Ford cross: 3F2T-14474-SA. Use the real GET .64 terminal — the look-alike Generation Y .64 has a different lock-to-tip length and won\'t seat right in these housings. These are genuine TE parts sold through electronics distributors — the moment a verified Amazon or eBay listing shows up, it gets pinned here.", q: 'TE Connectivity 1393367-1 GET .64 terminal', fav: false, noEbay: true },
       { cat: 'Supplies', name: 'TE GET .64 Connector Terminals — 20–18 AWG (1393366-1)', desc: "Genuine TE Connectivity socket terminals for GET .64 sealed connectors (like the 18-way housing 2203663-5): tin-plated F-crimp for 20–18 AWG wire (0.50–0.75 mm²). Ford cross: 3F2T-14474-RA. Same warning as the smaller size: only a true GET .64 terminal locks in at the right depth. These are genuine TE parts sold through electronics distributors — the moment a verified Amazon or eBay listing shows up, it gets pinned here.", q: 'TE Connectivity 1393366-1 GET .64 terminal', fav: false, noEbay: true },
       { cat: 'Supplies', name: 'HUAKAYO Heat Shrink Tubing Roll Kit — 10 Sizes, 5:1', desc: "🧰 From De's own toolbox — the heat shrink he stocks for wiring repairs: ten sizes of dual-wall, adhesive-lined tubing on continuous rolls — 69.56 ft total — with a 5:1 shrink ratio and a marine-grade waterproof seal.", q: 'HUAKAYO heat shrink tubing roll kit 10 sizes 5:1', asin: 'B0GHDZGGDR', img: 'https://m.media-amazon.com/images/I/81uleKnpUtL.jpg', fav: false, noEbay: true, priceBtn: true },
+      { cat: 'Supplies', name: 'Business Cards — 16pt Premium, Full Color Both Sides (200 Count)', desc: "The cards I hand out — thick 16pt stock, full color front and back, and my design is already loaded for one-tap reorder. $34.90 for 200 when I checked (Dec 15, 2026 — prices change).", q: '16pt business cards 200 full color both sides', asin: 'B0F162CHKG', fav: false, priceBtn: true },
       { cat: 'Diagnostics', name: 'XTOOL D7 Bidirectional Scan Tool', desc: "🧰 From De's own toolbox — the scanner he personally runs on the job: full-system diagnostics, bidirectional active tests, ECU coding, 36+ reset services, CAN FD for newer vehicles. A required essential in the Apprenticeship Kit — every Redemption apprentice receives one at sign-up.", q: 'XTOOL D7 bidirectional scan tool OBD2 scanner', asin: 'B098LF38DS', img: 'assets/img-xtool.jpg', fav: true, kit: true, tag: 'APPRENTICESHIP KIT' },
       { cat: 'Diagnostics', name: 'TOPDON BT200 Battery Tester', desc: 'Vetted pick: accurate CCA, cranking & charging tests with printout.', q: 'TOPDON BT200 battery tester alternator', asin: 'B08CMPY86M', img: 'assets/img-topdon.jpg', fav: false },
       { cat: 'Diagnostics', name: 'Fluke 87V Multimeter', desc: "🧰 From De's own toolbox — the meter he personally runs: CAT III 1000V rated, lifetime warranty, the pro standard.", q: 'Fluke 87V industrial multimeter', asin: 'B0002YFD1K', img: 'https://m.media-amazon.com/images/I/61EeHlvZQPL.jpg', fav: true },
@@ -4509,7 +4510,8 @@
       var q = encodeURIComponent(query);
       var stores = [
         { name: 'Amazon (Your Affiliate)', badge: '#ff9900', tc: '#0f172a', note: 'Fast 1–2 day Prime shipping & verified buyer reviews', url: 'https://www.amazon.com/s?k=' + q + '&tag=' + encodeURIComponent(amazonTag) },
-        { name: 'RockAuto', badge: '#1d4ed8', tc: '#ffffff', note: 'Wholesale prices on tools & shop equipment too', url: '' },
+        { name: 'CarParts.com (Your Affiliate)', badge: '#1d4ed8', tc: '#ffffff', note: 'OEM & aftermarket parts with fitment by vehicle', url: 'https://click.linksynergy.com/deeplink?id=OsxjxD8Dok8&mid=53571&murl=' + encodeURIComponent('https://www.carparts.com/search?q=' + query) },
+        { name: 'RockAuto', badge: '#64748b', tc: '#ffffff', note: 'Wholesale prices on tools & shop equipment too', url: '' },
         { name: 'Harbor Freight', badge: '#b91c1c', tc: '#ffffff', note: 'Best budget value on jacks, impact wrenches & hand tools', url: '' },
         { name: 'AutoZone', badge: '#ea580c', tc: '#ffffff', note: 'Same-day local pickup on tools, jacks & garage gear', url: '' },
         { name: 'eBay', badge: '#0f766e', tc: '#ffffff', note: 'Used tools, kits & hard-to-find gear', url: ebayLink(q) }
@@ -4522,7 +4524,7 @@
           '</div>';
       }).join('');
       box.innerHTML = '<div class="card-head"><span>Side-by-Side Store Comparison: &ldquo;' + query.replace(/</g, '&lt;') + '&rdquo;</span>' +
-        '<span style="font-size:11px; color:#fbbf24;">Amazon &amp; eBay are our affiliate links; other stores shown for price info</span></div>' + rows;
+        '<span style="font-size:11px; color:#fbbf24;">Amazon, CarParts &amp; eBay are our affiliate links; other stores shown for price info</span></div>' + rows;
       box.classList.remove('hidden');
     }
 
