@@ -4295,6 +4295,7 @@
       document.getElementById('bookingConfirm').classList.remove('hidden');
       document.getElementById('smsSendBtn').href = 'sms:3607728205?body=' + encodeURIComponent(summary);
       postLead('Booking request', summary);
+      if (typeof gtag === 'function') { gtag('event', 'generate_lead', { method: 'booking_form' }); }
       showToast('Booking summary ready!');
     });
     document.getElementById('btnCopyBooking').addEventListener('click', function() {
