@@ -77,6 +77,9 @@
     .brand-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
     .brand-sub { margin: 2px 0 0 0; font-size: 12px; font-weight: 600; color: #fbbf24; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pay-card .ebay-price { display: block; width: 100%; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: #15803d; }
+    .pay-card .ebay-price[hidden] { display: none; }
+    .ebay-price-note { font-size: 12.5px; color: #64748b; margin-top: 10px; }
     .nav-bar {
       max-width: 960px;
       margin: 12px auto 0;
@@ -4557,6 +4560,15 @@
       box.classList.remove('hidden');
     }
 
+    // EBAY LIVE PRICES: hidden span after a Shop card's eBay button,
+    // filled by the trailing loader from the 4-hourly Browse API bake
+    // (keyed by the card's own search query, the Finder pattern). No
+    // priced/fresh entry -> the span stays hidden and the card renders
+    // exactly as before. Amazon buttons never carry a price.
+    function ebayPriceSpan(q) {
+      return '<span class="ebay-price" data-q="' + encodeURIComponent(q) + '" hidden></span>';
+    }
+
     function renderShop() {
       var grid = document.getElementById('shopGrid');
       var html = '';
@@ -4578,7 +4590,7 @@
           '<div class="btn-row">' +
           (it.direct === 'page' ? '<a href="' + it.url + '" class="src-btn" style="background:#0f766e;">See the Complete List &rarr;</a>' : it.direct === 'sms' ? '<a href="sms:+13607728205?&body=' + encodeURIComponent('Hi Redemption Mobile Service, I would like to book an oil change with ' + it.name + '. My vehicle is: ____') + '" class="src-btn" style="background:#0f766e;">&#128242; Text De to Book This Oil</a>' :
           (amz ? (it.priceBtn ? '<a href="' + amz + '" target="_blank" rel="sponsored nofollow noopener" class="src-btn" style="background:#15803d; color:#ffffff;">Amazon &mdash; See today\'s price</a>' : '<a href="' + amz + '" target="_blank" rel="noopener" class="src-btn src-amz">Amazon</a>') : '') +
-          (it.noEbay ? '' : '<a href="' + eb + '" target="_blank" rel="noopener" class="src-btn" style="background:#0f766e;">eBay</a>') +
+          (it.noEbay ? '' : '<a href="' + eb + '" target="_blank" rel="noopener" class="src-btn" style="background:#0f766e;">eBay</a>' + ebayPriceSpan(it.q)) +
           (amz ? '' : '<span class="src-btn" style="background:#e2e8f0; color:#94a3b8; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span>') +
           '<span class="src-btn" style="background:#94a3b8; cursor:default;" title="Shown for price info only">Harbor Freight</span>' +
           (it.noEbay ? '<span class="src-btn" style="background:#e2e8f0; color:#94a3b8; cursor:default;" title="No verified eBay listing for this item">eBay &mdash; No Listing Yet</span>' : '')) +
@@ -4587,6 +4599,7 @@
           '</div>';
       }
       grid.innerHTML = html;
+      if (window.rmsApplyEbayPrices) window.rmsApplyEbayPrices(grid);
     }
 
     document.getElementById('shopCats').addEventListener('click', function(e) {
@@ -5332,6 +5345,70 @@
       else window.addEventListener('load', rmsRestore);
     })();
   </script>
+
+<script>
+// EBAY LIVE PRICES — MAIN SITE (De, 2026-12-16: the cards' eBay
+// buttons showed no price). Fills .ebay-price spans from
+// /redemption-parts-finder/live-pricing/ebay-prices-main.json — same
+// origin, baked every 4 hours by the ebay-prices GitHub Actions
+// workflow in the parts-finder repo (Browse API: lowest total =
+// item + shipping, new + Buy It Now only, EPN campaign 5339257663),
+// keyed by each Shop card's own search query — the Parts Finder
+// pattern. eBay license: displayed data must be <= 6 hours old —
+// any price older than 6 hours (per-entry fetchedAt) stays hidden,
+// and a stale, missing or failed feed leaves every card exactly as
+// it renders without this script. Amazon buttons never carry a
+// price (Amazon prices come only from the Creators API feed, still
+// in eligibility review).
+(function () {
+var RMS_EBAY_PRICES = null;
+var RMS_EBAY_MAX_AGE = 6 * 60 * 60 * 1000;
+var RMS_EBAY_FEED = '/redemption-parts-finder/live-pricing/ebay-prices-main.json';
+function rmsFmtEbayTime(iso) {
+try {
+return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' PT';
+} catch (e) { return ''; }
+}
+window.rmsApplyEbayPrices = function (root) {
+if (!RMS_EBAY_PRICES || !root || !root.querySelectorAll) return;
+var spans = root.querySelectorAll('.ebay-price');
+for (var i = 0; i < spans.length; i++) {
+var span = spans[i];
+if (!span.hidden) continue;
+var q = '';
+try { q = decodeURIComponent(span.getAttribute('data-q') || ''); } catch (e) { continue; }
+var p = RMS_EBAY_PRICES.prices ? RMS_EBAY_PRICES.prices[q] : null;
+if (!p || typeof p.fromPrice !== 'number') continue;
+var t = Date.parse(p.fetchedAt || RMS_EBAY_PRICES.generatedAt || '');
+if (!t || (Date.now() - t) > RMS_EBAY_MAX_AGE) continue;
+span.textContent = 'from $' + p.fromPrice.toFixed(2) + ' \u00b7 checked ' + rmsFmtEbayTime(p.fetchedAt);
+span.hidden = false;
+if (!document.querySelector('.ebay-price-note')) {
+var grid = document.getElementById('shopGrid');
+if (grid && grid.parentNode) {
+var note = document.createElement('p');
+note.className = 'ebay-price-note';
+note.textContent = 'eBay prices above are the lowest total price (item + shipping) for a new Buy It Now listing, checked at the time shown \u2014 tap through for today\u2019s price.';
+grid.parentNode.insertBefore(note, grid.nextSibling);
+}
+}
+}
+};
+function rmsLoadEbayPrices() {
+if (!window.fetch) return;
+fetch(RMS_EBAY_FEED, { cache: 'no-cache' })
+.then(function (r) { return r.ok ? r.json() : null; })
+.then(function (j) {
+if (!j) return;
+RMS_EBAY_PRICES = j;
+window.rmsApplyEbayPrices(document);
+})
+.catch(function () {});
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rmsLoadEbayPrices);
+else rmsLoadEbayPrices();
+})();
+</script>
 
 </body>
 </html>
