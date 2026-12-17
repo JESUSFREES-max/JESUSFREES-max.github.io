@@ -802,6 +802,7 @@
               <button type="button" data-cat="Maintenance" class="amt-btn" style="padding:6px 10px; font-size:12px;">Fluids &amp; Care</button>
               <button type="button" data-cat="Apparel" class="amt-btn" style="padding:6px 10px; font-size:12px;">Apparel &amp; Merch</button>
               <button type="button" data-cat="Supplies" class="amt-btn" style="padding:6px 10px; font-size:12px;">Supplies</button>
+              <button type="button" data-cat="Battery Adapters" class="amt-btn" style="padding:6px 10px; font-size:12px;">Battery Adapters</button>
             </div>
           </div>
         </div>
@@ -4511,6 +4512,7 @@
       { cat: 'Maintenance', name: 'AMSOIL Signature Series 10W-30', desc: "Premium tier: AMSOIL Signature Series 100% synthetic — the 10W-30 that won our head-to-head comparison on wear protection and additive reserve, rated up to 25,000 miles in normal service. De installs it — text to book your AMSOIL oil change.", q: 'AMSOIL Signature Series 10W-30', fav: false, direct: 'sms', tag: 'PREMIUM TIER' },
       { cat: 'Apparel', name: 'Red Kap Twill Action Back Coverall (CT10) — Navy', desc: "Researched pick — the best-value mechanic coverall we found: 7.25 oz twill, action-back pleats, and ZeroSkratch covered hardware, so no exposed snaps or zippers scratch a customer's paint. Order by measurement, not letters: your chest AND your belly-button waist — the larger number wins — and size up for working room. Runs to chest 62 (about 4XL).", q: 'Red Kap CT10 twill action back coverall navy', asin: 'B007EYYRKO', fav: false, noEbay: true, priceBtn: true },
       { cat: 'Apparel', name: 'Red Kap SP24 Solid Mechanic Shirt — Short Sleeve, Navy', desc: "Researched pick: the true solid Red Kap shop shirt — their Performance Plus line is two-tone only; this one is solid navy. 4.25 oz Touchtex poplin that holds its color, releases soil and wicks moisture, rated for industrial laundering. Sizes S–6XL.", q: 'Red Kap SP24 short sleeve industrial work shirt navy', asin: 'B005HV6T8E', fav: false, noEbay: true, priceBtn: true },
+      { cat: 'Battery Adapters', name: 'Hercules 20V Battery Adapters — Complete List', desc: "Every third-party adapter that crosses Hercules 20V batteries with other brands' tools — both directions (Hercules battery into other tools, other batteries into Hercules tools), every brand, on one searchable page.", q: 'Hercules 20V battery adapter', img: 'assets/img-hercimpact.jpg', fav: false, direct: 'page', url: 'battery-adapters.html' },
     ];
     var activeShopCat = 'All';
 
@@ -4566,7 +4568,7 @@
           '<div style="font-size:14px; font-weight:800; color:#0f2439; margin-top:6px;">' + it.name + '</div>' +
           '<div style="font-size:12px; color:#64748b; margin-top:3px;">' + it.desc + '</div></div>' +
           '<div class="btn-row">' +
-          (it.direct === 'sms' ? '<a href="sms:+13607728205?&body=' + encodeURIComponent('Hi Redemption Mobile Service, I would like to book an oil change with ' + it.name + '. My vehicle is: ____') + '" class="src-btn" style="background:#0f766e;">&#128242; Text De to Book This Oil</a>' :
+          (it.direct === 'page' ? '<a href="' + it.url + '" class="src-btn" style="background:#0f766e;">See the Complete List &rarr;</a>' : it.direct === 'sms' ? '<a href="sms:+13607728205?&body=' + encodeURIComponent('Hi Redemption Mobile Service, I would like to book an oil change with ' + it.name + '. My vehicle is: ____') + '" class="src-btn" style="background:#0f766e;">&#128242; Text De to Book This Oil</a>' :
           (amz ? (it.priceBtn ? '<a href="' + amz + '" target="_blank" rel="sponsored nofollow noopener" class="src-btn" style="background:#15803d; color:#ffffff;">Amazon &mdash; See today\'s price</a>' : '<a href="' + amz + '" target="_blank" rel="noopener" class="src-btn src-amz">Amazon</a>') : '') +
           (it.noEbay ? '' : '<a href="' + eb + '" target="_blank" rel="noopener" class="src-btn" style="background:#0f766e;">eBay</a>') +
           (amz ? '' : '<span class="src-btn" style="background:#e2e8f0; color:#94a3b8; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span>') +
