@@ -27,6 +27,9 @@
   p.txt { font-size:13.5px; color:#334155; line-height:1.55; }
   .resource { padding-top:12px; }
   .resource:first-child { padding-top:0; }
+  .resource.depick { border:3px solid #7c3aed; border-radius:12px; padding:12px 14px; margin-top:12px; background:rgba(124,58,237,.05); box-shadow:0 0 0 3px rgba(124,58,237,.15), 0 0 16px rgba(124,58,237,.35); }
+  .pick-badge { display:inline-block; background:#7c3aed; color:#fff; font-size:11px; font-weight:900; letter-spacing:.06em; padding:3px 9px; border-radius:999px; vertical-align:middle; margin-left:8px; }
+  .pick-legend { font-size:13px; color:#4c1d95; margin:10px 0 0; }
   #resourceSearch { width:100%; font-size:16px; padding:12px 14px; border:2px solid #0f2439; border-radius:10px; }
   #searchCount { font-size:13px; color:#475569; margin:8px 0 0; }
   #noResults { display:none; font-size:14px; color:#334155; background:#fef3c7; border-radius:8px; padding:10px 14px; margin-top:10px; }
@@ -69,6 +72,7 @@
     <div class="card-body">
       <input type="search" id="resourceSearch" placeholder="Search resources — try &quot;wiring&quot;, &quot;Hyundai&quot;, &quot;VIN&quot;, &quot;interchange&quot;…" aria-label="Search resources">
       <p id="searchCount"></p>
+      <p class="pick-legend">🟣 Cards with the <strong>purple outline</strong> are <strong>★ DE'S PICKS</strong> — the resources De personally uses in the shop.</p>
       <div id="noResults">No resource matches that search. Try a shorter word — a make (&ldquo;Hyundai&rdquo;), a topic (&ldquo;wiring&rdquo;, &ldquo;manual&rdquo;, &ldquo;price&rdquo;), or clear the box to see everything.</div>
       <div class="catnav">
         <a href="#cat-manuals">Repair Manuals</a>
@@ -91,13 +95,13 @@
         <p class="txt">The real professional manual: step-by-step repair procedures, wiring diagrams, and service bulletins. Free online with a <strong>Multnomah County Library</strong> card — and Clackamas County residents can get that card free. On the Vancouver side, <strong>Fort Vancouver Regional Libraries</strong> carries it too.</p>
         <p style="display:flex; gap:10px; flex-wrap:wrap;"><a class="btn" href="https://multcolib.org/resource/chilton-library" target="_blank" rel="noopener">Chilton — Multnomah County</a><a class="btn alt" href="https://www.fvrl.org/resource/chilton-library/" target="_blank" rel="noopener">Chilton — Fort Vancouver</a></p>
       </div>
-      <div class="resource" data-keywords="operation charm factory service manual repair older cars wiring diagrams free">
-        <div class="item-title">🔧 Operation CHARM — Free Factory Manuals Online</div>
+      <div class="resource depick" data-keywords="operation charm factory service manual repair older cars wiring diagrams free pick des pick">
+        <div class="item-title">🔧 Operation CHARM — Free Factory Manuals Online<span class="pick-badge">★ DE'S PICK</span></div>
         <p class="txt">Factory service manuals you can read right in your browser, no signup. Strongest on vehicles through about 2013 — great for older cars and trucks.</p>
         <p><a class="btn" href="https://charm.li/" target="_blank" rel="noopener">Open Operation CHARM — Free</a></p>
       </div>
-      <div class="resource" data-keywords="lemon manuals factory service manual newer cars repair wiring diagrams">
-        <div class="item-title">🍋 LEMON Manuals — For Newer Cars (Through 2025)</div>
+      <div class="resource depick" data-keywords="lemon manuals factory service manual newer cars repair wiring diagrams pick des pick">
+        <div class="item-title">🍋 LEMON Manuals — For Newer Cars (Through 2025)<span class="pick-badge">★ DE'S PICK</span></div>
         <p class="txt">From the same project as Operation CHARM, covering newer models CHARM doesn&rsquo;t have — manuals from 1960 through 2025. Also free; the site can run slow at times.</p>
         <p><a class="btn" href="https://lemon-manuals.la/" target="_blank" rel="noopener">Open LEMON Manuals — Free</a></p>
       </div>
