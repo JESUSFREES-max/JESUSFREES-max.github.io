@@ -26,6 +26,37 @@
     .help { text-align:left; background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 16px; font-size:13.5px; line-height:1.6; color:#cbd5e1; margin-top:16px; }
     .help b { color:#fbbf24; }
     .fine { font-size:12px; color:#94a3b8; margin-top:18px; line-height:1.5; }
+  
+    /* Top category nav-bar (copied from index.html 2026-12-18) */
+    .nav-bar {
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f2439;
+      cursor: pointer;
+      text-align: center;
+    }
+    a.nav-btn { text-decoration: none; font-family: inherit; }
+    .nav-btn.active {
+      background: #0f2439;
+      border-color: #0f2439;
+      color: #ffffff;
+      border-bottom: 3px solid #b48327;
+    }
+    @media print { .no-print { display: none !important; } }
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Z3N8G4D63"></script>
@@ -41,6 +72,21 @@
     <a href="https://jesusfrees-max.github.io/" aria-label="Redemption Mobile Service LLC — home"><img class="logo" src="assets/icon-512-tm.png" alt="Redemption Mobile Service LLC crest"></a>
     <h1>Redemption Contractor App</h1>
     <p class="sub">For mechanics who work with Redemption Mobile Service LLC. Apply, get approved by Denis, and jobs come to you by text. Install this app to keep the application one tap away.</p>
+
+  <nav class="nav-bar no-print" aria-label="Site Views">
+    <a id="navQuote" class="nav-btn" href="https://jesusfrees-max.github.io/">Customer Quote &amp; Booking</a>
+    <a id="navInspect" class="nav-btn" href="https://jesusfrees-max.github.io/?view=inspect">Inspections and Forms</a>
+    <a id="navPay" class="nav-btn" href="https://jesusfrees-max.github.io/?view=pay">Payments &amp; Donations</a>
+    <a id="navPortal" class="nav-btn" href="https://jesusfrees-max.github.io/?view=portal">Portals &amp; Calendar</a>
+    <a id="navShop" class="nav-btn" href="https://jesusfrees-max.github.io/?view=shop">Shop &amp; Gear</a>
+    <a id="navParts" class="nav-btn" href="https://jesusfrees-max.github.io/?view=parts">Shop Parts</a>
+    <a id="navBuy" class="nav-btn" href="https://jesusfrees-max.github.io/?view=buy">We Buy Cars</a>
+    <a id="navHybrid" class="nav-btn" href="https://jesusfrees-max.github.io/?view=hybrid">Hybrid Batteries</a>
+    <a id="navResources" class="nav-btn" href="https://jesusfrees-max.github.io/?view=resources">Free Resources</a>
+    <a id="navGallery" class="nav-btn" href="https://jesusfrees-max.github.io/?view=gallery">📸 Recent Work</a>
+    <a id="navBlog" class="nav-btn" href="https://jesusfrees-max.github.io/blog.html">📰 Blog</a>
+  </nav>
+
     <button id="btnInstall" class="btn btn-gold" type="button">📲 Install the Contractor App</button>
     <a class="btn btn-navy" href="careers.html">🔧 Apply to Work With Redemption</a>
     <div class="help"><b>How it works:</b> Everyone starts as an on-call independent contractor. Jobs are offered by text — you take the ones you want. You're paid per job: you keep 60% of the labor, agreed before you take it — no surprises. Pick and choose when you work — warranty work is never forced on you. Loaner truck-and-tool sets are coming soon, at a lower split. You're responsible for your own taxes and insurance.</div>

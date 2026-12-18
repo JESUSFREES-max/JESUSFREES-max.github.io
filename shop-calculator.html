@@ -42,7 +42,38 @@
   .copybtn { width: 100%; margin-top: 10px; background: #1d3a6e; color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
   .note { color: #8d83a0; font-size: 12px; text-align: center; margin-top: 16px; line-height: 1.6; }
   .hidden { display: none; }
-</style>
+
+    /* Top category nav-bar (copied from index.html 2026-12-18) */
+    .nav-bar {
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f2439;
+      cursor: pointer;
+      text-align: center;
+    }
+    a.nav-btn { text-decoration: none; font-family: inherit; }
+    .nav-btn.active {
+      background: #0f2439;
+      border-color: #0f2439;
+      color: #ffffff;
+      border-bottom: 3px solid #b48327;
+    }
+    @media print { .no-print { display: none !important; } }
+  </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Z3N8G4D63"></script>
   <script>
@@ -58,6 +89,21 @@
   <h1>SHOP HOURS CALCULATOR</h1>
   <div class="sub">Redemption Mobile Service — De's pricing, baked in</div>
 </header>
+
+  <nav class="nav-bar no-print" aria-label="Site Views">
+    <a id="navQuote" class="nav-btn" href="https://jesusfrees-max.github.io/">Customer Quote &amp; Booking</a>
+    <a id="navInspect" class="nav-btn" href="https://jesusfrees-max.github.io/?view=inspect">Inspections and Forms</a>
+    <a id="navPay" class="nav-btn" href="https://jesusfrees-max.github.io/?view=pay">Payments &amp; Donations</a>
+    <a id="navPortal" class="nav-btn" href="https://jesusfrees-max.github.io/?view=portal">Portals &amp; Calendar</a>
+    <a id="navShop" class="nav-btn" href="https://jesusfrees-max.github.io/?view=shop">Shop &amp; Gear</a>
+    <a id="navParts" class="nav-btn" href="https://jesusfrees-max.github.io/?view=parts">Shop Parts</a>
+    <a id="navBuy" class="nav-btn" href="https://jesusfrees-max.github.io/?view=buy">We Buy Cars</a>
+    <a id="navHybrid" class="nav-btn" href="https://jesusfrees-max.github.io/?view=hybrid">Hybrid Batteries</a>
+    <a id="navResources" class="nav-btn" href="https://jesusfrees-max.github.io/?view=resources">Free Resources</a>
+    <a id="navGallery" class="nav-btn" href="https://jesusfrees-max.github.io/?view=gallery">📸 Recent Work</a>
+    <a id="navBlog" class="nav-btn" href="https://jesusfrees-max.github.io/blog.html">📰 Blog</a>
+  </nav>
+
 
 <div class="card">
   <label for="preset">Standard job — tap to fill hours &amp; parts</label>
