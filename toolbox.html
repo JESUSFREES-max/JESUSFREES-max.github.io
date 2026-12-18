@@ -9,23 +9,23 @@
 <link rel="icon" type="image/png" href="assets/icon-192-tm.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background:#02020a; color:#e2e8f0; font-family: Arial, Helvetica, sans-serif; line-height:1.55; }
+  body { background:#0a0a14; color:#e2e8f0; font-family: Arial, Helvetica, sans-serif; line-height:1.55; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 18px 16px 40px; }
   header { display:flex; align-items:center; gap:12px; padding:10px 0 16px; }
   header img { width:52px; height:52px; border-radius:10px; }
   header .name { font-weight:900; font-size:19px; color:#fff; }
   header .sub { font-size:12.5px; color:#fbbf24; font-weight:700; letter-spacing:.4px; }
-  .callbtn { margin-left:auto; background:#e0a966; color:#1a1206; font-weight:900; padding:11px 16px; border-radius:10px; text-decoration:none; font-size:15px; white-space:nowrap; }
-  .sharebar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#0a0a14; border:1px solid #1e293b; border-radius:10px; padding:9px 12px; margin-bottom:18px; }
+  .callbtn { margin-left:auto; background:#b48327; color:#ffffff; font-weight:900; padding:11px 16px; border-radius:10px; text-decoration:none; font-size:15px; white-space:nowrap; }
+  .sharebar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#0a0a14; border:1px solid #334155; border-radius:10px; padding:9px 12px; margin-bottom:18px; }
   .sharebar .lbl { font-size:11px; font-weight:900; color:#fbbf24; letter-spacing:.6px; }
   .sharebar .url { font-size:12.5px; color:#cbd5e1; user-select:all; word-break:break-all; flex:1 1 220px; }
   .sharebar button { border:none; cursor:pointer; font-weight:800; font-size:12.5px; padding:8px 12px; border-radius:8px; }
-  .btn-share { background:#e0a966; color:#1a1206; }
+  .btn-share { background:#b48327; color:#ffffff; }
   .btn-copy { background:#0f2439; color:#fff; border:1px solid #334155 !important; }
   h1 { font-size:30px; color:#fff; line-height:1.2; margin-bottom:10px; }
-  h1 .gold { color:#e0a966; }
+  h1 .gold { color:#b48327; }
   .intro { font-size:15.5px; color:#cbd5e1; margin-bottom:20px; }
-  .card { background:#0a0a14; border:1px solid #1e293b; border-radius:14px; padding:18px; margin-bottom:16px; }
+  .card { background:#0a0a14; border:1px solid #334155; border-radius:14px; padding:18px; margin-bottom:16px; }
   .card h2 { font-size:19px; color:#fff; margin-bottom:12px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
   .prod { background:#0f2439; border-radius:12px; padding:14px; display:flex; flex-direction:column; }
@@ -33,7 +33,7 @@
   .prod .pname { font-weight:800; color:#fff; font-size:15px; margin-bottom:4px; }
   .prod .fav { color:#fbbf24; font-size:12px; font-weight:900; letter-spacing:.4px; }
   .prod .pdesc { font-size:13px; color:#94a3b8; flex:1; margin-bottom:12px; }
-  .prod a.buy { display:block; text-align:center; background:#e0a966; color:#1a1206; font-weight:900; padding:11px; border-radius:8px; text-decoration:none; font-size:14.5px; }
+  .prod a.buy { display:block; text-align:center; background:#b48327; color:#ffffff; font-weight:900; padding:11px; border-radius:8px; text-decoration:none; font-size:14.5px; }
   .prod a.research { display:block; text-align:center; background:#4169E1; color:#ffffff; font-weight:900; padding:11px; border-radius:8px; text-decoration:none; font-size:14.5px; margin-top:8px; }
   .prod .ebay-price { display:block; margin-top:6px; font-size:12.5px; font-weight:700; color:#9fd3a8; }
   .prod .ebay-price[hidden] { display:none; }
@@ -42,12 +42,12 @@
   p.small { font-size:12.5px; color:#94a3b8; margin-top:10px; }
   .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
   .cta-row a { flex:1 1 200px; text-align:center; padding:14px; border-radius:10px; font-weight:900; text-decoration:none; font-size:16px; }
-  .cta-call { background:#e0a966; color:#1a1206; }
+  .cta-call { background:#b48327; color:#ffffff; }
   .cta-quote { background:#0f2439; color:#fff; border:1px solid #334155; }
-  footer { margin-top:26px; padding-top:16px; border-top:1px solid #1e293b; font-size:12.5px; color:#94a3b8; text-align:center; }
+  footer { margin-top:26px; padding-top:16px; border-top:1px solid #334155; font-size:12.5px; color:#94a3b8; text-align:center; }
   footer .verse { color:#fbbf24; font-weight:700; }
-  footer .verse-name { color:#38bdf8; font-weight:900; font-size:17px; letter-spacing:.6px; margin-bottom:3px; }
-  .affiliate-disclosure { font-size:15px; line-height:1.55; color:#e2e8f0; background:#0f2439; border:1px solid #e0a966; border-radius:10px; padding:12px 16px; margin-bottom:20px; }
+  footer .verse-name { color:#0284c7; font-weight:900; font-size:17px; letter-spacing:.6px; margin-bottom:3px; }
+  .affiliate-disclosure { font-size:15px; line-height:1.55; color:#e2e8f0; background:#0f2439; border:1px solid #b48327; border-radius:10px; padding:12px 16px; margin-bottom:20px; }
 
     /* Top category nav-bar (copied from index.html 2026-12-18) */
     .nav-bar {
@@ -138,9 +138,9 @@
         <p class="pdesc">My pick — the value way to house BOTH point types: two 243-piece sets, each in its own 3-drawer storage box (the pair is two boxes — no single box holds both point types). 90-tooth ratchets — the 80966&rsquo;s ratchets took #1 in Project Farm&rsquo;s 10-set ratchet test — plus long-pattern combo wrenches, hex bit sockets, nut drivers and spark plug sockets. Honest holes: NO 1/2 in. deep sockets in either set · 1/2 in. SAE skips 1-5/16 in. &amp; 1-3/8 in. · 1/2 in. metric caps at 24mm · 3/8 in. deep metric stops at 19mm. Warranty: lifetime — but claims go through GearWrench by online form + photo (replacement shipped free, no receipt needed). Home Depot does NOT swap these in store, and bit sockets and cases are not covered by the lifetime warranty.</p>
         <a class="buy" href="https://www.amazon.com/dp/B001F0QJGS?tag=redemptionm06-20" target="_blank" rel="noopener" style="outline:3px solid #5b21b6; outline-offset:2px; box-shadow:0 0 12px 2px rgba(139,92,246,.65), 0 0 3px 1px rgba(196,181,253,.9); background-image:linear-gradient(135deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 45%);">80966 6-Point — See it on Amazon →</a>
         <a class="buy" href="https://www.amazon.com/dp/B07QLNVJJ1?tag=redemptionm06-20" target="_blank" rel="noopener" style="margin-top:8px; outline:3px solid #5b21b6; outline-offset:2px; box-shadow:0 0 12px 2px rgba(139,92,246,.65), 0 0 3px 1px rgba(196,181,253,.9); background-image:linear-gradient(135deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 45%);">80972 12-Point — See it on Amazon →</a>
-        <span style="display:inline-block; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;">Home Depot lists 80966 at $354.88 — price check only, no affiliate link yet</span>
-        <span style="display:inline-block; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;">Home Depot lists 80972 at $301.08 — price check only, no affiliate link yet</span>
-        <span style="display:inline-block; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;">Home Depot lists 80966 at $354.88 — price check only, no affiliate link yet</span>
+        <span style="display:inline-block; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;">Home Depot lists 80972 at $301.08 — price check only, no affiliate link yet</span>
+        <span style="display:inline-block; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>      <div class="prod">
         <img src="assets/img-workpro450.jpg" alt="WORKPRO 450-piece mechanics tool set with blow-molded case">
         <div class="pname">WORKPRO 450-Piece Mechanics Tool Set</div>
@@ -218,7 +218,7 @@
         <div class="pname">Hercules 20V Brushless High-Torque Impact Wrench</div>
         <div class="fav">★ MECHANIC&rsquo;S FAVORITE</div>
         <p class="pdesc">The 1/2-inch impact I personally break lug nuts and crank bolts with, day in and day out.</p>
-        <a class="buy" href="https://www.ebay.com/itm/406791747456?mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339257663&amp;toolid=10001&amp;mkevt=1" target="_blank" rel="noopener" style="margin-right:8px;">See it on eBay →</a><span class="ebay-price" data-q="itm:406791747456" hidden></span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span>
+        <a class="buy" href="https://www.ebay.com/itm/406791747456?mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339257663&amp;toolid=10001&amp;mkevt=1" target="_blank" rel="noopener" style="margin-right:8px;">See it on eBay →</a><span class="ebay-price" data-q="itm:406791747456" hidden></span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/81gfRTRx6PL.jpg" alt="SEDY 22-Piece No-Spill Coolant Filling Funnel Kit">
@@ -268,7 +268,7 @@
   <div class="card">
     <h2>🔋 Hercules 20V Battery Adapters — The Complete List</h2>
     <p style="font-size:14px; color:#e2e8f0; margin-bottom:12px;">Hercules 20V batteries only fit Hercules tools out of the box — third-party adapters are how people cross brands. The full list got too long for this page, so it now lives on its own page: both directions (Hercules battery → other brands&rsquo; tools, and other brands&rsquo; batteries → Hercules tools), every brand, searchable.</p>
-    <a href="battery-adapters.html" style="display:block; text-align:center; background:#e0a966; color:#1a1206; font-weight:900; padding:11px; border-radius:8px; text-decoration:none; font-size:14.5px;">See the Complete Adapter List →</a>
+    <a href="battery-adapters.html" style="display:block; text-align:center; background:#b48327; color:#ffffff; font-weight:900; padding:11px; border-radius:8px; text-decoration:none; font-size:14.5px;">See the Complete Adapter List →</a>
   </div>
 
   <div class="card">
@@ -285,7 +285,7 @@
         <div style="margin:0 0 6px;"><span style="display:inline-block; padding:2px 9px; border-radius:999px; background:#d4af37; color:#33270a; font-size:11.5px; font-weight:900;">★ De&rsquo;s Personal Pick — I buy this one myself</span></div>
         <p class="pdesc">The oil De prefers to install: Fluid Titanium formula. Castrol rates it up to 25,000 miles between changes; De&rsquo;s interval is 6,000 miles.</p>
         <a class="buy" href="https://www.amazon.com/dp/B00IPS3GMI?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" style="background:#15803d; color:#ffffff;">Amazon — See today&rsquo;s price →</a>
-        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <a href="https://www.amazon.com/dp/B0DGVBJFDW?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" data-photo-link="1" data-store="Amazon" data-part="Castrol EDGE Extended Performance 0W-20 5-quart jug" style="text-decoration:none;">
@@ -296,7 +296,7 @@
         <div style="margin:2px 0 6px;"><span style="display:inline-block; padding:2px 9px; border-radius:999px; background:#5b21b6; color:#ffffff; font-size:11.5px; font-weight:900;">★ DE&rsquo;S PICK</span></div>
         <p class="pdesc">The oil De prefers to install: Fluid Titanium formula. Castrol rates it up to 25,000 miles between changes; De&rsquo;s interval is 6,000 miles.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DGVBJFDW?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" style="background:#15803d; color:#ffffff;">Amazon — See today&rsquo;s price →</a>
-        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <a href="https://www.amazon.com/dp/B00JGQM1WO?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" data-photo-link="1" data-store="Amazon" data-part="Castrol EDGE Extended Performance 5W-20 5-quart jug" style="text-decoration:none;">
@@ -307,11 +307,11 @@
         <div style="margin:2px 0 6px;"><span style="display:inline-block; padding:2px 9px; border-radius:999px; background:#5b21b6; color:#ffffff; font-size:11.5px; font-weight:900;">★ DE&rsquo;S PICK</span></div>
         <p class="pdesc">The oil De prefers to install: Fluid Titanium formula. Castrol rates it up to 25,000 miles between changes; De&rsquo;s interval is 6,000 miles.</p>
         <a class="buy" href="https://www.amazon.com/dp/B00JGQM1WO?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" style="background:#15803d; color:#ffffff;">Amazon — See today&rsquo;s price →</a>
-        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
     <p class="small" style="font-size:13.5px;">Gold means De buys and runs that exact jug himself; purple is De&rsquo;s Pick. <a class="research-btn" href="https://jesusfrees-max.github.io/redemption-parts-finder/castrol-edge-extended-performance-5w-30.html" target="_blank" rel="noopener">📖 FULL RESEARCH — ★ De&rsquo;s Pick →</a><br>
-    Not sure which grade or how many quarts your car takes? <a href="https://jesusfrees-max.github.io/redemption-parts-finder/" style="color:#7dd3fc; font-weight:800;">Look your car up in the Parts Finder →</a></p>
+    Not sure which grade or how many quarts your car takes? <a href="https://jesusfrees-max.github.io/redemption-parts-finder/" style="color:#0284c7; font-weight:800;">Look your car up in the Parts Finder →</a></p>
   </div>
 
   <div class="card">
@@ -333,7 +333,7 @@
         <div style="margin:2px 0 6px;"><span style="display:inline-block; padding:2px 9px; border-radius:999px; background:#0f2439; color:#ffffff; font-size:11.5px; font-weight:900;">#2 — BEST VALUE IN OUR 10W-30 TEST</span></div>
         <p class="pdesc">The runner-up: full synthetic made from natural gas (PurePlus GTL) — near-winner wear protection at a value price.</p>
         <a class="buy" href="https://www.amazon.com/dp/B00JMCCSRK?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" style="background:#15803d; color:#ffffff;">Amazon — See today&rsquo;s price →</a>
-        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>
@@ -351,7 +351,7 @@
         <div style="margin:2px 0 6px;"><span style="display:inline-block; padding:2px 9px; border-radius:999px; background:#0f2439; color:#ffffff; font-size:11.5px; font-weight:900;">WORKWEAR PICK</span></div>
         <p class="pdesc">Researched pick — the best-value coverall we found: 7.25 oz twill, action-back pleats, and ZeroSkratch covered hardware, so no exposed snaps or zippers scratch a customer&rsquo;s paint. Order by measurement, not letters: chest AND belly-button waist — the larger number wins — and size up for working room. Runs to chest 62 (about 4XL).</p>
         <a class="buy" href="https://www.amazon.com/dp/B007EYYRKO?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" style="background:#15803d; color:#ffffff;">Amazon — See today&rsquo;s price →</a>
-        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://www.redkap.com/dw/image/v2/BDCD_PRD/on/demandware.static/-/Sites-redkap-master-catalog/default/dwf966af91/SP24-SOLID/SPS_RK_SP24NV_F.png?sw=1600&amp;" alt="Red Kap SP24 Solid Mechanic Shirt — Short Sleeve, Navy">
@@ -362,7 +362,7 @@
         <div style="margin:2px 0 6px;"><span style="display:inline-block; padding:2px 9px; border-radius:999px; background:#0f2439; color:#ffffff; font-size:11.5px; font-weight:900;">WORKWEAR PICK</span></div>
         <p class="pdesc">Researched pick — the true solid Red Kap shop shirt: their Performance Plus line is two-tone only, this one is solid navy. 4.25 oz Touchtex poplin holds its color, releases soil, and is rated for industrial laundering. Sizes S–6XL.</p>
         <a class="buy" href="https://www.amazon.com/dp/B005HV6T8E?tag=redemptionm06-20" target="_blank" rel="sponsored nofollow noopener" style="background:#15803d; color:#ffffff;">Amazon — See today&rsquo;s price →</a>
-        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:block; text-align:center; margin-top:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; font-size:13px; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>
@@ -376,34 +376,34 @@
         <div class="pname">OBDLink MX+ Bluetooth OBD2 Scanner</div>
         <p class="pdesc">The Bluetooth OBD2 adapter De runs with FORScan — reads the MS-CAN modules most adapters miss.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07JFRFJG6?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71nld8bkS0L.jpg" alt="Vgate vLinker FS USB OBD2 Adapter">
         <div class="pname">Vgate vLinker FS USB OBD2 Adapter</div>
         <p class="pdesc">USB OBD2 adapter built for FORScan — the wired link for Ford and Mazda diagnostics and module work.</p>
         <a class="buy" href="https://www.amazon.com/dp/B094Z7PBLS?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/ad7e8064-c698-42d0-905a-f1090b72d39b.__CR0,0,970,600_PT0_SX970_V1___.jpg" alt="CMTOOL OBD2 Breakout Box">
         <div class="pname">CMTOOL OBD2 Breakout Box</div>
         <p class="pdesc">OBD2 breakout box — test the signal at every pin without back-probing the harness.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0B21F5MCT?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61gOiCOEhWL.jpg" alt="Power Probe 3000 Circuit Tracer (ECT3000)">
         <div class="pname">Power Probe 3000 Circuit Tracer (ECT3000)</div>
         <p class="pdesc">Circuit tracer and tester — finds shorts and open circuits without tearing the harness apart.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0719JV971?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         
         <div class="pname">ATOBLIN Automotive Wire Tracer</div>
         <p class="pdesc">Wire tracer for chasing breaks and shorts through a harness. In De's kit.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/51dhkE3opxL.jpg" alt="UNI-T UT210E Mini Clamp Meter">
@@ -416,7 +416,7 @@
         <div class="pname">BTMETER Megohmmeter Insulation Tester (1000V)</div>
         <p class="pdesc">Insulation resistance tester up to 1000V — for checking motor windings and insulation faults.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0BZRKFS9R?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/712ay+M+7HL.jpg" alt="Thermal Master P2 Thermal Camera (Android USB-C)">
@@ -428,28 +428,28 @@
         <div class="pname">Shkalacar Wireless Chassis Ears</div>
         <p class="pdesc">Wireless chassis ears — clip the transmitters on and listen for the noise while you drive.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0CCPBF9HJ?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61VwjyabwWL._SY800_.jpg" alt="QWORK Mechanics Stethoscope Kit">
         <div class="pname">QWORK Mechanics Stethoscope Kit</div>
         <p class="pdesc">Mechanic's stethoscope kit — pinpoints bearing, injector, and vacuum noises by ear.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DBKKLBXN?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61NTI-8XuqL._SY800_.jpg" alt="Exhaust Back Pressure Tester Kit">
         <div class="pname">Exhaust Back Pressure Tester Kit</div>
         <p class="pdesc">Screws into the O2 sensor port to check for a plugged catalytic converter.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DJS7JX7H?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/710DXRMbN-L._AC_SL3840_.jpg" alt="ecocstm 12+8 FCA Security Gateway Bypass Cable">
         <div class="pname">ecocstm 12+8 FCA Security Gateway Bypass Cable</div>
         <p class="pdesc">12+8 bypass cable for 2018-up FCA vehicles — gets the scan tool past the security gateway module.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DPHCBL89?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71hkD1nO-kL._AC_SY355_.jpg" alt="TOMLOV DM9 Digital Microscope">
@@ -462,13 +462,13 @@
         <div class="pname">WEP 927-IV Soldering Station</div>
         <p class="pdesc">Soldering station for connector and board-level repair work.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09TXP1KDV?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61NnXNGGtFL.jpg" alt="Multimeter Test Lead Set — Spare Set">
         <div class="pname">Multimeter Test Lead Set — Spare Set</div>
         <p class="pdesc">Spare multimeter test lead set with alligator clips — the extra set in the kit.</p>
-        <a class="buy" href="https://www.amazon.com/dp/B074L1NXRX?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <a class="buy" href="https://www.amazon.com/dp/B074L1NXRX?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>
@@ -482,97 +482,97 @@
         <div class="pname">HW0107 Valve Stem Seal Pliers</div>
         <p class="pdesc">Valve stem seal pliers — pulls valve seals straight without scoring the guides.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09DF2RGPV?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61gpQNHUDxL.jpg" alt="WSDMAVIS Valve Guide Seal Tool (WS368)">
         <div class="pname">WSDMAVIS Valve Guide Seal Tool (WS368)</div>
         <p class="pdesc">Valve guide seal remover and installer — drives new seals on square.</p>
         <a class="buy" href="https://www.amazon.com/dp/B08R9QFCYQ?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71N2lHfclSS.jpg" alt="Lecctso Timing / Camshaft Locking Tool Set">
         <div class="pname">Lecctso Timing / Camshaft Locking Tool Set</div>
         <p class="pdesc">Timing and camshaft locking tool set — holds the cams where the timing marks say they belong.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0CQC6K5BX?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61twRjpp6lL.jpg" alt="INUBOXES Camshaft Sprocket Holding Tool (VW/Audi EA211)">
         <div class="pname">INUBOXES Camshaft Sprocket Holding Tool (VW/Audi EA211)</div>
         <p class="pdesc">Camshaft sprocket holding tool for VW/Audi EA211 engines — holds the sprocket while the bolt comes off.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0CL9K7G6N?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/617k+fs88DL._AC_SL3840_.jpg" alt="Wsays Double-Headed Camshaft Locking Tool">
         <div class="pname">Wsays Double-Headed Camshaft Locking Tool</div>
         <p class="pdesc">Double-headed camshaft locking tool — the Harley cam lock in De's timing drawer.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0D7GZLGKQ?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">Flywheel Locking Device (One Automotive)</div>
         <p class="pdesc">Flywheel locking device — holds the crank still for pulley and flywheel bolt work.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0GCZJFXLP?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/51yGzyGlRJL._AC_SL640_.jpg" alt="GZZTORES Flywheel Locking Tool — GM LS">
         <div class="pname">GZZTORES Flywheel Locking Tool — GM LS</div>
         <p class="pdesc">Flywheel locking tool for GM LS engines — locks the flexplate so the balancer bolt can be torqued.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DHGPS54B?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71DWTnXamFL._SY800_.jpg" alt="DASPARTS Universal Flywheel Lock Tool (VW 6V/12V)">
         <div class="pname">DASPARTS Universal Flywheel Lock Tool (VW 6V/12V)</div>
         <p class="pdesc">Universal flywheel lock for air-cooled VW — holds the flywheel for clutch and gland nut work.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0D2VSVSVG?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/817dvneJCaL.jpg" alt="Yueidung 95400 Dowel Pin Puller Set">
         <div class="pname">Yueidung 95400 Dowel Pin Puller Set</div>
         <p class="pdesc">Dowel pin puller set — pulls dowel pins from blocks and heads without chewing them up.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0F2SZ4XV7?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71tLosZ6eWL._SY800_.jpg" alt="BILITOOLS 15-Pc Serpentine Belt Tool Set">
         <div class="pname">BILITOOLS 15-Pc Serpentine Belt Tool Set</div>
         <p class="pdesc">15-piece serpentine belt tool set — reaches the tensioners buried at the back of the bay.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09PYKZ2KZ?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71n28dV5MpL._AC_SL3840_.jpg" alt="Fanwiike 1/2" Digital Torque Wrench Adapter Set">
         <div class="pname">Fanwiike 1/2" Digital Torque Wrench Adapter Set</div>
         <p class="pdesc">Digital torque adapter, 1/2-inch drive — turns any breaker bar or ratchet into a torque wrench.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0G39PS999?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71uGN+qk8zL._AC_SL3840_.jpg" alt="KKSEVENS KS01 Induction Heater (1300W, 5 Coils)">
         <div class="pname">KKSEVENS KS01 Induction Heater (1300W, 5 Coils)</div>
         <p class="pdesc">1300W induction heater with 5 coils — heats rusted nuts and bolts hot with no flame.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0FCRLVTK2?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71pU4G5yAHL._AC_SL1500_.jpg" alt="VEHIRETL 45-Pc Master Quick Disconnect Set">
         <div class="pname">VEHIRETL 45-Pc Master Quick Disconnect Set</div>
         <p class="pdesc">45-piece master quick disconnect set — fuel lines, A/C lines, and transmission cooler lines in one case.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0FJG8ZP1L?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71w-TUhdv0L.jpg" alt="Orion Motor Tech 10-Pc Oil Filter Wrench Set">
         <div class="pname">Orion Motor Tech 10-Pc Oil Filter Wrench Set</div>
         <p class="pdesc">10-piece oil filter wrench set — cup wrenches for the common spin-on and cartridge filters.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0BJK5FSNR?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>
@@ -585,35 +585,35 @@
         
         <div class="pname">DASBET 3L Manual Brake Bleeder Kit</div>
         <p class="pdesc">3L manual pressure brake bleeder kit with 1L catch bottle and 4 master cylinder adapters — one-person brake bleeding.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71SdCICIGEL.jpg" alt="Enhon Master Cylinder Bleeder Kit (29-Pc)">
         <div class="pname">Enhon Master Cylinder Bleeder Kit (29-Pc)</div>
         <p class="pdesc">Master cylinder bench bleeder kit, 29 pieces — bleeds the master on the bench before it goes on the car.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0F2HGT2C7?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/41MGQij6x-L._SL500_.jpg" alt="Liramera One-Way Brake Bleeder Hoses (2-Pack)">
         <div class="pname">Liramera One-Way Brake Bleeder Hoses (2-Pack)</div>
         <p class="pdesc">One-way brake bleeder hoses — the check valve keeps air from sneaking back into the line.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0G5WTQ3FG?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71XQlGP3UNL.jpg" alt="WORKPRO 6-Pc Oxygen Sensor Socket Set">
         <div class="pname">WORKPRO 6-Pc Oxygen Sensor Socket Set</div>
         <p class="pdesc">6-piece oxygen sensor socket set — slotted sockets that clear the sensor wires.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DFWBRF41?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61rCX0SyVpL._AC_SX522_.jpg" alt="Leriton Spark Plug Wire Removal Tool (2-Pack)">
         <div class="pname">Leriton Spark Plug Wire Removal Tool (2-Pack)</div>
         <p class="pdesc">Spark plug wire removal pliers — pulls boots without tearing the wires.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0D4DXGMV1?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/81uCzJlwl5L.jpg" alt="VEVOR 3/4 HP Refrigerant Recovery Machine">
@@ -626,48 +626,48 @@
         <div class="pname">FAHKNS 50 LB Refrigerant Recovery Tank</div>
         <p class="pdesc">50 lb refrigerant recovery tank — where the recovered refrigerant lives.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0F3J5CZS6?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71juVdd-XGL._AC_UF600,600_QL80_FMwebp_.jpg" alt="Mudder R134A Tank Adapter Fittings">
         <div class="pname">Mudder R134A Tank Adapter Fittings</div>
         <p class="pdesc">R134A tank adapter fittings — connects the recovery tank to the machine and hoses.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07ST1JM9W?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/612Gae9lh9L._AC_SL3840_.jpg" alt="Elitech LMC-100F+ Refrigerant Scale (110 lb)">
         <div class="pname">Elitech LMC-100F+ Refrigerant Scale (110 lb)</div>
         <p class="pdesc">Refrigerant charging scale, 110 lb capacity — charges A/C by weight, the way the spec calls for.</p>
         <a class="buy" href="https://www.amazon.com/dp/B01M7UE6X0?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71c36TE8klL.jpg" alt="Mudder 7-Pc A/C Hose Ball Valve Set">
         <div class="pname">Mudder 7-Pc A/C Hose Ball Valve Set</div>
         <p class="pdesc">7-piece A/C hose ball valve set — shuts the charge off right at the hose end.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07T8YFWVY?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71LWwA7wioL.jpg" alt="GRAND PITSTOP Tire Plug Gun Kit (30 Plugs)">
         <div class="pname">GRAND PITSTOP Tire Plug Gun Kit (30 Plugs)</div>
         <p class="pdesc">Tire plug gun kit with 30 plugs — plugs a puncture without pulling the tire off the rim.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09VP6YG6S?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71VPhe+IU1L._SY800_.jpg" alt="DikTalk 45-Pc Tire Valve Stem Tool Kit">
         <div class="pname">DikTalk 45-Pc Tire Valve Stem Tool Kit</div>
         <p class="pdesc">45-piece tire valve stem tool kit — cores, caps, stems, and the tools to swap them.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0GZMQMBCR?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">VIVOHOME 5 ft R410A Charging Hoses</div>
         <p class="pdesc">5 ft R410A charging hoses with tap valves — part of De's A/C service setup.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0GSDJDH85?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>
@@ -681,97 +681,97 @@
         <div class="pname">ARES 16003 6-Pc Non-Marring Pick and Prybar Set</div>
         <p class="pdesc">6-piece non-marring pick and prybar set — trim, seals, and O-rings come off without scratches.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07WFBL6BP?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71rWuvWbYjL.jpg" alt="Sunex 9918MA Metric V-Groove Wrench Set (20–24mm)">
         <div class="pname">Sunex 9918MA Metric V-Groove Wrench Set (20–24mm)</div>
         <p class="pdesc">Metric V-groove combination wrenches, 20–24mm — the big metric sizes in a roll case.</p>
         <a class="buy" href="https://www.amazon.com/dp/B002OV2PBU?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/81-0XV2c40L._AC_SL750_.jpg" alt="Max Torque 15-Pc Metric Combination Wrench Set (Red Holder)">
         <div class="pname">Max Torque 15-Pc Metric Combination Wrench Set (Red Holder)</div>
         <p class="pdesc">15-piece metric combination wrench set, 8–22mm, in the red holder.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07Y7ZTDMM?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71sbl-sGDZL.jpg" alt="Max Torque 15-Pc SAE Combination Wrench Set (Blue Holder)">
         <div class="pname">Max Torque 15-Pc SAE Combination Wrench Set (Blue Holder)</div>
         <p class="pdesc">15-piece SAE combination wrench set, 1/4 to 1 inch, in the blue holder.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07Y81714G?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61MxUTcRgaL._AC_UF894,1000_QL80_.jpg" alt="PANSHIYON Mini Ratchet Wrenches (2-Pc, 1/4")">
         <div class="pname">PANSHIYON Mini Ratchet Wrenches (2-Pc, 1/4")</div>
         <p class="pdesc">Mini ratchet wrenches, 2-piece, 1/4-inch right-angle drive — for fasteners you can barely see.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0CD39PT57?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/41uS8fj0pVL.jpg" alt="WORKPRO 9-Pc Precision Pick &amp; Hook Set">
         <div class="pname">WORKPRO 9-Pc Precision Pick &amp; Hook Set</div>
         <p class="pdesc">9-piece precision pick and hook set with scraper — seals, O-rings, and clips.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07HBQY2Q7?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71HkPb95f4L.jpg" alt="HORUSDY 12-Pc Precision Hook and Pick Set">
         <div class="pname">HORUSDY 12-Pc Precision Hook and Pick Set</div>
         <p class="pdesc">12-piece precision hook and pick set — the fine set for small clips and seals.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0F31CR63P?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/81o6m2dg1sL._AC_.jpg" alt="HORUSDY 28-Pc Punch and Chisel Set">
         <div class="pname">HORUSDY 28-Pc Punch and Chisel Set</div>
         <p class="pdesc">28-piece heavy duty punch and chisel set — pins, rivets, and stubborn hardware.</p>
         <a class="buy" href="https://www.amazon.com/dp/B099312S7N?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61PONkcPWmL.jpg" alt="LFSEMINI Snap Ring Pliers Set (4-Pc, 7")">
         <div class="pname">LFSEMINI Snap Ring Pliers Set (4-Pc, 7")</div>
         <p class="pdesc">Snap ring pliers set, 4-piece, 7-inch — internal and external circlips, straight and bent.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09MLGD4MF?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71-LY6KxchL._AC_SL1500_.jpg" alt="DISEN 94-Pc 1/4" Impact Socket Set">
         <div class="pname">DISEN 94-Pc 1/4" Impact Socket Set</div>
         <p class="pdesc">94-piece 1/4-inch drive impact socket set — the small-drive set that lives in the truck.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0FHB5XF7J?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">Sunex 10622 3-3/4" 8-Point Wheel Bearing Locknut Socket</div>
         <p class="pdesc">3-3/4 inch 8-point wheel bearing locknut socket — Sunex 10622, for truck wheel bearing locknuts.</p>
         <a class="buy" href="https://www.amazon.com/dp/B008QTA5W0?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71UN92VERbL.jpg" alt="Crows Foot Flare Nut Wrench Set (21-Pc)">
         <div class="pname">Crows Foot Flare Nut Wrench Set (21-Pc)</div>
         <p class="pdesc">21-piece crows foot flare nut wrench set, 1/2 and 3/8 drive — reaches fittings a socket can't.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0F7LMMMJ5?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/81n7mk0AevL.jpg" alt="Magnetic Socket Organizer Set (6-Pc)">
         <div class="pname">Magnetic Socket Organizer Set (6-Pc)</div>
         <p class="pdesc">Magnetic socket organizer set, 6 pieces — keeps 1/4, 3/8, and 1/2 drive sockets sorted in the box.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0CJJD5BZQ?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/518TzSMHhwL._SL500_.jpg" alt="VEVOR 110-Pc Metric Tap and Die Set">
         <div class="pname">VEVOR 110-Pc Metric Tap and Die Set</div>
         <p class="pdesc">110-piece metric tap and die set, M2 to M18 — cuts and chases threads in the shop.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0CBBTTHPH?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>
@@ -785,124 +785,124 @@
         <div class="pname">Klein Tools 80174 Rechargeable Headlamps (2-Pack)</div>
         <p class="pdesc">Klein rechargeable headlamps, 2-pack — the good lights for under-dash and engine bay work.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DJCHFZZS?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71-qMQkeUvL.jpg" alt="LHKNL 230° Wide Beam Headlamps (2-Pack)">
         <div class="pname">LHKNL 230° Wide Beam Headlamps (2-Pack)</div>
         <p class="pdesc">230-degree wide beam headlamps, 2-pack — flood light for the whole bay, not just a spot.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0FPX2DD8B?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61AjGvPe8aL._AC_SL3840_.jpg" alt="LHKNL Rechargeable Headlamp Flashlights (2-Pack)">
         <div class="pname">LHKNL Rechargeable Headlamp Flashlights (2-Pack)</div>
         <p class="pdesc">Rechargeable headlamp flashlights, 2-pack — the spares that live in the truck.</p>
         <a class="buy" href="https://www.amazon.com/dp/B08D66HCXW?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71Kxx0w9WQL.jpg" alt="SINKHANUN 18-Pc Lockout/Tagout Kit">
         <div class="pname">SINKHANUN 18-Pc Lockout/Tagout Kit</div>
         <p class="pdesc">18-piece lockout/tagout kit — locks out equipment before hands go in.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DQ8ZCH3K?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61SxcaIU1HL._SL400_.jpg" alt="MIMHOOY M35 Cobalt Drill Bits, 1mm (10-Pack)">
         <div class="pname">MIMHOOY M35 Cobalt Drill Bits, 1mm (10-Pack)</div>
         <p class="pdesc">M35 cobalt drill bits, 1mm, 10-pack — small bits for drilling out broken fasteners.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0D1TZ1VYL?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/81FkjFLj3CL._AC_SL640_.jpg" alt="EFFICERE 8-Pc Reduced Shank Drill Bit Set">
         <div class="pname">EFFICERE 8-Pc Reduced Shank Drill Bit Set</div>
         <p class="pdesc">8-piece reduced shank drill bit set — big holes with a standard chuck.</p>
         <a class="buy" href="https://www.amazon.com/dp/B074GYFPL4?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/61kgQICMN2L._SL500_.jpg" alt="Diamond Sharpening Stone Set (5-Pc)">
         <div class="pname">Diamond Sharpening Stone Set (5-Pc)</div>
         <p class="pdesc">Diamond sharpening stone set, 5 pieces — keeps chisels, bits, and blades sharp.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09WM9NCK3?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/31i1lYz5OJL._AC_.jpg" alt="SILIGUN Gen 3 Compact Caulking Gun">
         <div class="pname">SILIGUN Gen 3 Compact Caulking Gun</div>
         <p class="pdesc">Compact caulking gun, Gen 3 — fits where a full-size gun won't.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DFQC1NZR?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/9185Pidm-UL._AC_UL320_.jpg" alt="JVSEYTE Plastic Razor Scrapers + 120 Blades">
         <div class="pname">JVSEYTE Plastic Razor Scrapers + 120 Blades</div>
         <p class="pdesc">Plastic razor scrapers with 120 blades — decals and gasket residue without scratching paint or glass.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0CPKZJHJC?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71ATXGCKECL.jpg" alt="SATC Decal Eraser Wheel">
         <div class="pname">SATC Decal Eraser Wheel</div>
         <p class="pdesc">Decal eraser wheel — strips stickers and pinstripes without hurting the paint.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09GFDZ3N5?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/51IqddPa30L._AC_SY600_.jpg" alt="M MEEPO Box Cutters (4-Pack)">
         <div class="pname">M MEEPO Box Cutters (4-Pack)</div>
         <p class="pdesc">Box cutters, 4-pack — shop utility knives for parts unboxing and trimming.</p>
         <a class="buy" href="https://www.amazon.com/dp/B09JYJLQXF?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/51m49dxfnrL._US500_.jpg" alt="JUNCHI 8 oz Pump Oiler Can">
         <div class="pname">JUNCHI 8 oz Pump Oiler Can</div>
         <p class="pdesc">8 oz pump oiler can — a squirt of oil exactly where it needs to go.</p>
         <a class="buy" href="https://www.amazon.com/dp/B07H8471MZ?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/713sLcUbBBL._AC_SL3840_.jpg" alt="YoRise Pump Oiler Cans (2-Pack)">
         <div class="pname">YoRise Pump Oiler Cans (2-Pack)</div>
         <p class="pdesc">Pump oiler cans, 2-pack — one for oil, one for penetrant.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0FT2JGF3H?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/715OPfyOKCL._AC_SL3840_.jpg" alt="Amliber Ratchet Crimping Tool (Open-Barrel Terminals)">
         <div class="pname">Amliber Ratchet Crimping Tool (Open-Barrel Terminals)</div>
         <p class="pdesc">Ratchet crimping tool for open-barrel terminals — factory-style crimps on electrical repairs.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0D1FR76Q7?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71gWQpJrrSL.jpg" alt="Electrical Disconnect Pliers Set (14-Pc)">
         <div class="pname">Electrical Disconnect Pliers Set (14-Pc)</div>
         <p class="pdesc">14-piece electrical disconnect pliers set — releases the connectors that break when you pry them.</p>
-        <a class="buy" href="https://www.amazon.com/dp/B0GX1MW9WH?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <a class="buy" href="https://www.amazon.com/dp/B0GX1MW9WH?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71U0TgWXC-L._AC_SL3840_.jpg" alt="ATOLS Plastic Welder + 1000 Staples">
         <div class="pname">ATOLS Plastic Welder + 1000 Staples</div>
         <p class="pdesc">Plastic welder with 1000 staples — hot-staple repairs on cracked bumpers and plastic panels.</p>
         <a class="buy" href="https://www.amazon.com/dp/B091T368MK?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/71Txybd+oVL.SS700.jpg" alt="PREXISO Laser Level with Tripod (100 ft)">
         <div class="pname">PREXISO Laser Level with Tripod (100 ft)</div>
         <p class="pdesc">Laser level with tripod, 100 ft — the layout tool for shop and side work.</p>
-        <a class="buy" href="https://www.amazon.com/dp/B0D12VP9V1?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <a class="buy" href="https://www.amazon.com/dp/B0D12VP9V1?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <img src="https://m.media-amazon.com/images/I/51nWhHo1NaL.jpg" alt="QWORK Carpet Knee Kicker (16.5")">
         <div class="pname">QWORK Carpet Knee Kicker (16.5")</div>
         <p class="pdesc">Carpet knee kicker, 16.5-inch — stretches carpet tight on interior and side jobs.</p>
         <a class="buy" href="https://www.amazon.com/dp/B0DTXXY5Q8?tag=redemptionm06-20" target="_blank" rel="noopener">See it on Amazon →</a>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>
@@ -927,47 +927,47 @@
         <img src="assets/img-herclight.jpg" alt="Hercules 20V LED Work Light">
         <div class="pname">Hercules 20V LED Work Light</div>
         <p class="pdesc">Lights up an engine bay on night calls, runs on the same 20V batteries as my other Hercules tools.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
                   <div class="prod">
         <div class="pname">Mechanic's Stethoscope — Second Set</div>
         <p class="pdesc">His second stethoscope — a spare set of ears that lives in the kit.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">Digital Coating Thickness Gauge</div>
         <p class="pdesc">Paint and coating thickness gauge — spots body filler and repainted panels when De is buying cars.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">Sporthfish Crankshaft Positioning Wrench Holder (2-Pc)</div>
         <p class="pdesc">Crankshaft positioning wrench holders, 2-piece — hold the crank pulley steady during timing work.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">TecoTek 1/2" Deep Impact Socket Set (Spindle/Axle Nut)</div>
         <p class="pdesc">1/2-inch drive deep impact socket set for spindle and axle nuts. In De's kit.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">TIWINTUL 3-1/2" Impact Socket (1" Drive, 6-Point Cr-Mo)</div>
         <p class="pdesc">3-1/2 inch impact socket, 1-inch drive, 6-point Cr-Mo — for the biggest axle and hub nuts.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">Truck Axle Wheel Bearing Socket — 3-1/2" 6-Point</div>
         <p class="pdesc">3-1/2 inch 6-point truck axle wheel bearing socket — the heavy socket for truck hub work.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">200CC Fluid Extractor Syringe Pump</div>
         <p class="pdesc">200cc fluid extractor syringe pump — pulls samples and small fluid jobs without a mess.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
       <div class="prod">
         <div class="pname">Battery Pile Head (Terminal) Repair Tool Kit</div>
         <p class="pdesc">Battery terminal repair tool kit — cleans and reshapes battery posts and clamps.</p>
-        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
+        <span style="display:inline-block; margin-right:8px; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified Amazon listing for this item">Amazon — No Listing Yet</span><span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;" title="No verified eBay listing for this item">eBay — No Listing Yet</span>
       </div>
     </div>
   </div>

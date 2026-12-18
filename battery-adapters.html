@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/icon-192-tm.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background:#02020a; color:#e2e8f0; font-family: Arial, Helvetica, sans-serif; line-height:1.55; }
+  body { background:#0a0a14; color:#e2e8f0; font-family: Arial, Helvetica, sans-serif; line-height:1.55; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 18px 16px 40px; }
   header { display:flex; align-items:center; gap:12px; padding:10px 0 16px; flex-wrap:wrap; }
   header .trio { display:flex; align-items:center; gap:10px; }
@@ -19,11 +19,11 @@
   header .trio img.qr { object-fit:contain; background:#fff; padding:3px; }
   header .name { font-weight:900; font-size:19px; color:#fff; }
   header .sub { font-size:12.5px; color:#fbbf24; font-weight:700; letter-spacing:.4px; }
-  .callbtn { margin-left:auto; background:#e0a966; color:#1a1206; font-weight:900; padding:11px 16px; border-radius:10px; text-decoration:none; font-size:15px; white-space:nowrap; }
+  .callbtn { margin-left:auto; background:#b48327; color:#ffffff; font-weight:900; padding:11px 16px; border-radius:10px; text-decoration:none; font-size:15px; white-space:nowrap; }
   h1 { font-size:30px; color:#fff; line-height:1.2; margin-bottom:10px; }
-  h1 .gold { color:#e0a966; }
+  h1 .gold { color:#b48327; }
   .intro { font-size:15.5px; color:#cbd5e1; margin-bottom:20px; }
-  .card { background:#0a0a14; border:1px solid #1e293b; border-radius:14px; padding:18px; margin-bottom:16px; }
+  .card { background:#0a0a14; border:1px solid #334155; border-radius:14px; padding:18px; margin-bottom:16px; }
   .card h2 { font-size:19px; color:#fff; margin-bottom:12px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
   .prod { background:#0f2439; border-radius:12px; padding:14px; display:flex; flex-direction:column; }
@@ -31,23 +31,23 @@
   .prod .pname { font-weight:800; color:#fff; font-size:15px; margin-bottom:4px; }
   .prod .fav { color:#fbbf24; font-size:12px; font-weight:900; letter-spacing:.4px; }
   .prod .pdesc { font-size:13px; color:#94a3b8; flex:1; margin-bottom:12px; }
-  .prod a.buy { display:block; text-align:center; background:#e0a966; color:#1a1206; font-weight:900; padding:11px; border-radius:8px; text-decoration:none; font-size:14.5px; }
+  .prod a.buy { display:block; text-align:center; background:#b48327; color:#ffffff; font-weight:900; padding:11px; border-radius:8px; text-decoration:none; font-size:14.5px; }
   p.small { font-size:12.5px; color:#94a3b8; margin-top:10px; }
   .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
   .cta-row a { flex:1 1 200px; text-align:center; padding:14px; border-radius:10px; font-weight:900; text-decoration:none; font-size:16px; }
-  .cta-call { background:#e0a966; color:#1a1206; }
+  .cta-call { background:#b48327; color:#ffffff; }
   .cta-quote { background:#0f2439; color:#fff; border:1px solid #334155; }
-  footer { margin-top:26px; padding-top:16px; border-top:1px solid #1e293b; font-size:12.5px; color:#94a3b8; text-align:center; }
+  footer { margin-top:26px; padding-top:16px; border-top:1px solid #334155; font-size:12.5px; color:#94a3b8; text-align:center; }
   footer .verse { color:#fbbf24; font-weight:700; }
-  footer .verse-name { color:#38bdf8; font-weight:900; font-size:17px; letter-spacing:.6px; margin-bottom:3px; }
-  .affiliate-disclosure { font-size:15px; line-height:1.55; color:#e2e8f0; background:#0f2439; border:1px solid #e0a966; border-radius:10px; padding:12px 16px; margin-bottom:20px; }
+  footer .verse-name { color:#0284c7; font-weight:900; font-size:17px; letter-spacing:.6px; margin-bottom:3px; }
+  .affiliate-disclosure { font-size:15px; line-height:1.55; color:#e2e8f0; background:#0f2439; border:1px solid #b48327; border-radius:10px; padding:12px 16px; margin-bottom:20px; }
   #adapterSearch { width:100%; font-size:16px; padding:12px 14px; border:2px solid #334155; border-radius:10px; background:#0f2439; color:#fff; }
   #adapterSearch::placeholder { color:#94a3b8; }
   #searchCount { font-size:13px; color:#94a3b8; margin:8px 0 0; }
-  #noResults { display:none; font-size:14px; color:#fde68a; background:#451a03; border-radius:8px; padding:10px 14px; margin-top:10px; }
+  #noResults { display:none; font-size:14px; color:#fbbf24; background:#78350f; border-radius:8px; padding:10px 14px; margin-top:10px; }
   .catnav { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
   .catnav a { background:#0f2439; color:#e2e8f0; border:1px solid #334155; font-weight:800; font-size:13px; padding:7px 12px; border-radius:999px; text-decoration:none; }
-  .catnav a:hover { background:#1e293b; }
+  .catnav a:hover { background:#334155; }
 
     /* Top category nav-bar (copied from index.html 2026-12-18) */
     .nav-bar {
@@ -186,7 +186,7 @@
 <div class="prod">
         <div class="pname">Hercules 20V Battery → AEG 18V Tools Adapter</div>
         <p class="pdesc">Third-party adapter (unofficial) — runs AEG 18V tools on a Hercules 20V battery. The battery still charges only on its own Hercules charger; no charging through the adapter.</p>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;">Power Tools Adapters — $31.99</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;">Power Tools Adapters — $31.99</span>
       </div>
     </div>
   </div>
@@ -257,7 +257,7 @@
 <div class="prod">
         <div class="pname">Stanley FATMAX V20 Battery → Hercules 20V Tools Adapter</div>
         <p class="pdesc">Third-party adapter (unofficial) — runs Hercules 20V tools on a Stanley FATMAX V20 battery. The battery still charges only on its own-brand charger; no charging through the adapter.</p>
-        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e5e7eb; color:#6b7280; font-weight:700; cursor:default;">Power Tools Adapters — $35.99</span>
+        <span style="display:inline-block; padding:8px 12px; border-radius:8px; background:#e2e8f0; color:#64748b; font-weight:700; cursor:default;">Power Tools Adapters — $35.99</span>
       </div>
     </div>
   </div>
