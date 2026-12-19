@@ -14,6 +14,28 @@
     gtag('js', new Date());
     gtag('config', 'G-9Z3N8G4D63');
   </script>
+<script>
+/* RF-GA4-OUTBOUND 2026-12-10 */
+document.addEventListener('click', function (ev) {
+try {
+if (typeof gtag !== 'function') return;
+var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+if (!a) return;
+var href = a.getAttribute('href') || '';
+if (href.indexOf('tel:') === 0) { gtag('event', 'call_click'); return; }
+var host = ''; try { host = new URL(a.href).hostname.toLowerCase(); } catch (e) { return; }
+var stores = [['amazon.com','Amazon'],['ebay.com','eBay'],['carparts.com','CarParts.com'],
+['click.linksynergy.com','CarParts.com'],['ecstuning.com','ECS Tuning'],
+['enthusiastautoholdingseah.onepath.io','ECS Tuning']];
+for (var i = 0; i < stores.length; i++) {
+if (host === stores[i][0] || host.slice(-(stores[i][0].length+1)) === '.'+stores[i][0]) {
+gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); return;
+}
+}
+} catch (e) { /* measurement must never break a click */ }
+});
+</script>
+
   <title>Mobile Mechanic in Clackamas, OR — We Come To You 24/7 | Redemption Mobile Service LLC</title>
   <meta name="description" content="Redemption Mobile Service LLC is a mobile mechanic serving Clackamas, Beaverton, Gresham, Vancouver & nearby areas within ~30 miles. We come to you 24/7: brakes, diagnostics, batteries, starters, oil changes & roadside help. 12-month/12,000-mile warranty. Call/Text 360-772-8205.">
   <meta name="robots" content="index, follow">
@@ -4469,6 +4491,7 @@
       document.getElementById('custRegConfirm').classList.remove('hidden');
       document.getElementById('smsCustBtn').href = 'sms:3607728205?body=' + encodeURIComponent(txt);
       postLead('Rewards registration', txt);
+      if (typeof gtag === 'function') { gtag('event', 'generate_lead', { method: 'rewards_registration' }); }
       document.getElementById('bookName').value = document.getElementById('cRegName').value.trim();
       document.getElementById('bookPhone').value = document.getElementById('cRegPhone').value.trim();
       document.getElementById('bookEmail').value = document.getElementById('cRegEmail').value.trim();
@@ -4488,6 +4511,7 @@
       document.getElementById('techRegConfirm').classList.remove('hidden');
       document.getElementById('smsTechBtn').href = 'sms:3607728205?body=' + encodeURIComponent(txt);
       postLead('Contractor registration', txt);
+      if (typeof gtag === 'function') { gtag('event', 'generate_lead', { method: 'contractor_registration' }); }
       showToast('Contractor application ready!');
     });
 

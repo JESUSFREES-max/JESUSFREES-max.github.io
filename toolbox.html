@@ -88,6 +88,28 @@
     gtag('js', new Date());
     gtag('config', 'G-9Z3N8G4D63');
   </script>
+<script>
+/* RF-GA4-OUTBOUND 2026-12-10 */
+document.addEventListener('click', function (ev) {
+try {
+if (typeof gtag !== 'function') return;
+var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+if (!a) return;
+var href = a.getAttribute('href') || '';
+if (href.indexOf('tel:') === 0) { gtag('event', 'call_click'); return; }
+var host = ''; try { host = new URL(a.href).hostname.toLowerCase(); } catch (e) { return; }
+var stores = [['amazon.com','Amazon'],['ebay.com','eBay'],['carparts.com','CarParts.com'],
+['click.linksynergy.com','CarParts.com'],['ecstuning.com','ECS Tuning'],
+['enthusiastautoholdingseah.onepath.io','ECS Tuning']];
+for (var i = 0; i < stores.length; i++) {
+if (host === stores[i][0] || host.slice(-(stores[i][0].length+1)) === '.'+stores[i][0]) {
+gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); return;
+}
+}
+} catch (e) { /* measurement must never break a click */ }
+});
+</script>
+
 </head>
 <body>
 <div class="wrap">
