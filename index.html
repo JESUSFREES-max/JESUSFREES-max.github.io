@@ -667,6 +667,14 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
 
   <!-- VIEW 4: CUSTOMER & CONTRACTOR PORTALS + SCHEDULE -->
   <main id="viewPortal" class="container hidden">
+    <section class="card">
+      <div class="card-head">★ My Garage — Your Free Garage Notebook (New)</div>
+      <div class="card-body">
+        <p style="font-size:13.5px; color:#334155; line-height:1.55;">Keep your cars and VINs, your project logs, the parts and part numbers you find, and the manuals and how-to videos worth keeping — all in one place, under your phone number. <strong>Free, no catch</strong> — it’s our way of being useful between visits.</p>
+        <p><a href="portal.html" style="display:inline-block; background:#b48327; color:#fff; padding:9px 16px; border-radius:8px; text-decoration:none; font-weight:800;">Open My Garage — Sign In With Your Phone</a></p>
+        <p style="font-size:12px; color:#64748b; margin:6px 0 0;">Your phone number is your user ID and you create the password — no texts, no email, nothing to pay. Your garage is private: only your number and password open it.</p>
+      </div>
+    </section>
     <div class="grid-2">
       <section class="card">
         <div class="card-head">Redemption Rewards — Customer Registration &amp; Garage</div>
@@ -1091,6 +1099,8 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
   </section>
 
   <main id="viewResources" class="container hidden">
+    <div id="rmsPortalBar"></div>
+    <p style="font-size:13px; color:#334155; margin:0 0 12px;">☆ Tap <strong>☆ Save</strong> on any resource to keep it in your <a href="portal.html" style="font-weight:800; color:#0f2439;">free garage notebook</a> — sign in with your phone and it’s filed under your car.</p>
     <section class="card">
       <div class="card-head">Free Repair Manuals &amp; Car Resources</div>
       <div class="card-body">
@@ -5878,5 +5888,14 @@ else rmsLoadEbayPrices();
 })();
 </script>
 
+<script>
+  window.RMS_PORTAL_CONFIG = {
+    supabaseUrl: 'https://eolxznhihtycmtpfkuta.supabase.co',
+    /* Anon (public) key — Row-Level Security guards the data. See portal SETUP.md. */
+    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbHh6bmhpaHR5Y210cGZrdXRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzk0MjYsImV4cCI6MjExMzYxNTQyNn0.qOLZHN-7S67ibz0E2mKjrX3_FVS73WhwIEKdlCfkiEs',
+    portalUrl: 'portal.html'
+  };
+</script>
+<script src="rms-portal.js"></script>
 </body>
 </html>

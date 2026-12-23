@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     STAGED BUILD — NOT LIVE. Redemption client portal (Stage 2).
+     De reviews this before anything deploys (standing publish gate).
+     Login needs the SMS provider + anon key from SETUP.md; until then this
+     page runs in clearly-labeled PREVIEW mode (see rms-portal.js).
+     ============================================================================ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Garage — Your Free Garage Notebook | Redemption Mobile Service</title>
+<meta name="description" content="Your free garage notebook at Redemption Mobile Service: keep your cars and VINs, project logs, the parts and part numbers you find, and the manuals and how-to videos you want to keep — all under your phone number. Free, no catch.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f1f5f9; color:#0f2439; }
+  header { background:#0f2439; color:#fff; padding:18px 16px; text-align:center; }
+  header .crest { width:84px; height:84px; object-fit:contain; }
+  header .biz { font-size:20px; font-weight:900; letter-spacing:.3px; margin-top:6px; }
+  header .tag { font-size:13px; color:#fbbf24; margin-top:3px; font-weight:700; }
+  header .phone { margin-top:8px; font-size:15px; font-weight:800; }
+  header a { color:#fff; }
+  .container { max-width:860px; margin:0 auto; padding:16px 12px 40px; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 4px rgba(15,36,57,.12); margin-bottom:14px; overflow:hidden; }
+  .card-head { background:#0f2439; color:#fff; font-weight:900; font-size:15.5px; padding:11px 16px; }
+  .card-body { padding:14px 16px; }
+  h1 { font-size:22px; margin:2px 0 8px; }
+  .btn { display:inline-block; background:#0f2439; color:#fff; padding:9px 16px; border-radius:8px; text-decoration:none; font-weight:800; font-size:14px; border:none; cursor:pointer; }
+  .btn.alt { background:#475569; }
+  .btn.gold { background:#b48327; }
+  .btn.small { padding:6px 11px; font-size:12.5px; }
+  .btn.danger { background:#991b1b; }
+  p.txt { font-size:13.5px; color:#334155; line-height:1.55; }
+  .nav-bar { max-width:960px; margin:12px auto 0; padding:0 12px; display:flex; flex-wrap:wrap; gap:8px; }
+  .nav-btn { flex:1; min-width:160px; padding:10px 14px; font-size:13.5px; font-weight:800; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#0f2439; text-align:center; text-decoration:none; }
+  .nav-btn.active { background:#0f2439; border-color:#0f2439; color:#fff; border-bottom:3px solid #b48327; }
+  footer { text-align:center; font-size:12px; color:#64748b; padding:0 16px 28px; line-height:1.6; }
+  footer a { color:#0f2439; font-weight:700; }
+  label.lbl { display:block; font-size:12.5px; font-weight:800; color:#0f2439; margin:8px 0 4px; }
+  input.fld, select.fld, textarea.fld { width:100%; font-size:15px; padding:10px 12px; border:1.5px solid #94a3b8; border-radius:9px; font-family:inherit; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:560px){ .grid2 { grid-template-columns:1fr; } }
+  .item { border:1.5px solid #e2e8f0; border-radius:10px; padding:12px 14px; margin-top:10px; }
+  .item .t { font-weight:900; font-size:15.5px; color:#0f2439; }
+  .item .meta { font-size:12.5px; color:#64748b; margin-top:2px; }
+  .item .notes { font-size:13.5px; color:#334155; line-height:1.5; margin-top:6px; white-space:pre-wrap; }
+  .chip { display:inline-block; background:#e2e8f0; color:#0f2439; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-right:6px; }
+  .chip.gold { background:#fef3c7; color:#92400e; }
+  .chip.green { background:#dcfce7; color:#14532d; }
+  .rowflex { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .status { font-size:12px; font-weight:900; padding:3px 10px; border-radius:999px; background:#e0e7ff; color:#3730a3; }
+  .status.done { background:#dcfce7; color:#14532d; }
+  .status.waiting_on_parts { background:#fef3c7; color:#92400e; }
+  .status.paused { background:#fee2e2; color:#991b1b; }
+  .journal { background:#f8fafc; border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .journal .je { font-size:13px; color:#334155; padding:6px 0; border-bottom:1px dashed #e2e8f0; }
+  .journal .je:last-child { border-bottom:none; }
+  .journal .jd { font-size:11.5px; color:#94a3b8; font-weight:700; }
+  .empty { font-size:13.5px; color:#64748b; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:10px; padding:12px 14px; margin-top:10px; }
+  .hidden { display:none !important; }
+  .preview-badge { display:inline-block; background:#7c3aed; color:#fff; font-size:11px; font-weight:900; letter-spacing:.05em; padding:2px 8px; border-radius:999px; vertical-align:middle; }
+</style>
+</head>
+<body>
+<header>
+  <a href="https://jesusfrees-max.github.io/?home=1" aria-label="Redemption Mobile Service LLC — home"><img class="crest" src="https://jesusfrees-max.github.io/assets/logo-tm.png" alt="Redemption Mobile Service LLC"></a>
+  <div class="biz">REDEMPTION MOBILE SERVICE LLC</div>
+  <div class="tag">Mobile Mechanic — We Come To You · 24/7</div>
+  <div class="phone">Call / Text <a href="tel:+13607728205">360-772-8205</a></div>
+</header>
+
+<nav class="nav-bar" aria-label="Site Views">
+  <a class="nav-btn" href="https://jesusfrees-max.github.io/">Customer Quote &amp; Booking</a>
+  <a class="nav-btn" href="https://jesusfrees-max.github.io/?view=portal">Portals &amp; Calendar</a>
+  <a class="nav-btn" href="https://jesusfrees-max.github.io/?view=parts">Shop Parts</a>
+  <a class="nav-btn" href="https://jesusfrees-max.github.io/free-repair-manuals.html">Free Resources</a>
+  <a class="nav-btn active" href="portal.html">★ My Garage</a>
+</nav>
+
+<div class="container">
+  <div id="rmsPortalBar"></div>
+
+  <section class="card">
+    <div class="card-body">
+      <h1>Your Free Garage Notebook</h1>
+      <p class="txt" style="font-size:14px; line-height:1.6;">This is your own corner of our site, and it&rsquo;s <strong>free — no catch, no paywall, nothing to buy</strong>. Keep the things every car owner loses in a drawer somewhere:</p>
+      <p class="txt" style="font-size:14px; line-height:1.6;">
+        🚗 <strong>Your cars and their VINs</strong> — so the right one is always at hand<br>
+        🔧 <strong>Project logs</strong> — what you&rsquo;re fixing, where you left off, what&rsquo;s next<br>
+        🔩 <strong>Parts you found</strong> — part numbers (OE and aftermarket), where you saw them, and the price<br>
+        📖 <strong>Manuals &amp; how-to videos</strong> — saved from our free library, filed under the car they belong to
+      </p>
+      <p class="txt">Sign in with your cell number — it&rsquo;s your user ID, and you create the password. No texts, no email, nothing to pay. Everything here is private: it&rsquo;s keyed to your number, and nobody else can see your garage. Use it as long as you like; when a job outgrows the driveway, we&rsquo;re one text away at <a href="sms:+13607728205"><strong>360-772-8205</strong></a>.</p>
+    </div>
+  </section>
+
+  <section class="card" id="accountCard">
+    <div class="card-head">Your Account</div>
+    <div class="card-body" id="accountBody">
+      <p class="txt">Loading…</p>
+    </div>
+  </section>
+
+  <div id="garageApp" class="hidden">
+
+    <section class="card">
+      <div class="card-head">🚗 My Garage — My Cars</div>
+      <div class="card-body">
+        <div id="vehicleList"></div>
+        <form id="vehicleForm">
+          <p class="txt" style="font-weight:900; color:#0f2439; margin-bottom:2px;">Add a vehicle</p>
+          <div class="grid2">
+            <div><label class="lbl" for="vYear">Year</label><input class="fld" id="vYear" type="text" inputmode="numeric" placeholder="2018"></div>
+            <div><label class="lbl" for="vMake">Make</label><input class="fld" id="vMake" type="text" placeholder="Hyundai"></div>
+            <div><label class="lbl" for="vModel">Model</label><input class="fld" id="vModel" type="text" placeholder="Ioniq Hybrid"></div>
+            <div><label class="lbl" for="vTrim">Trim (optional)</label><input class="fld" id="vTrim" type="text" placeholder="SEL"></div>
+          </div>
+          <label class="lbl" for="vVin">VIN (optional — the 17-character number on the dash or door jamb)</label>
+          <input class="fld" id="vVin" type="text" maxlength="17" placeholder="KMHC75LC9JU000000" style="text-transform:uppercase;">
+          <div class="grid2">
+            <div><label class="lbl" for="vNick">Nickname (optional)</label><input class="fld" id="vNick" type="text" placeholder="The blue one"></div>
+            <div><label class="lbl" for="vNotes">Notes (optional)</label><input class="fld" id="vNotes" type="text" placeholder="Bought used, 92k miles"></div>
+          </div>
+          <div class="rowflex"><button type="submit" class="btn gold">Add vehicle — free</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">🔧 My Projects</div>
+      <div class="card-body">
+        <div id="projectList"></div>
+        <form id="projectForm">
+          <p class="txt" style="font-weight:900; color:#0f2439; margin-bottom:2px;">Start a project</p>
+          <label class="lbl" for="pName">Project name</label>
+          <input class="fld" id="pName" type="text" placeholder="Front brakes before winter">
+          <div class="grid2">
+            <div><label class="lbl" for="pVehicle">Vehicle</label><select class="fld" id="pVehicle"></select></div>
+            <div><label class="lbl" for="pStatus">Status</label>
+              <select class="fld" id="pStatus">
+                <option value="planning">Planning</option>
+                <option value="in_progress" selected>In progress</option>
+                <option value="waiting_on_parts">Waiting on parts</option>
+                <option value="done">Done</option>
+                <option value="paused">Paused</option>
+              </select>
+            </div>
+          </div>
+          <label class="lbl" for="pNotes">First note (optional)</label>
+          <textarea class="fld" id="pNotes" rows="2" placeholder="What&rsquo;s the job, and what do you already know?"></textarea>
+          <div class="rowflex"><button type="submit" class="btn gold">Start project — free</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">🔩 My Parts — Part Numbers I Found</div>
+      <div class="card-body">
+        <p class="txt">Found a part on our <a href="https://jesusfrees-max.github.io/redemption-parts-finder/">Parts Finder</a>? Tap <strong>☆ Save</strong> on it there and it lands here with our buy link attached. Found one somewhere else? Add it by hand below — either way, the number is here when you need it.</p>
+        <div id="partList"></div>
+        <form id="partForm">
+          <p class="txt" style="font-weight:900; color:#0f2439; margin-bottom:2px;">Add a part by hand</p>
+          <label class="lbl" for="ptName">Part name</label>
+          <input class="fld" id="ptName" type="text" placeholder="Front brake pads">
+          <div class="grid2">
+            <div><label class="lbl" for="ptOe">OE part number (optional)</label><input class="fld" id="ptOe" type="text" placeholder="58101-G2100"></div>
+            <div><label class="lbl" for="ptAfter">Aftermarket number (optional)</label><input class="fld" id="ptAfter" type="text" placeholder="Akebono ACT1912"></div>
+            <div><label class="lbl" for="ptVehicle">For which vehicle? (optional)</label><select class="fld" id="ptVehicle"></select></div>
+            <div><label class="lbl" for="ptProject">For which project? (optional)</label><select class="fld" id="ptProject"></select></div>
+            <div><label class="lbl" for="ptStore">Store where you saw it (optional)</label><input class="fld" id="ptStore" type="text" placeholder="CarParts.com"></div>
+            <div><label class="lbl" for="ptPrice">Price you saw, $ (optional)</label><input class="fld" id="ptPrice" type="text" inputmode="decimal" placeholder="81.99"></div>
+          </div>
+          <label class="lbl" for="ptUrl">Link where you found it (optional)</label>
+          <input class="fld" id="ptUrl" type="url" placeholder="https://…">
+          <label class="lbl" for="ptNotes">Notes (optional)</label>
+          <input class="fld" id="ptNotes" type="text" placeholder="Ceramic, hardware included">
+          <div class="rowflex"><button type="submit" class="btn gold">Save part — free</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">⭐ My Saved Resources</div>
+      <div class="card-body">
+        <p class="txt">Pages you saved from our <a href="https://jesusfrees-max.github.io/free-repair-manuals.html">Free Resources library</a> with the ☆ Save button.</p>
+        <div id="resourceList"></div>
+        <form id="resourceForm">
+          <p class="txt" style="font-weight:900; color:#0f2439; margin-bottom:2px;">Add a page by link</p>
+          <div class="grid2">
+            <div><label class="lbl" for="rTitle">Title</label><input class="fld" id="rTitle" type="text" placeholder="The page&rsquo;s name"></div>
+            <div><label class="lbl" for="rUrl">Link</label><input class="fld" id="rUrl" type="url" placeholder="https://…"></div>
+          </div>
+          <div class="rowflex"><button type="submit" class="btn gold">Save resource — free</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">📖 My Manuals</div>
+      <div class="card-body">
+        <p class="txt">Repair manuals, wiring diagrams and factory catalogs you&rsquo;ve saved — filed under the car or project they belong to.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="mFilterVehicle">Show manuals for</label><select class="fld" id="mFilterVehicle"></select></div>
+          <div><label class="lbl" for="mFilterProject">Project</label><select class="fld" id="mFilterProject"></select></div>
+        </div>
+        <div id="manualList"></div>
+        <form id="manualForm">
+          <p class="txt" style="font-weight:900; color:#0f2439; margin-bottom:2px;">Add a manual by link</p>
+          <div class="grid2">
+            <div><label class="lbl" for="mnTitle">Title</label><input class="fld" id="mnTitle" type="text" placeholder="Ioniq factory service manual"></div>
+            <div><label class="lbl" for="mnUrl">Link</label><input class="fld" id="mnUrl" type="url" placeholder="https://…"></div>
+            <div><label class="lbl" for="mnSource">Source (optional)</label><input class="fld" id="mnSource" type="text" placeholder="LEMON Manuals, PartSouq, CHARM…"></div>
+            <div><label class="lbl" for="mnVehicle">Vehicle (optional)</label><select class="fld" id="mnVehicle"></select></div>
+            <div><label class="lbl" for="mnProject">Project (optional)</label><select class="fld" id="mnProject"></select></div>
+            <div><label class="lbl" for="mnNotes">Notes (optional)</label><input class="fld" id="mnNotes" type="text" placeholder="Wiring diagrams are in section 9"></div>
+          </div>
+          <div class="rowflex"><button type="submit" class="btn gold">Save manual — free</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">🎥 My Videos</div>
+      <div class="card-body">
+        <p class="txt">How-to and repair videos you&rsquo;ve saved — the good walkthrough is never lost in your history again.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="vdFilterVehicle">Show videos for</label><select class="fld" id="vdFilterVehicle"></select></div>
+          <div><label class="lbl" for="vdFilterProject">Project</label><select class="fld" id="vdFilterProject"></select></div>
+        </div>
+        <div id="videoList"></div>
+        <form id="videoForm">
+          <p class="txt" style="font-weight:900; color:#0f2439; margin-bottom:2px;">Add a video by link</p>
+          <div class="grid2">
+            <div><label class="lbl" for="vdTitle">Title</label><input class="fld" id="vdTitle" type="text" placeholder="How to replace front pads — Ioniq"></div>
+            <div><label class="lbl" for="vdUrl">Video link</label><input class="fld" id="vdUrl" type="url" placeholder="https://youtube.com/…"></div>
+            <div><label class="lbl" for="vdVehicle">Vehicle (optional)</label><select class="fld" id="vdVehicle"></select></div>
+            <div><label class="lbl" for="vdProject">Project (optional)</label><select class="fld" id="vdProject"></select></div>
+            <div><label class="lbl" for="vdNotes">Notes (optional)</label><input class="fld" id="vdNotes" type="text" placeholder="Good torque specs at 6:40"></div>
+          </div>
+          <div class="rowflex"><button type="submit" class="btn gold">Save video — free</button></div>
+        </form>
+      </div>
+    </section>
+
+  </div><!-- /garageApp -->
+
+  <section class="card">
+    <div class="card-body" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+      <a href="https://jesusfrees-max.github.io/?home=1" aria-label="Redemption Mobile Service LLC — home"><img src="https://jesusfrees-max.github.io/assets/logo-tm.png" alt="Redemption Mobile Service LLC" style="width:150px; height:150px; object-fit:contain;"></a>
+      <div style="flex:1; min-width:240px;">
+        <div style="font-weight:900; font-size:16px; color:#0f2439;">Built on the Name Above Every Name</div>
+        <div style="font-weight:900; font-size:16px; color:#0284c7; letter-spacing:.4px; margin:2px 0 4px;">Jesus Christ</div>
+        <p style="font-size:13.5px; color:#334155; line-height:1.55; margin:6px 0 10px;">&ldquo;Neither is there salvation in any other: for there is none other name under heaven given among men, whereby we must be saved.&rdquo; — Acts 4:12. Jesus Christ of Nazareth is the foundation of Redemption Mobile Service LLC, and we serve every customer with honesty and excellence.</p>
+        <div style="margin-top:10px;"><a href="https://jesusfrees-max.github.io/?home=1" style="font-weight:700;">&#8592; Back to Home</a></div>
+      </div>
+      <a href="https://jesusfrees-max.github.io/?home=1" aria-label="Redemption Mobile Service LLC — home"><img src="https://jesusfrees-max.github.io/assets/acts412.jpg" alt="Jesus Christ of Nazareth — Acts 4:12" style="width:170px; height:170px; object-fit:cover; border-radius:10px;"></a>
+    </div>
+  </section>
+
+</div>
+<footer>
+  Redemption Mobile Service LLC · Clackamas, OR · <a href="https://jesusfrees-max.github.io/">jesusfrees-max.github.io</a> · <a href="tel:+13607728205">360-772-8205</a><br>
+  Mobile mechanic serving Beaverton, Gresham, Clackamas, Vancouver &amp; within about 30 miles.
+</footer>
+
+<script>
+  window.RMS_PORTAL_CONFIG = {
+    supabaseUrl: 'https://eolxznhihtycmtpfkuta.supabase.co',
+    /* Paste the project's anon (public) key here — Supabase Dashboard ->
+       Project Settings -> API. See SETUP.md. While this says PASTE_, the
+       page runs in labeled PREVIEW mode so it can be reviewed end to end. */
+    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbHh6bmhpaHR5Y210cGZrdXRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzk0MjYsImV4cCI6MjExMzYxNTQyNn0.qOLZHN-7S67ibz0E2mKjrX3_FVS73WhwIEKdlCfkiEs',
+    portalUrl: 'portal.html'
+  };
+</script>
+<script src="rms-portal.js"></script>
+<script>
+(function () {
+  var P = window.RMSPortal;
+  var esc = P.esc;
+  var state = { vehicles: [], projects: [], entries: [], resources: [], parts: [], manuals: [], videos: [] };
+  var STATUS = { planning: 'Planning', in_progress: 'In progress', waiting_on_parts: 'Waiting on parts', done: 'Done', paused: 'Paused' };
+
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+    catch (e) { return ''; }
+  }
+  function vehById(id) { return state.vehicles.filter(function (v) { return v.id === id; })[0] || null; }
+  function projById(id) { return state.projects.filter(function (p) { return p.id === id; })[0] || null; }
+  function linkChips(row) {
+    var chips = '';
+    var v = row.vehicle_id && vehById(row.vehicle_id);
+    var p = row.project_id && projById(row.project_id);
+    if (v) chips += '<span class="chip">🚗 ' + esc(P.vehicleName(v)) + '</span>';
+    if (p) chips += '<span class="chip gold">🔧 ' + esc(p.name) + '</span>';
+    return chips;
+  }
+  function fillSelect(sel, items, labelFn, includeBlank, blankLabel) {
+    if (!sel) return;
+    var cur = sel.value;
+    var html = includeBlank ? '<option value="">' + esc(blankLabel || 'None') + '</option>' : '';
+    html += items.map(function (it) { return '<option value="' + esc(it.id) + '">' + esc(labelFn(it)) + '</option>'; }).join('');
+    sel.innerHTML = html;
+    if (cur) sel.value = cur;
+  }
+  function fillAllSelects() {
+    fillSelect(document.getElementById('pVehicle'), state.vehicles, P.vehicleName, true, 'No vehicle');
+    fillSelect(document.getElementById('ptVehicle'), state.vehicles, P.vehicleName, true, 'No vehicle');
+    fillSelect(document.getElementById('mnVehicle'), state.vehicles, P.vehicleName, true, 'No vehicle');
+    fillSelect(document.getElementById('vdVehicle'), state.vehicles, P.vehicleName, true, 'No vehicle');
+    fillSelect(document.getElementById('mFilterVehicle'), state.vehicles, P.vehicleName, true, 'All vehicles');
+    fillSelect(document.getElementById('vdFilterVehicle'), state.vehicles, P.vehicleName, true, 'All vehicles');
+    var projLabel = function (p) { return p.name; };
+    fillSelect(document.getElementById('ptProject'), state.projects, projLabel, true, 'No project');
+    fillSelect(document.getElementById('mnProject'), state.projects, projLabel, true, 'No project');
+    fillSelect(document.getElementById('vdProject'), state.projects, projLabel, true, 'No project');
+    fillSelect(document.getElementById('mFilterProject'), state.projects, projLabel, true, 'All projects');
+    fillSelect(document.getElementById('vdFilterProject'), state.projects, projLabel, true, 'All projects');
+  }
+
+  /* ---------- account ---------- */
+  function renderAccount() {
+    var body = document.getElementById('accountBody');
+    var app = document.getElementById('garageApp');
+    var u = P.user();
+    if (!u) {
+      app.classList.add('hidden');
+      body.innerHTML =
+        '<p class="txt">You&rsquo;re not signed in yet. Your phone number is your user ID — you just create a password:</p>' +
+        '<div class="rowflex"><button type="button" class="btn gold" id="acctLogin">Sign in with your phone — free</button></div>' +
+        '<p class="txt" style="font-size:12px; color:#64748b;">No texts, no email, no spam — your number and the password you create are all it takes. Forgot your password? Call or text us at 360-772-8205 and we&rsquo;ll reset it for you.</p>';
+      document.getElementById('acctLogin').addEventListener('click', function () { P.openLogin(); });
+      return;
+    }
+    body.innerHTML =
+      '<p class="txt" style="font-size:15px;">Signed in as <strong>' + esc(P.prettyPhone(u.phone)) + '</strong> ' +
+      (P.isDemo() ? '<span class="preview-badge">PREVIEW MODE</span>' : '') + '</p>' +
+      '<p class="txt">Everything below is yours alone — it&rsquo;s keyed to your phone number, and our database rules mean nobody else can pull it up, not even with the link.</p>' +
+      '<div class="rowflex"><button type="button" class="btn alt" id="acctOut">Sign out</button></div>';
+    document.getElementById('acctOut').addEventListener('click', function () { P.signOut(); });
+    app.classList.remove('hidden');
+  }
+
+  /* ---------- vehicles ---------- */
+  function renderVehicles() {
+    var box = document.getElementById('vehicleList');
+    if (!state.vehicles.length) {
+      box.innerHTML = '<div class="empty">No cars yet. Add the first one below — year, make, model, and the VIN if you have it handy.</div>';
+      return;
+    }
+    box.innerHTML = state.vehicles.map(function (v) {
+      var title = P.vehicleName(v);
+      var meta = [];
+      if (v.trim) meta.push(esc(v.trim));
+      if (v.vin) meta.push('VIN ' + esc(v.vin));
+      meta.push('Added ' + fmtDate(v.created_at));
+      return '<div class="item"><div class="t">🚗 ' + esc(title) + '</div>' +
+        '<div class="meta">' + meta.join(' · ') + '</div>' +
+        (v.notes ? '<div class="notes">' + esc(v.notes) + '</div>' : '') +
+        '<div class="rowflex"><button type="button" class="btn small danger" data-del-vehicle="' + esc(v.id) + '">Remove vehicle</button></div></div>';
+    }).join('');
+    bindDeletes(box, 'data-del-vehicle', 'vehicles', 'Remove this vehicle? Its projects, parts, manuals and videos stay, just unlinked from it.');
+  }
+
+  /* ---------- projects + journal ---------- */
+  function renderProjects() {
+    var box = document.getElementById('projectList');
+    if (!state.projects.length) {
+      box.innerHTML = '<div class="empty">No projects yet. Start one below — even &ldquo;figure out that noise&rdquo; counts.</div>';
+      return;
+    }
+    box.innerHTML = state.projects.map(function (p) {
+      var v = p.vehicle_id && vehById(p.vehicle_id);
+      var entries = state.entries.filter(function (e) { return e.project_id === p.id; })
+        .sort(function (a, b) { return (a.created_at || '') < (b.created_at || '') ? -1 : 1; });
+      var journal = entries.length
+        ? '<div class="journal">' + entries.map(function (e) {
+            return '<div class="je"><span class="jd">' + fmtDate(e.created_at) + '</span><br>' + esc(e.entry) + '</div>';
+          }).join('') + '</div>'
+        : '';
+      var statusOpts = Object.keys(STATUS).map(function (k) {
+        return '<option value="' + k + '"' + (p.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>';
+      }).join('');
+      return '<div class="item"><div class="t">🔧 ' + esc(p.name) + '</div>' +
+        '<div class="meta">' + (v ? '🚗 ' + esc(P.vehicleName(v)) + ' · ' : '') + 'Started ' + fmtDate(p.created_at) + '</div>' +
+        '<div class="rowflex"><span class="status ' + esc(p.status) + '">' + esc(STATUS[p.status] || p.status) + '</span>' +
+        '<select class="fld" style="width:auto; padding:5px 8px; font-size:13px;" data-status-project="' + esc(p.id) + '">' + statusOpts + '</select></div>' +
+        (p.notes ? '<div class="notes">' + esc(p.notes) + '</div>' : '') +
+        journal +
+        '<div class="rowflex"><input class="fld" style="flex:1; min-width:200px;" type="text" placeholder="Add a journal line — what you did, found, or decided" data-entry-input="' + esc(p.id) + '">' +
+        '<button type="button" class="btn small navy" data-entry-add="' + esc(p.id) + '">Add</button>' +
+        '<button type="button" class="btn small danger" data-del-project="' + esc(p.id) + '">Delete project</button></div></div>';
+    }).join('');
+    $all('[data-status-project]', box).forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        P.update('projects', sel.getAttribute('data-status-project'), { status: sel.value })
+          .then(load).catch(function (e) { P.toast(e.message || 'Could not update.'); });
+      });
+    });
+    $all('[data-entry-add]', box).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pid = btn.getAttribute('data-entry-add');
+        var input = box.querySelector('[data-entry-input="' + pid + '"]');
+        var text = (input.value || '').trim();
+        if (!text) return;
+        P.insert('project_entries', { project_id: pid, entry: text })
+          .then(load).catch(function (e) { P.toast(e.message || 'Could not add the entry.'); });
+      });
+    });
+    bindDeletes(box, 'data-del-project', 'projects', 'Delete this project and its whole journal? This cannot be undone.');
+  }
+
+  /* ---------- parts ---------- */
+  function renderParts() {
+    var box = document.getElementById('partList');
+    if (!state.parts.length) {
+      box.innerHTML = '<div class="empty">No parts saved yet. The next number you look up, save it here — future you says thanks.</div>';
+      return;
+    }
+    box.innerHTML = state.parts.map(function (pt) {
+      var lines = '';
+      if (pt.oe_number) lines += '<div class="meta">OE #: <strong>' + esc(pt.oe_number) + '</strong></div>';
+      if (pt.aftermarket_number) lines += '<div class="meta">Aftermarket #: <strong>' + esc(pt.aftermarket_number) + '</strong></div>';
+      var price = pt.price_seen != null ? '<span class="chip green">Saw it at $' + esc(Number(pt.price_seen).toFixed(2)) + '</span>' : '';
+      var src = pt.source === 'finder' ? '<span class="chip gold">Found on our Parts Finder</span>' : '';
+      var btns = '';
+      if (pt.tracked_url) btns += '<a class="btn small gold" href="' + esc(pt.tracked_url) + '" target="_blank" rel="noopener">Buy — Redemption link</a>';
+      if (pt.store_url) btns += '<a class="btn small" href="' + esc(pt.store_url) + '" target="_blank" rel="noopener">View' + (pt.store_name ? ' at ' + esc(pt.store_name) : '') + '</a>';
+      return '<div class="item"><div class="t">🔩 ' + esc(pt.part_name) + '</div>' + lines +
+        '<div class="meta">Saved ' + fmtDate(pt.created_at) + '</div>' +
+        '<div class="rowflex">' + price + src + linkChips(pt) + '</div>' +
+        (pt.notes ? '<div class="notes">' + esc(pt.notes) + '</div>' : '') +
+        '<div class="rowflex">' + btns + '<button type="button" class="btn small danger" data-del-part="' + esc(pt.id) + '">Remove</button></div></div>';
+    }).join('');
+    bindDeletes(box, 'data-del-part', 'saved_parts', 'Remove this saved part?');
+  }
+
+  /* ---------- resources / manuals / videos ---------- */
+  function savedItemHtml(row, kind) {
+    var chips = '';
+    if (kind === 'resource' && row.section) chips += '<span class="chip">' + esc(row.section) + '</span>';
+    if (kind === 'manual' && row.source) chips += '<span class="chip">' + esc(row.source) + '</span>';
+    if (kind === 'video' && row.platform) chips += '<span class="chip">' + esc(row.platform) + '</span>';
+    chips += linkChips(row);
+    return '<div class="item"><div class="t"><a href="' + esc(row.url) + '" target="_blank" rel="noopener" style="color:#0f2439;">' + esc(row.title) + '</a></div>' +
+      '<div class="meta">Saved ' + fmtDate(row.created_at) + '</div>' +
+      (chips ? '<div class="rowflex">' + chips + '</div>' : '') +
+      (row.notes ? '<div class="notes">' + esc(row.notes) + '</div>' : '') +
+      '<div class="rowflex"><a class="btn small" href="' + esc(row.url) + '" target="_blank" rel="noopener">Open</a>' +
+      '<button type="button" class="btn small danger" data-del-' + kind + '="' + esc(row.id) + '">Remove</button></div></div>';
+  }
+  function renderResources() {
+    var box = document.getElementById('resourceList');
+    box.innerHTML = state.resources.length
+      ? state.resources.map(function (r) { return savedItemHtml(r, 'resource'); }).join('')
+      : '<div class="empty">Nothing saved yet. Browse the <a href="https://jesusfrees-max.github.io/free-repair-manuals.html">Free Resources library</a> and tap ☆ Save on anything worth keeping.</div>';
+    bindDeletes(box, 'data-del-resource', 'saved_resources', 'Remove this saved resource?');
+  }
+  function filtered(rows, vehSel, projSel) {
+    var v = vehSel && vehSel.value, p = projSel && projSel.value;
+    return rows.filter(function (r) {
+      if (v && r.vehicle_id !== v) return false;
+      if (p && r.project_id !== p) return false;
+      return true;
+    });
+  }
+  function renderManuals() {
+    var box = document.getElementById('manualList');
+    var rows = filtered(state.manuals, document.getElementById('mFilterVehicle'), document.getElementById('mFilterProject'));
+    box.innerHTML = rows.length
+      ? rows.map(function (r) { return savedItemHtml(r, 'manual'); }).join('')
+      : '<div class="empty">No manuals match. Save one from the Free Resources library — or clear the filters above.</div>';
+    bindDeletes(box, 'data-del-manual', 'saved_manuals', 'Remove this saved manual?');
+  }
+  function renderVideos() {
+    var box = document.getElementById('videoList');
+    var rows = filtered(state.videos, document.getElementById('vdFilterVehicle'), document.getElementById('vdFilterProject'));
+    box.innerHTML = rows.length
+      ? rows.map(function (r) { return savedItemHtml(r, 'video'); }).join('')
+      : '<div class="empty">No videos match. When a walkthrough earns a rewatch, save it here.</div>';
+    bindDeletes(box, 'data-del-video', 'saved_videos', 'Remove this saved video?');
+  }
+
+  function bindDeletes(root, attr, table, confirmMsg) {
+    $all('[' + attr + ']', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!window.confirm(confirmMsg)) return;
+        P.remove(table, btn.getAttribute(attr)).then(load)
+          .catch(function (e) { P.toast(e.message || 'Could not remove it.'); });
+      });
+    });
+  }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---------- load + render ---------- */
+  function load() {
+    if (!P.user()) { renderAccount(); return Promise.resolve(); }
+    renderAccount();
+    return Promise.all([
+      P.list('vehicles'), P.list('projects'), P.list('project_entries'),
+      P.list('saved_resources'), P.list('saved_parts'), P.list('saved_manuals'), P.list('saved_videos')
+    ]).then(function (res) {
+      state.vehicles = res[0]; state.projects = res[1]; state.entries = res[2];
+      state.resources = res[3]; state.parts = res[4]; state.manuals = res[5]; state.videos = res[6];
+      fillAllSelects();
+      renderVehicles(); renderProjects(); renderParts();
+      renderResources(); renderManuals(); renderVideos();
+    }).catch(function (e) {
+      P.toast((e && e.message) || 'Could not load your garage.');
+    });
+  }
+
+  /* ---------- forms ---------- */
+  function wireForm(id, build, resetIds) {
+    var f = document.getElementById(id);
+    if (!f) return;
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var spec = build();
+      if (!spec) return;
+      P.insert(spec.table, spec.row).then(function () {
+        (resetIds || []).forEach(function (rid) { var el = document.getElementById(rid); if (el) el.value = ''; });
+        P.toast('Saved ★');
+        return load();
+      }).catch(function (e) {
+        if (e && e.code === '23505') P.toast('Already in your library.');
+        else P.toast((e && e.message) || 'Could not save.');
+      });
+    });
+  }
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function valOrNull(id) { return val(id) || null; }
+
+  wireForm('vehicleForm', function () {
+    if (!val('vMake') && !val('vModel') && !val('vNick')) { P.toast('Give the vehicle at least a make, model, or nickname.'); return null; }
+    return { table: 'vehicles', row: {
+      year: val('vYear') ? parseInt(val('vYear'), 10) : null,
+      make: valOrNull('vMake'), model: valOrNull('vModel'), trim: valOrNull('vTrim'),
+      vin: val('vVin') ? val('vVin').toUpperCase() : null,
+      nickname: valOrNull('vNick'), notes: valOrNull('vNotes')
+    } };
+  }, ['vYear', 'vMake', 'vModel', 'vTrim', 'vVin', 'vNick', 'vNotes']);
+
+  wireForm('projectForm', function () {
+    if (!val('pName')) { P.toast('Name the project first.'); return null; }
+    return { table: 'projects', row: {
+      name: val('pName'), vehicle_id: valOrNull('pVehicle'),
+      status: val('pStatus') || 'in_progress', notes: valOrNull('pNotes')
+    } };
+  }, ['pName', 'pNotes']);
+
+  wireForm('partForm', function () {
+    if (!val('ptName')) { P.toast('Name the part first.'); return null; }
+    var price = val('ptPrice').replace(/[^0-9.]/g, '');
+    return { table: 'saved_parts', row: {
+      part_name: val('ptName'), oe_number: valOrNull('ptOe'), aftermarket_number: valOrNull('ptAfter'),
+      vehicle_id: valOrNull('ptVehicle'), project_id: valOrNull('ptProject'),
+      store_name: valOrNull('ptStore'), store_url: valOrNull('ptUrl'),
+      price_seen: price ? parseFloat(price) : null, source: 'manual', notes: valOrNull('ptNotes')
+    } };
+  }, ['ptName', 'ptOe', 'ptAfter', 'ptStore', 'ptPrice', 'ptUrl', 'ptNotes']);
+
+  wireForm('resourceForm', function () {
+    if (!val('rTitle') || !val('rUrl')) { P.toast('A title and a link are both needed.'); return null; }
+    return { table: 'saved_resources', row: { title: val('rTitle'), url: val('rUrl'), section: 'Added by link' } };
+  }, ['rTitle', 'rUrl']);
+
+  wireForm('manualForm', function () {
+    if (!val('mnTitle') || !val('mnUrl')) { P.toast('A title and a link are both needed.'); return null; }
+    return { table: 'saved_manuals', row: {
+      title: val('mnTitle'), url: val('mnUrl'),
+      source: valOrNull('mnSource') || P.hostLabel(val('mnUrl')),
+      vehicle_id: valOrNull('mnVehicle'), project_id: valOrNull('mnProject'), notes: valOrNull('mnNotes')
+    } };
+  }, ['mnTitle', 'mnUrl', 'mnSource', 'mnNotes']);
+
+  wireForm('videoForm', function () {
+    if (!val('vdTitle') || !val('vdUrl')) { P.toast('A title and a link are both needed.'); return null; }
+    return { table: 'saved_videos', row: {
+      title: val('vdTitle'), url: val('vdUrl'), platform: P.hostLabel(val('vdUrl')),
+      vehicle_id: valOrNull('vdVehicle'), project_id: valOrNull('vdProject'), notes: valOrNull('vdNotes')
+    } };
+  }, ['vdTitle', 'vdUrl', 'vdNotes']);
+
+  ['mFilterVehicle', 'mFilterProject'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', renderManuals);
+  });
+  ['vdFilterVehicle', 'vdFilterProject'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', renderVideos);
+  });
+
+  P.onUser(function () { load(); });
+  P.ready.then(load);
+})();
+</script>
+</body>
+</html>

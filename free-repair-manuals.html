@@ -126,6 +126,7 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
   </nav>
 
 <div class="container">
+  <div id="rmsPortalBar"></div>
 
   <section class="card">
     <div class="card-body">
@@ -151,6 +152,7 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
     <div class="card-body">
       <input type="search" id="resourceSearch" placeholder="Search resources — try &quot;wiring&quot;, &quot;Hyundai&quot;, &quot;VIN&quot;, &quot;interchange&quot;…" aria-label="Search resources">
       <p id="searchCount"></p>
+      <p class="txt" style="margin:10px 0 0;">☆ <strong>New:</strong> tap <strong>☆ Save</strong> on any resource to keep it in your <a href="portal.html"><strong>free garage notebook</strong></a> — filed under your car, next to your projects, parts, manuals and videos. Sign in with your phone — it&rsquo;s your user ID, you create the password.</p>
       <p class="pick-legend">🟣 Cards with the <strong>purple outline</strong> are <strong>★ DE'S PICKS</strong> — the resources De personally uses in the shop.</p>
       <div id="noResults">No resource matches that search. Try a shorter word — a make (&ldquo;Hyundai&rdquo;), a topic (&ldquo;wiring&rdquo;, &ldquo;manual&rdquo;, &ldquo;price&rdquo;), or clear the box to see everything.</div>
       <div class="catnav">
@@ -576,7 +578,10 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
     var terms = q ? q.split(/\s+/) : [];
     var visible = 0;
     resources.forEach(function(r){
-      var hay = ((r.getAttribute('data-keywords') || '') + ' ' + r.textContent).toLowerCase();
+      var clone = r.cloneNode(true);
+      var sbtns = clone.querySelectorAll('.rms-save-btn');
+      for (var bi = 0; bi < sbtns.length; bi++) sbtns[bi].remove();
+      var hay = ((r.getAttribute('data-keywords') || '') + ' ' + clone.textContent).toLowerCase();
       var show = terms.every(function(t){ return hay.indexOf(t) !== -1; });
       r.style.display = show ? '' : 'none';
       if (show) visible++;
@@ -594,5 +599,15 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
   apply();
 })();
 </script>
+<script>
+  window.RMS_PORTAL_CONFIG = {
+    supabaseUrl: 'https://eolxznhihtycmtpfkuta.supabase.co',
+    /* Paste the anon (public) key here — see portal-staging/SETUP.md.
+       While this says PASTE_, pages run in labeled PREVIEW mode. */
+    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbHh6bmhpaHR5Y210cGZrdXRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzk0MjYsImV4cCI6MjExMzYxNTQyNn0.qOLZHN-7S67ibz0E2mKjrX3_FVS73WhwIEKdlCfkiEs',
+    portalUrl: 'portal.html'
+  };
+</script>
+<script src="rms-portal.js"></script>
 </body>
 </html>
