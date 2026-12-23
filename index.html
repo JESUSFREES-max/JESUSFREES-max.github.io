@@ -868,6 +868,14 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
         (function () {
           try {
             if (!/[?&]home=1(?:&|$)/.test(location.search)) return;
+            // Flag this load as a clean-home arrival BEFORE the marker
+            // is stripped from the address below: the PLACE MEMORY
+            // script (end of page) checks this flag on window load and
+            // stands down, so its saved view/scroll restore can no
+            // longer override the clean landing (bug found 2026-12-23:
+            // the Dec 21 logo fix was live but place memory undid it
+            // on every load, so the logo appeared to do nothing).
+            window.__rmsCleanHome = true;
             if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
             window.scrollTo(0, 0);
             var f = document.getElementById('finderFrame');
@@ -5426,6 +5434,13 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
       }
       function rmsRestore() {
         try {
+          // A logo / Back-to-Home arrival (?home=1) always lands clean:
+          // never restore the saved view/scroll and never bounce to a
+          // saved place on another page. The logo-fix script strips
+          // ?home=1 from the address during page load, before this
+          // restore runs, so it flags the arrival on window as well —
+          // check both. (Added 2026-12-23.)
+          if (window.__rmsCleanHome || /[?&]home=1(?:&|$)/.test(location.search)) return;
           if (/[?&]view=/.test(location.search)) return; // explicit link wins
           if (/[?&]app=contractor/.test(location.search)) return; // contractor app launch
           var raw = localStorage.getItem(RMS_PLACE_KEY);
