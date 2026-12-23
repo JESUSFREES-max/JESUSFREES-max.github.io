@@ -1,7 +1,7 @@
 /* Redemption Mobile Service — service worker
    Strategy: network-first for pages (site updates always show fresh),
    cache-first for static assets (icons, images, manifests). */
-var CACHE = 'rms-cache-v17-resourcesync';
+var CACHE = 'rms-cache-v18-shareclean';
 var CORE = [
   '/manifest-customer.json',
   '/manifest-contractor.json',
