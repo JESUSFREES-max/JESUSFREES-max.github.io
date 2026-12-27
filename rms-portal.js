@@ -145,6 +145,7 @@
       return c.auth.getSession().then(function (res) {
         var s = res.data && res.data.session;
         setUser(s && s.user ? { id: s.user.id, phone: phoneOfUser(s.user) } : null);
+        if (s && s.user) { claimPortalPreload(c); } // a preload may have been seeded after this account was created
         return currentUser;
       });
     });
@@ -193,6 +194,30 @@
       ).then(function () { /* synced */ }, function () { /* best-effort */ });
     } catch (e) { return Promise.resolve(); }
   }
+  /* Pre-loaded garages (De's portal standard, Dec 27, 2026 — Ben Shedd
+     pilot): when Redemption sets up a customer's portal ahead of time —
+     their car, their quotes/invoice lines, and the parts picked for
+     their quote — the garage waits in the database keyed to the
+     customer's phone number. On sign-in, claimPortalPreload() asks the
+     database (the claim_portal_preload function) to move that waiting
+     garage into this account; the function only ever hands a preload to
+     the account whose own phone number it was keyed to, and only once.
+     Best-effort by design: no preload waiting — or the function not
+     applied yet — means nothing happens and login is never blocked. */
+  var claimTried = false;
+  function claimPortalPreload(c) {
+    if (!c || claimTried) return Promise.resolve();
+    claimTried = true;
+    try {
+      return Promise.resolve(c.rpc('claim_portal_preload')).then(function (res) {
+        var d = res && res.data;
+        if (d && d.claimed) {
+          toast('Good news — we already set up your garage: your car, your quotes and the parts we picked for you are saved below ★');
+          listeners.forEach(function (fn) { try { fn(currentUser); } catch (e) { /* keep going */ } });
+        }
+      }, function () { /* no preload waiting — stay silent */ });
+    } catch (e) { return Promise.resolve(); }
+  }
   var DEMO_ACCOUNTS_KEY = 'rmsPortalPreviewAccountsV1';
   function pwHash(pw) {
     var h = 5381, s = 'rms-preview:' + String(pw || '');
@@ -235,7 +260,9 @@
         if (res.error) throw res.error;
         var u = res.data && res.data.user;
         if (u) setUser({ id: u.id, phone: phoneOfUser(u, phone) });
-        return syncProfilePhone(c, u && u.id, phone).then(function () { return currentUser; });
+        return syncProfilePhone(c, u && u.id, phone)
+          .then(function () { return claimPortalPreload(c); })
+          .then(function () { return currentUser; });
       });
     });
   }
@@ -259,7 +286,9 @@
         if (res.error) throw res.error;
         var u = res.data && res.data.user;
         setUser(u ? { id: u.id, phone: phoneOfUser(u, phone) } : null);
-        return syncProfilePhone(c, u && u.id, phone).then(function () { return currentUser; });
+        return syncProfilePhone(c, u && u.id, phone)
+          .then(function () { return claimPortalPreload(c); })
+          .then(function () { return currentUser; });
       });
     });
   }
