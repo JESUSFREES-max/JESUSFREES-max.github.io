@@ -258,6 +258,10 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
     .status-btn.active-soon { background: #d97706; border-color: #d97706; color: #ffffff; }
     .status-btn.active-now { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
     .status-btn.active-na { background: #64748b; border-color: #64748b; color: #ffffff; }
+    .status-btn.active-repaired { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .status-btn.active-replaced { background: #7c3aed; border-color: #7c3aed; color: #ffffff; }
+    .status-btn.active-verdict { background: #0f2439; border-color: #0f2439; color: #ffffff; box-shadow: 0 2px 0 #b48327; }
+    .pill-rep { background: #dbeafe; color: #1e40af; }
     canvas.sig-pad {
       touch-action: none; background: #ffffff; border: 1.5px dashed #94a3b8;
       border-radius: 8px; width: 100%; height: 105px; display: block;
@@ -507,7 +511,7 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
     </section>
   </main>
 
-  <!-- VIEW 2: ELECTRONIC INSPECTION SUITE (6 FORMS) -->
+  <!-- VIEW 2: ELECTRONIC INSPECTION SUITE (8 FORMS) -->
   <main id="viewInspect" class="container hidden">
     <div class="btn-row no-print" style="justify-content:space-between; margin-bottom:10px;">
       <div id="tabBar" class="tab-strip" style="margin-bottom:0; flex:1;"></div>
@@ -534,22 +538,24 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
         <span id="cntOk" class="pill pill-ok">OK: 0</span>
         <span id="cntSoon" class="pill pill-soon">SOON: 0</span>
         <span id="cntNow" class="pill pill-now">NOW: 0</span>
+        <span id="cntRepaired" class="pill pill-rep" style="display:none;">REPAIRED: 0</span>
+        <span id="cntReplaced" class="pill pill-rep" style="display:none;">REPLACED: 0</span>
       </div>
     </div>
     <div id="formContainer"></div>
     <section class="card" style="margin-top:16px;">
       <h2 style="margin-top:0;">Printable Inspection Forms (PDF)</h2>
-      <p>Prefer paper? Download and print any of our inspection forms below — or grab the complete pack with all eight forms in one file.</p>
+      <p><strong>Fill &amp; Print:</strong> the interactive inspection forms above — type and tap your way through, and every entry saves automatically on this device and stays saved until you tap Clear Form. Then use Save / Print PDF to print the completed form.<br><strong>Print:</strong> the paper PDF versions of the same eight forms are below — download, print, and fill in by hand, or grab the complete pack with all eight forms in one file.</p>
       <ul>
-        <li><a href="forms/inspection-forms-pack-v2-2026-11-27.pdf" target="_blank" rel="noopener"><strong>Complete Pack — All 8 Inspection Forms</strong></a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-multipoint-2026-11-27.pdf" target="_blank" rel="noopener">Multi-Point Inspection</a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-172point-2026-11-27.pdf" target="_blank" rel="noopener">172-Point Inspection</a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-prepurchase-2026-11-27.pdf" target="_blank" rel="noopener">Pre-Purchase Inspection</a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-junkcar-2026-11-27.pdf" target="_blank" rel="noopener">Junk Car Evaluation</a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-roadside-2026-11-27.pdf" target="_blank" rel="noopener">Roadside Inspection</a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-fleet-2026-11-27.pdf" target="_blank" rel="noopener">Fleet Inspection</a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-pretrip-2026-11-27.pdf" target="_blank" rel="noopener">Pre-Trip Inspection</a> — print/download PDF</li>
-        <li><a href="forms/inspection-form-hybrid-ev-2026-11-27.pdf" target="_blank" rel="noopener">Hybrid &amp; EV Inspection</a> — print/download PDF</li>
+        <li><a href="forms/inspection-forms-pack-v2-2026-11-27.pdf" target="_blank" rel="noopener"><strong>Complete Pack — All 8 Inspection Forms</strong></a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-multipoint-2026-11-27.pdf" target="_blank" rel="noopener">Multi-Point Inspection</a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-172point-2026-11-27.pdf" target="_blank" rel="noopener">172-Point Inspection</a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-prepurchase-2026-11-27.pdf" target="_blank" rel="noopener">Pre-Purchase Inspection</a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-junkcar-2026-11-27.pdf" target="_blank" rel="noopener">Junk Car Evaluation</a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-roadside-2026-11-27.pdf" target="_blank" rel="noopener">Roadside Inspection</a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-fleet-2026-11-27.pdf" target="_blank" rel="noopener">Fleet Inspection</a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-pretrip-2026-11-27.pdf" target="_blank" rel="noopener">Pre-Trip Inspection</a> — Print (PDF)</li>
+        <li><a href="forms/inspection-form-hybrid-ev-2026-11-27.pdf" target="_blank" rel="noopener">Hybrid &amp; EV Inspection</a> — Print (PDF)</li>
       </ul>
     </section>
     <section class="card" style="margin-top:16px;">
@@ -5389,72 +5395,1307 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
 
     // ================= ELECTRONIC INSPECTION SUITE =================
     var FORMS = {
-      mpi: {
-        id: 'mpi', tab: 'Multi-Point', title: 'MULTI-POINT INSPECTION',
-        fields: [['cust_name','Customer Name'],['cust_phone','Phone'],['date_time','Date / Time'],['vehicle','Year / Make / Model'],['mileage','Mileage'],['vin','VIN'],['plate','Plate'],['tech','Technician']],
-        sections: [
-          { title: '1. Interior, Safety & Exterior Lights', items: ['Horn & Steering Controls','Dash Warning Lights / OBD-II','Headlights, Fog & DRLs','Tail, Brake, Turn & Plate Lamps','Windshield, Mirrors & Wipers','Seat Belts & Floor Mat Secured','HVAC Heat & A/C Cooling','Cabin Air Filter & Parking Brake'] },
-          { title: '2. Under Hood, Fluids & Belts', items: ['Engine Oil Level & Condition','Coolant Level & Strength','Brake Fluid Level & Condition','Transmission Fluid Level','Power Steering & Washer Fluid','Engine Air Filter & Intake','Serpentine Belts & Tensioners','Radiator & Cooling Hoses','Fuel Lines & Under-Hood Leaks'] },
-          { title: '3. Underbody, Steering & Suspension', items: ['Shocks, Struts & Springs','Steering Rack & Tie Rods','Control Arms, Ball Joints & Bearings','CV Boots, Axles & Differential','Exhaust, Muffler & Heat Shields','Engine Mounts & Frame'] }
-        ],
-        hasBattery: true, hasTiresBrakes: true
+      "mpi": {
+            "id": "mpi",
+            "tab": "Multi-Point",
+            "title": "MULTI-POINT INSPECTION",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Customer Name"
+                  ],
+                  [
+                        "cust_phone",
+                        "Phone"
+                  ],
+                  [
+                        "date_time",
+                        "Date / Time"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "mileage",
+                        "Mileage"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "plate",
+                        "Plate"
+                  ],
+                  [
+                        "tech",
+                        "Technician"
+                  ],
+                  [
+                        "cust_concern",
+                        "Customer Concern / Reason for Visit"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. Interior, Safety & Exterior Lights",
+                        "items": [
+                              "Horn & Steering Controls",
+                              "Dash Warning Lights / OBD-II",
+                              "Headlights, Fog & DRLs",
+                              "Tail, Brake, Turn & Plate Lamps",
+                              "Windshield, Mirrors & Wipers",
+                              "Seat Belts & Floor Mat Secured",
+                              "HVAC Heat & A/C Cooling",
+                              "Cabin Air Filter & Parking Brake",
+                              "Reverse / Backup Lights",
+                              "Hazard Flashers",
+                              "Airbag (SRS) Warning Light Off",
+                              "TPMS Light Off & Placard Pressures Noted",
+                              "Power Windows, Locks & Mirrors",
+                              "Spare Tire, Jack & Lug Wrench Present"
+                        ]
+                  },
+                  {
+                        "title": "2. Under Hood, Fluids & Belts",
+                        "items": [
+                              "Engine Oil Level & Condition",
+                              "Coolant Level & Strength",
+                              "Brake Fluid Level & Condition",
+                              "Transmission Fluid Level",
+                              "Power Steering & Washer Fluid",
+                              "Engine Air Filter & Intake",
+                              "Serpentine Belts & Tensioners",
+                              "Radiator & Cooling Hoses",
+                              "Fuel Lines & Under-Hood Leaks",
+                              "Coolant Freeze Protection Tested (deg F)",
+                              "Brake Fluid Condition / Moisture Tested"
+                        ]
+                  },
+                  {
+                        "title": "3. Road Test",
+                        "items": [
+                              "Engine Idle & Acceleration (cold and warm)",
+                              "Transmission Shift Quality",
+                              "Steering Centered, No Pull or Excess Play",
+                              "Brake Feel, Straight Stop & ABS",
+                              "Cruise Control Operation",
+                              "Unusual Noises or Vibrations"
+                        ]
+                  },
+                  {
+                        "title": "4. Underbody, Steering & Suspension",
+                        "items": [
+                              "Shocks, Struts & Springs",
+                              "Steering Rack & Tie Rods",
+                              "Control Arms, Ball Joints & Bearings",
+                              "CV Boots, Axles & Differential",
+                              "Exhaust, Muffler & Heat Shields",
+                              "Engine Mounts & Frame",
+                              "Brake Lines, Hoses & Calipers (leaks / rust)",
+                              "Fuel Tank & Fuel Lines",
+                              "Tire Age (DOT Date) & Matching Size / Brand",
+                              "Wheel Bearings & Lug Nuts"
+                        ]
+                  },
+                  {
+                        "title": "5. Hybrid / EV (if equipped)",
+                        "items": [
+                              "Hybrid Battery Cooling Fan & Filter",
+                              "Inverter Coolant Level & Pump Operation",
+                              "Orange High-Voltage Cables - Visual Only, No Damage",
+                              "12V Auxiliary Battery",
+                              "Charge Port & Cable Condition (EV / PHEV)"
+                        ]
+                  }
+            ],
+            "hasBattery": true,
+            "hasTiresBrakes": true,
+            "hasCodes": true,
+            "hasRecs": true,
+            "extras": [
+                  [
+                        "x_coolfrz",
+                        "Coolant Freeze Protection (deg F)"
+                  ],
+                  [
+                        "x_bfmoist",
+                        "Brake Fluid Moisture (%)"
+                  ]
+            ]
       },
-      p172: {
-        id: 'p172', tab: '172-Point Ford Certified', title: '172-POINT FORD CERTIFIED',
-        fields: [['cust_name','Customer Name'],['cust_phone','Phone'],['date_time','Date / Time'],['vehicle','Year / Make / Model'],['mileage','Mileage'],['vin','VIN'],['plate','Plate'],['tech','Technician']],
-        sections: [
-          { title: '1. Vehicle History (1–5)', items: ['1. VIN Inspection','2. Service Recalls (OASIS) Performed','3. Free VIN Checks Run (NICB + Recalls)','4. Scheduled Maintenance Performed','5. Vehicle Emissions Sticker (Applicable States)'] },
-          { title: '2. Road Test (6–22)', items: ['6. Engine Starts and Idles Properly','7. Remote Start System Operation','8. Engine Accelerates and Cruises Properly/Smoothly','9. Engine Noise Normal (Cold/Hot & High/Low Speeds)','10. Auto/Manual Transmission/Transaxle Operation – Cold and Hot Shift Quality','11. Auto/Manual Transmission/Transaxle Noise Normal – Cold and Hot','12. Shift Interlock Operates Properly','13. Drive Axle/Transfer Case Operation Noise Normal','14. Clutch Operates Properly','15. Steers Normally (Response, Centering and Free Play)','16. Body and Suspension Squeaks and Rattles','17. Struts/Shocks Operate Properly','18. Brakes/ABS Operate Properly','19. Cruise Control','20. Gauges Operate Properly','21. Driver Select/Memory Profile Systems','22. No Abnormal Wind Noise'] },
-          { title: '3. Vehicle Exterior (23–40)', items: ['23. No Evidence of Flood, Fire, Major or Hail Damage','24. Body Panel Inspection','25. Bumper/Fascia Inspection','26. Doors, Hood, Decklid/Tailgate and Roof Inspection','27. Doors, Hood, Decklid/Tailgate Alignment','28. Automatic/Manual Release Mechanisms, Hinges, Prop Rod/Gas Struts Operate Properly','29. Power Liftgate, Power-Sliding Door Operation','30. Grille, Trim and Roof Rack Inspection','31. Deployable Running Boards','32. Windshield, Side and Rear-Window Glass Inspection','33. Wiper Blade Replacement','34. Outside Mirror Inspection','35. Front-End Exterior Lights','36. Back-End Exterior Lights','37. Side Exterior Lights','38. Hazard Lights','39. Auto On/Off Lighting','40. Trailer Lamp Connector Operation'] },
-          { title: '4. Vehicle Interior (41–96)', items: ['41. Airbags','42. Safety Belts','43. Radio, Cassette, CD and Speakers','44. Antenna','45. Alarm/Theft-Deterrent System','46. Navigation System','47. Air Conditioning System','48. Heating System','49. Defog/Defrost','50. Clock','51. Tilt/Telescopic Steering Wheel','52. Steering Column Lock','53. Steering Wheel Controls','54. Horn','55. Warning Chimes','56. Instrument Panel and Warning Lights','57. Wipers','58. Washers','59. Interior Courtesy, Dome and Map Lights','60. Manual/Power Outside Rearview Mirrors and Auto-Dimming Rearview Mirror','61. BLIS (Blind Spot Information System)','62. Rear View Camera','63. SYNC System','64. MyFord Touch','65. Active Park Assist','66. Rear Entertainment System','67. Power Outlets and Lighter','68. Ashtrays','69. Glove Box and Center Armrest/Console','70. Sun Visors, Vanity Mirror and Light','71. Adjustable Pedals (if equipped)','72. Interior Odor-Free','73. Carpet','74. Floor Mats','75. Door Trim and Door Panels','76. Headliner','77. Seat Upholstery','78. Seat and Head Restraint Adjustment','79. Folding Seats','80. Heated Seats','81. Integrated Child Safety Seats','82. Sunroof/Moonroof','83. Convertible Top','84. Door Handles and Release Mechanisms','85. Remote Entry System and Push-Button Start System','86. Door Locks','87. Child Safety Locks','88. Window Controls','89. Remote Decklid and Fuel Filler Door Release','90. Carpet, Trim and Cargo Net','91. Luggage Compartment/Cargo Area Light','92. Vehicle Jack and Tool Kit','93. Spare Tire Size/Type and Sidewall Inspection','94. Spare Tire Tread Depth/Air Pressure Inspection','95. Tire Inflator Kit','96. Emergency Trunk-Lid Release'] },
-          { title: '5. Vehicle Diagnostics (97)', items: ['97. Perform Self-Test for all CMDTCs'] },
-          { title: '6. Underhood — Fluids (98–107)', items: ['98. Engine Oil/Filter Change and Chassis Lube','99. Coolant','100. Brake Fluid','101. Automatic Transaxle/Transmission Fluid','102. Transfer Case Fluid','103. Drive Axle Fluid','104. Power Steering Fluid','105. Manual Transaxle/Transmission Hydraulic Clutch Fluid','106. Washer Fluid','107. Air Conditioning System Charge'] },
-          { title: '7. Underhood — Engine, Cooling, Fuel & Electrical (108–133)', items: ['108. Fluid Leaks','109. Hoses, Lines and Fittings','110. Belts','111. Wiring','112. Oil in Air Cleaner Housing','113. Water, Sludge or Engine Coolant in Oil','114. Oil Pressure','115. Relative Cylinder Compression Test/Power Balance Readings (check if necessary)','116. Timing Belt','117. Engine Mounts','118. Inspect Turbocharger Air Cooler','119. Radiator','120. Pressure-Test Radiator Cap and Radiator','121. Cooling Fans, Clutches and Motors','122. Water Pump','123. Coolant Recovery Tank','124. Cabin Air Filter','125. Fuel Pump Noise Normal','126. Fuel Pump Pressure','127. Fuel Filter','128. Engine Air Filter','129. Starter Operation','130. Ignition System','131. Battery','132. Alternator Output','133. Diesel Glow Plug System'] },
-          { title: '8. Hybrid (134–137)', items: ['134. Hybrid Cooling System','135. Switchable Powertrain Mount','136. Hybrid Entertainment and Information Display','137. 110V Power Outlet'] },
-          { title: '9. Underbody (138–168)', items: ['138. Frame Damage','139. Fuel Supply System','140. Exhaust System Condition','141. Emissions Control Test','142. Automatic Transmission/Transaxle','143. Manual Transmission/Transaxle, Differential and Transfer Case','144. 4x4 Hub Operation','145. Universal Joints, CV Joints and CV Joint Boots','146. Transmission Mounts (not cracked, broken or oil soaked)','147. Differential/Drive Axle','148. Tires and Wheels Match and Are Correct Size','149. Tire Tread Depth','150. Normal Tire Wear','151. Tire Pressure','152. Tire Pressure Monitoring System','153. Wheels','154. Wheel Covers and Center Caps','155. Rack-and-Pinion, Linkage and Boots','156. Control Arms, Bushings and Ball Joints','157. Tie-Rods and Idler Arm','158. Sway Bars, Links and Bushings','159. Springs','160. Struts and Shocks','161. Wheel Alignment (check if necessary)','162. Power Steering Pump','163. Calipers and Wheel Cylinders','164. Brake Pads and Shoes','165. Rotors and Drums','166. Brake Lines, Hoses and Fittings','167. Parking Brake','168. Master Cylinder and Booster'] },
-          { title: '10. Convenience (169–172)', items: ['169. Owner\'s Guide','170. Keys and Remote Controls','171. Universal Transmitter (Garage Door Opener)','172. Full Fuel Level'] }
-        ],
-        hasBattery: false, hasTiresBrakes: true
+      "p172": {
+            "id": "p172",
+            "tab": "172-Point Ford Certified",
+            "title": "172-POINT FORD CERTIFIED",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Customer Name"
+                  ],
+                  [
+                        "cust_phone",
+                        "Phone"
+                  ],
+                  [
+                        "date_time",
+                        "Date / Time"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "mileage",
+                        "Mileage"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "plate",
+                        "Plate"
+                  ],
+                  [
+                        "tech",
+                        "Technician"
+                  ],
+                  [
+                        "cust_concern",
+                        "Customer Concern / Reason for Visit"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. Vehicle History (1-5)",
+                        "items": [
+                              "1. VIN Inspection",
+                              "2. Service Recalls (OASIS) Performed",
+                              "3. Vehicle History Report Obtained",
+                              "4. Scheduled Maintenance Performed",
+                              "5. Vehicle Emissions Sticker (Applicable States)"
+                        ]
+                  },
+                  {
+                        "title": "2. Road Test (6-22)",
+                        "items": [
+                              "6. Engine Starts and Idles Properly",
+                              "7. Remote Start System Operation",
+                              "8. Engine Accelerates and Cruises Properly/Smoothly",
+                              "9. Engine Noise Normal (Cold/Hot & High/Low Speeds)",
+                              "10. Auto/Manual Transmission/Transaxle Operation - Cold and Hot Shift Quality",
+                              "11. Auto/Manual Transmission/Transaxle Noise Normal - Cold and Hot",
+                              "12. Shift Interlock Operates Properly",
+                              "13. Drive Axle/Transfer Case Operation Noise Normal",
+                              "14. Clutch Operates Properly",
+                              "15. Steers Normally (Response, Centering and Free Play)",
+                              "16. Body and Suspension Squeaks and Rattles",
+                              "17. Struts/Shocks Operate Properly",
+                              "18. Brakes/ABS Operate Properly",
+                              "19. Cruise Control",
+                              "20. Gauges Operate Properly",
+                              "21. Driver Select/Memory Profile Systems",
+                              "22. No Abnormal Wind Noise"
+                        ]
+                  },
+                  {
+                        "title": "3. Vehicle Exterior (23-40)",
+                        "items": [
+                              "23. No Evidence of Flood, Fire, Major or Hail Damage",
+                              "24. Body Panel Inspection",
+                              "25. Bumper/Fascia Inspection",
+                              "26. Doors, Hood, Decklid/Tailgate and Roof Inspection",
+                              "27. Doors, Hood, Decklid/Tailgate Alignment",
+                              "28. Automatic/Manual Release Mechanisms, Hinges, Prop Rod/Gas Struts Operate Properly",
+                              "29. Power Liftgate, Power-Sliding Door Operation",
+                              "30. Grille, Trim and Roof Rack Inspection",
+                              "31. Deployable Running Boards",
+                              "32. Windshield, Side and Rear-Window Glass Inspection",
+                              "33. Wiper Blade Replacement",
+                              "34. Outside Mirror Inspection",
+                              "35. Front-End Exterior Lights",
+                              "36. Back-End Exterior Lights",
+                              "37. Side Exterior Lights",
+                              "38. Hazard Lights",
+                              "39. Auto On/Off Lighting",
+                              "40. Trailer Lamp Connector Operation"
+                        ]
+                  },
+                  {
+                        "title": "4. Vehicle Interior (41-96)",
+                        "items": [
+                              "41. Airbags",
+                              "42. Safety Belts",
+                              "43. Radio, Cassette, CD and Speakers",
+                              "44. Antenna",
+                              "45. Alarm/Theft-Deterrent System",
+                              "46. Navigation System",
+                              "47. Air Conditioning System",
+                              "48. Heating System",
+                              "49. Defog/Defrost",
+                              "50. Clock",
+                              "51. Tilt/Telescopic Steering Wheel",
+                              "52. Steering Column Lock",
+                              "53. Steering Wheel Controls",
+                              "54. Horn",
+                              "55. Warning Chimes",
+                              "56. Instrument Panel and Warning Lights",
+                              "57. Wipers",
+                              "58. Washers",
+                              "59. Interior Courtesy, Dome and Map Lights",
+                              "60. Manual/Power Outside Rearview Mirrors and Auto-Dimming Rearview Mirror",
+                              "61. BLIS (Blind Spot Information System)",
+                              "62. Rear View Camera",
+                              "63. SYNC System",
+                              "64. MyFord Touch",
+                              "65. Active Park Assist",
+                              "66. Rear Entertainment System",
+                              "67. Power Outlets and Lighter",
+                              "68. Ashtrays",
+                              "69. Glove Box and Center Armrest/Console",
+                              "70. Sun Visors, Vanity Mirror and Light",
+                              "71. Adjustable Pedals (if equipped)",
+                              "72. Interior Odor-Free",
+                              "73. Carpet",
+                              "74. Floor Mats",
+                              "75. Door Trim and Door Panels",
+                              "76. Headliner",
+                              "77. Seat Upholstery",
+                              "78. Seat and Head Restraint Adjustment",
+                              "79. Folding Seats",
+                              "80. Heated Seats",
+                              "81. Integrated Child Safety Seats",
+                              "82. Sunroof/Moonroof",
+                              "83. Convertible Top",
+                              "84. Door Handles and Release Mechanisms",
+                              "85. Remote Entry System and Push-Button Start System",
+                              "86. Door Locks",
+                              "87. Child Safety Locks",
+                              "88. Window Controls",
+                              "89. Remote Decklid and Fuel Filler Door Release",
+                              "90. Carpet, Trim and Cargo Net",
+                              "91. Luggage Compartment/Cargo Area Light",
+                              "92. Vehicle Jack and Tool Kit",
+                              "93. Spare Tire Size/Type and Sidewall Inspection",
+                              "94. Spare Tire Tread Depth/Air Pressure Inspection",
+                              "95. Tire Inflator Kit",
+                              "96. Emergency Trunk-Lid Release"
+                        ]
+                  },
+                  {
+                        "title": "5. Vehicle Diagnostics (97)",
+                        "items": [
+                              "97. Perform Self-Test for all CMDTCs"
+                        ]
+                  },
+                  {
+                        "title": "6. Underhood - Fluids (98-107)",
+                        "items": [
+                              "98. Engine Oil/Filter Change and Chassis Lube",
+                              "99. Coolant",
+                              "100. Brake Fluid",
+                              "101. Automatic Transaxle/Transmission Fluid",
+                              "102. Transfer Case Fluid",
+                              "103. Drive Axle Fluid",
+                              "104. Power Steering Fluid",
+                              "105. Manual Transaxle/Transmission Hydraulic Clutch Fluid",
+                              "106. Washer Fluid",
+                              "107. Air Conditioning System Charge"
+                        ]
+                  },
+                  {
+                        "title": "7. Underhood - Engine, Cooling, Fuel & Electrical (108-133)",
+                        "items": [
+                              "108. Fluid Leaks",
+                              "109. Hoses, Lines and Fittings",
+                              "110. Belts",
+                              "111. Wiring",
+                              "112. Oil in Air Cleaner Housing",
+                              "113. Water, Sludge or Engine Coolant in Oil",
+                              "114. Oil Pressure",
+                              "115. Relative Cylinder Compression Test/Power Balance Readings (check if necessary)",
+                              "116. Timing Belt",
+                              "117. Engine Mounts",
+                              "118. Inspect Turbocharger Air Cooler",
+                              "119. Radiator",
+                              "120. Pressure-Test Radiator Cap and Radiator",
+                              "121. Cooling Fans, Clutches and Motors",
+                              "122. Water Pump",
+                              "123. Coolant Recovery Tank",
+                              "124. Cabin Air Filter",
+                              "125. Fuel Pump Noise Normal",
+                              "126. Fuel Pump Pressure",
+                              "127. Fuel Filter",
+                              "128. Engine Air Filter",
+                              "129. Starter Operation",
+                              "130. Ignition System",
+                              "131. Battery",
+                              "132. Alternator Output",
+                              "133. Diesel Glow Plug System"
+                        ]
+                  },
+                  {
+                        "title": "8. Hybrid (134-137)",
+                        "items": [
+                              "134. Hybrid Cooling System",
+                              "135. Switchable Powertrain Mount",
+                              "136. Hybrid Entertainment and Information Display",
+                              "137. 110V Power Outlet"
+                        ]
+                  },
+                  {
+                        "title": "9. Underbody (138-168)",
+                        "items": [
+                              "138. Frame Damage",
+                              "139. Fuel Supply System",
+                              "140. Exhaust System Condition",
+                              "141. Emissions Control Test",
+                              "142. Automatic Transmission/Transaxle",
+                              "143. Manual Transmission/Transaxle, Differential and Transfer Case",
+                              "144. 4x4 Hub Operation",
+                              "145. Universal Joints, CV Joints and CV Joint Boots",
+                              "146. Transmission Mounts (not cracked, broken or oil soaked)",
+                              "147. Differential/Drive Axle",
+                              "148. Tires and Wheels Match and Are Correct Size",
+                              "149. Tire Tread Depth",
+                              "150. Normal Tire Wear",
+                              "151. Tire Pressure",
+                              "152. Tire Pressure Monitoring System",
+                              "153. Wheels",
+                              "154. Wheel Covers and Center Caps",
+                              "155. Rack-and-Pinion, Linkage and Boots",
+                              "156. Control Arms, Bushings and Ball Joints",
+                              "157. Tie-Rods and Idler Arm",
+                              "158. Sway Bars, Links and Bushings",
+                              "159. Springs",
+                              "160. Struts and Shocks",
+                              "161. Wheel Alignment (check if necessary)",
+                              "162. Power Steering Pump",
+                              "163. Calipers and Wheel Cylinders",
+                              "164. Brake Pads and Shoes",
+                              "165. Rotors and Drums",
+                              "166. Brake Lines, Hoses and Fittings",
+                              "167. Parking Brake",
+                              "168. Master Cylinder and Booster"
+                        ]
+                  },
+                  {
+                        "title": "10. Convenience (169-172)",
+                        "items": [
+                              "169. Owner's Guide",
+                              "170. Keys and Remote Controls",
+                              "171. Universal Transmitter (Garage Door Opener)",
+                              "172. Full Fuel Level"
+                        ]
+                  },
+                  {
+                        "title": "11. Plus - Measurements & Records (added by Redemption)",
+                        "items": [
+                              "Plus. DTC Codes From All Modules Written on Codes Line Below",
+                              "Plus. Tire DOT Age Checked - All Five Tires (DOT Codes Recorded in Tires & Brakes Table)",
+                              "Plus. Photos Taken of Any NOW Items",
+                              "Plus. Free VIN Checks Run (NICB VINCheck + Recalls)"
+                        ]
+                  }
+            ],
+            "hasBattery": true,
+            "hasTiresBrakes": true,
+            "hasCodes": true,
+            "hasRecs": true,
+            "extras": [
+                  [
+                        "x_esn",
+                        "SiriusXM Satellite Radio ESN"
+                  ],
+                  [
+                        "x_coolfrz",
+                        "Coolant Freeze Protection (deg F)"
+                  ],
+                  [
+                        "x_bfmoist",
+                        "Brake Fluid Moisture (%)"
+                  ]
+            ],
+            "statusOptions": [
+                  "OK",
+                  "SOON",
+                  "NOW",
+                  "NA",
+                  "REPAIRED",
+                  "REPLACED"
+            ],
+            "certBlock": "172",
+            "certStatement": "Certification: I certify that all mechanical items on this form have been inspected and marked as shown. Any item that did not pass has been repaired or replaced as marked in the Repaired / Replaced columns, or disclosed to the customer in the Recommendations above.",
+            "techNotes": true
       },
-      ppi: {
-        id: 'ppi', tab: 'Pre-Purchase', title: 'PRE-PURCHASE INSPECTION',
-        fields: [['cust_name','Buyer Name'],['cust_phone','Buyer Phone'],['date_time','Date / Time'],['vehicle','Year / Make / Model'],['mileage','Mileage'],['asking_price','Asking Price ($)'],['vin','VIN'],['seller','Seller / Lot']],
-        sections: [
-          { title: '1. Title, Flood, Frame & Body', items: ['VIN & Title Match','Flood Check (Odor/Silt/Rust)','Frame & Subframe Rust','Paintwork / Repaint Check','Glass, Mirrors & Wipers','Airbag / SRS Self-Test','Exterior Lights','HVAC Heat & A/C'] },
-          { title: '2. Engine Bay & OBD-II Scan', items: ['OBD-II Scan & Readiness','Engine Oil (Milky/Sludge)','Coolant (Oil Mix/Rust)','Trans Fluid Color & Level','Belts, Hoses & Water Pump','Battery & Alternator','Engine / Trans Leaks'] },
-          { title: '3. Road Test', items: ['Cold Start & Smoke Check','Acceleration & Knock/Tick','Trans Shift Quality','4WD / Differential Noise','Steering Pull & Vibration','Braking & ABS','Suspension & Wheel Bearings'] }
-        ],
-        hasBattery: false, hasTiresBrakes: true
+      "ppi": {
+            "id": "ppi",
+            "tab": "Pre-Purchase",
+            "title": "PRE-PURCHASE INSPECTION",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Buyer Name"
+                  ],
+                  [
+                        "cust_phone",
+                        "Buyer Phone"
+                  ],
+                  [
+                        "date_time",
+                        "Date / Time"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "mileage",
+                        "Mileage"
+                  ],
+                  [
+                        "asking_price",
+                        "Asking Price ($)"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "plate",
+                        "Plate"
+                  ],
+                  [
+                        "seller",
+                        "Seller / Lot"
+                  ],
+                  [
+                        "tech",
+                        "Technician (print name)"
+                  ],
+                  [
+                        "insp_location",
+                        "Inspection Location"
+                  ],
+                  [
+                        "history_report",
+                        "History Report (CARFAX / AutoCheck / NICB / None)"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. Title, Flood, Frame & Body",
+                        "items": [
+                              "VIN & Title Match",
+                              "Flood Check (Odor/Silt/Rust)",
+                              "Frame & Subframe Rust",
+                              "Paintwork / Repaint Check",
+                              "Glass, Mirrors & Wipers",
+                              "Airbag / SRS Self-Test",
+                              "Exterior Lights",
+                              "HVAC Heat & A/C",
+                              "Panel Gaps & Paint Match (repaint / body filler)",
+                              "Underbody Rust & Prior Repair Signs",
+                              "Tire Age (DOT Date) & Matching Set"
+                        ]
+                  },
+                  {
+                        "title": "2. Engine Bay & OBD-II Scan",
+                        "items": [
+                              "OBD-II Scan & Readiness",
+                              "Engine Oil (Milky/Sludge)",
+                              "Coolant (Oil Mix/Rust)",
+                              "Trans Fluid Color & Level",
+                              "Belts, Hoses & Water Pump",
+                              "Battery & Alternator",
+                              "Engine / Trans Leaks",
+                              "All-System Scan (ABS / SRS / Transmission / Hybrid)",
+                              "Pending Codes & Readiness Monitors Complete",
+                              "Key-On Bulb Check - Every Warning Lamp Lights",
+                              "Coolant Freeze Protection Tested (deg F)",
+                              "Brake Fluid Moisture Tested"
+                        ]
+                  },
+                  {
+                        "title": "3. Road Test",
+                        "items": [
+                              "Cold Start & Smoke Check",
+                              "Acceleration & Knock/Tick",
+                              "Trans Shift Quality",
+                              "4WD / Differential Noise",
+                              "Steering Pull & Vibration",
+                              "Braking & ABS",
+                              "Suspension & Wheel Bearings",
+                              "Highway Speed Test (vibration / wind noise)",
+                              "A/C Vent Temperature (deg F)",
+                              "Cruise Control & Accessories Under Load"
+                        ]
+                  },
+                  {
+                        "title": "4. Interior & Electronics",
+                        "items": [
+                              "All Windows, Locks, Seats & Adjusters",
+                              "Infotainment, Backup Camera & USB Ports",
+                              "Sunroof / Convertible Top Operation",
+                              "Heated / Cooled Seats",
+                              "Key Fobs Present (count)"
+                        ]
+                  },
+                  {
+                        "title": "5. Hybrid / EV (if equipped)",
+                        "items": [
+                              "Hybrid Battery State of Health (scan)",
+                              "Battery Block Voltage Spread Noted",
+                              "Inverter Coolant Level & Pump Operation",
+                              "Battery Cooling Fan & Filter",
+                              "Charge Port & Charging Cable (EV / PHEV)"
+                        ]
+                  }
+            ],
+            "hasBattery": true,
+            "hasTiresBrakes": true,
+            "hasCodes": true,
+            "hasRecs": true,
+            "extras": [
+                  [
+                        "x_coolfrz",
+                        "Coolant Freeze Protection (deg F)"
+                  ],
+                  [
+                        "x_bfmoist",
+                        "Brake Fluid Moisture (%)"
+                  ],
+                  [
+                        "x_acvent",
+                        "A/C Vent Temperature (deg F)"
+                  ],
+                  [
+                        "x_keyfobs",
+                        "Key Fobs Present (count)"
+                  ],
+                  [
+                        "x_soh",
+                        "Hybrid Battery State of Health (%)"
+                  ],
+                  [
+                        "x_blockspread",
+                        "Battery Block Voltage Spread"
+                  ]
+            ],
+            "verdictOptions": [
+                  "Buy",
+                  "Buy Only After Repairs",
+                  "Walk Away"
+            ],
+            "verdictInputs": [
+                  [
+                        "est_now",
+                        "Estimated Repairs Needed Right Away ($)"
+                  ],
+                  [
+                        "est_12mo",
+                        "Expected 12-Month Maintenance ($)"
+                  ]
+            ]
       },
-      junk: {
-        id: 'junk', tab: 'Junk Car Buying', title: 'JUNK CAR APPRAISAL',
-        fields: [['cust_name','Seller Name'],['cust_phone','Seller Phone'],['date_time','Date / Time'],['pickup_addr','Pickup Address'],['vehicle','Year / Make / Model'],['mileage','Mileage'],['vin','VIN'],['tech','Appraiser / Driver']],
-        sections: [
-          { title: '1. Title & Pickup Check', items: ['Clean Title Present','Lien-Free & Gov ID Verified','Keys Present','Runs & Drives','Rolls & Steers Freely','Clear Tow / Winch Access'] },
-          { title: '2. Salvage Value Inventory (OK=Present, NOW=Missing)', items: ['Engine Block & Heads','Transmission / Transaxle','Catalytic Converter(s) OEM','Wheels & Tires (All 4)','Battery, Alternator & Starter','Radiator & A/C Condenser','Body Panels & Glass','Interior Seats & Airbags'] }
-        ],
-        hasBattery: false, hasTiresBrakes: false
+      "junk": {
+            "id": "junk",
+            "tab": "Junk Car Buying",
+            "title": "JUNK CAR APPRAISAL",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Seller Name"
+                  ],
+                  [
+                        "cust_phone",
+                        "Seller Phone"
+                  ],
+                  [
+                        "date_time",
+                        "Date / Time"
+                  ],
+                  [
+                        "pickup_addr",
+                        "Pickup Address"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "mileage",
+                        "Mileage"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "plate",
+                        "Plate"
+                  ],
+                  [
+                        "tech",
+                        "Appraiser / Driver"
+                  ],
+                  [
+                        "title_type",
+                        "Title Type (Clean/Salvage/Rebuilt)"
+                  ],
+                  [
+                        "id4",
+                        "Photo ID (last 4)"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. Title & Pickup Check",
+                        "items": [
+                              "Clean Title Present",
+                              "Lien-Free & Gov ID Verified",
+                              "Keys Present",
+                              "Runs & Drives",
+                              "Rolls & Steers Freely",
+                              "Clear Tow / Winch Access",
+                              "VIN Plate & Door Sticker Match Paperwork",
+                              "Odometer Statement / Exempt Noted",
+                              "NICB VINCheck Run - No Theft / Total-Loss Surprise"
+                        ]
+                  },
+                  {
+                        "title": "2. Salvage Value Inventory (OK = Present, NOW = Missing)",
+                        "items": [
+                              "Engine Block & Heads",
+                              "Transmission / Transaxle",
+                              "Catalytic Converter(s) OEM",
+                              "Wheels & Tires (All 4)",
+                              "Battery, Alternator & Starter",
+                              "Radiator & A/C Condenser",
+                              "Body Panels & Glass",
+                              "Interior Seats & Airbags",
+                              "Aluminum Wheels (count)",
+                              "Resalable Tires (count)",
+                              "Complete Exhaust / DPF (diesel)"
+                        ]
+                  }
+            ],
+            "hasBattery": false,
+            "hasTiresBrakes": false,
+            "hasCodes": false,
+            "hasRecs": false,
+            "extras": [],
+            "sigLabels": [
+                  "Appraiser Signature",
+                  "Seller Signature"
+            ],
+            "verdictOptions": [],
+            "verdictInputs": [
+                  [
+                        "veh_weight",
+                        "Vehicle Weight (lbs)"
+                  ],
+                  [
+                        "scrap_price",
+                        "Scrap Price ($ / ton)"
+                  ],
+                  [
+                        "offer_amt",
+                        "OFFER AMOUNT ($)"
+                  ],
+                  [
+                        "pay_method",
+                        "Payment (Cash / Other)"
+                  ]
+            ],
+            "verdictNote": "Seller certifies: I am the legal owner of this vehicle (or authorized agent) and have the right to sell it."
       },
-      roadside: {
-        id: 'roadside', tab: '24/7 Roadside', title: 'ROADSIDE DIAGNOSTIC',
-        fields: [['cust_name','Customer Name'],['cust_phone','Phone'],['date_time','Call / Arrival'],['location','Breakdown Location'],['vehicle','Year / Make / Model'],['symptom','Symptom'],['plate','Plate'],['tech','Technician']],
-        sections: [
-          { title: '1. Battery, Starter & Charging', items: ['Terminals & Grounds','Starter Draw & Solenoid','Relay & Main Fuses','Alternator Belt & Output'] },
-          { title: '2. Fuel, Ignition & OBD-II', items: ['OBD-II Scan & Codes','Fuel Pump & Rail Pressure','Spark / Coils / Sensors','Immobilizer / Key Fob','Coolant & Overheat Check','Oil Level & Leaks'] }
-        ],
-        hasBattery: true, hasTiresBrakes: false
+      "roadside": {
+            "id": "roadside",
+            "tab": "24/7 Roadside",
+            "title": "ROADSIDE DIAGNOSTIC",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Customer Name"
+                  ],
+                  [
+                        "cust_phone",
+                        "Phone"
+                  ],
+                  [
+                        "date_time",
+                        "Call / Arrival"
+                  ],
+                  [
+                        "location",
+                        "Breakdown Location"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "symptom",
+                        "Symptom"
+                  ],
+                  [
+                        "plate",
+                        "Plate"
+                  ],
+                  [
+                        "tech",
+                        "Technician"
+                  ],
+                  [
+                        "mileage",
+                        "Mileage"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "cust_concern",
+                        "Customer Concern (in driver's words)"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. Battery, Starter & Charging",
+                        "items": [
+                              "Terminals & Grounds",
+                              "Starter Draw & Solenoid",
+                              "Relay & Main Fuses",
+                              "Alternator Belt & Output",
+                              "Jump Start Attempted - Result Noted"
+                        ]
+                  },
+                  {
+                        "title": "2. Fuel, Ignition & OBD-II",
+                        "items": [
+                              "OBD-II Scan & Codes",
+                              "Fuel Pump & Rail Pressure",
+                              "Spark / Coils / Sensors",
+                              "Immobilizer / Key Fob",
+                              "Coolant & Overheat Check",
+                              "Oil Level & Leaks"
+                        ]
+                  },
+                  {
+                        "title": "3. Scene Safety & Disposition",
+                        "items": [
+                              "Scene Made Safe (lights / cones / position)",
+                              "Flat Tire - Spare Fitted or Tire Condition Noted",
+                              "Vehicle Left Safe to Drive (tech judgment)"
+                        ]
+                  }
+            ],
+            "hasBattery": true,
+            "hasTiresBrakes": false,
+            "hasCodes": true,
+            "hasRecs": false,
+            "extras": [
+                  [
+                        "x_fuelpsi",
+                        "Fuel Rail Pressure (psi)"
+                  ],
+                  [
+                        "x_startera",
+                        "Starter Draw (amps)"
+                  ],
+                  [
+                        "x_coolfrz",
+                        "Coolant Freeze Protection (deg F)"
+                  ]
+            ],
+            "verdictOptions": [
+                  "Repaired On Site",
+                  "Temporary Fix - Follow-Up Needed",
+                  "Tow Recommended"
+            ],
+            "verdictInputs": [
+                  [
+                        "cust_decision",
+                        "Customer Decision"
+                  ]
+            ]
       },
-      fleet: {
-        id: 'fleet', tab: 'Fleet / DOT', title: 'FLEET / COMMERCIAL MPI',
-        fields: [['cust_name','Fleet Account'],['unit_no','Unit / Truck #'],['date_time','Date / Time'],['vehicle','Year / Make / Model'],['mileage','Odometer / Hrs'],['vin','VIN'],['plate','DOT / Plate #'],['tech','Technician']],
-        sections: [
-          { title: '1. Cab, Safety & DOT Lighting', items: ['Headlights, Marker & Brake Lamps','Reflectors & Mud Flaps','Glass, Mirrors, Wipers & Horn','Fire Extinguisher & Triangles','Seat Belts & Parking Brake','Defroster & Back-Up Alarm'] },
-          { title: '2. Powertrain & Air/Hydraulic', items: ['All Fluid Levels','Fuel Lines, Tanks & DEF','Belts, Hoses & Turbo Pipes','12V/24V Batteries & Alternator','Air Compressor & Leaks','OBD-II / J1939 Fault Scan'] },
-          { title: '3. Frame, Suspension & Hitch', items: ['Steering Box & Kingpins','Springs, Air Bags & Shocks','Driveshafts & Differential','Exhaust & DPF/SCR','Hitch, 5th Wheel & 7-Way Plug'] }
-        ],
-        hasBattery: false, hasTiresBrakes: true
+      "fleet": {
+            "id": "fleet",
+            "tab": "Fleet / DOT",
+            "title": "FLEET / COMMERCIAL MPI",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Fleet Account"
+                  ],
+                  [
+                        "cust_phone",
+                        "Contact Phone"
+                  ],
+                  [
+                        "unit_no",
+                        "Unit / Truck #"
+                  ],
+                  [
+                        "date_time",
+                        "Date / Time"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "mileage",
+                        "Odometer / Hrs"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "plate",
+                        "DOT / Plate #"
+                  ],
+                  [
+                        "tech",
+                        "Technician"
+                  ],
+                  [
+                        "driver",
+                        "Driver Name"
+                  ],
+                  [
+                        "insp_type",
+                        "Inspection Type (Pre-Trip / Post-Trip / Annual / Periodic)"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. Cab, Safety & DOT Lighting",
+                        "items": [
+                              "Headlights, Marker & Brake Lamps",
+                              "Reflectors & Mud Flaps",
+                              "Glass, Mirrors, Wipers & Horn",
+                              "Fire Extinguisher & Triangles",
+                              "Seat Belts & Parking Brake",
+                              "Defroster & Back-Up Alarm",
+                              "Reverse Lights & License Lamp",
+                              "All 11 DVIR Items (49 CFR 396.11) Covered on This Form"
+                        ]
+                  },
+                  {
+                        "title": "2. Powertrain & Air / Hydraulic",
+                        "items": [
+                              "All Fluid Levels",
+                              "Fuel Lines, Tanks & DEF",
+                              "Belts, Hoses & Turbo Pipes",
+                              "12V/24V Batteries & Alternator",
+                              "Air Compressor & Leaks",
+                              "OBD-II / J1939 Fault Scan",
+                              "Air Governor Cut-Out (psi)",
+                              "Low-Air Warning Device Works",
+                              "Air Dryer Purge Cycle Heard",
+                              "Coolant Freeze Protection Tested (deg F)",
+                              "Brake Fluid Moisture Tested"
+                        ]
+                  },
+                  {
+                        "title": "3. Frame, Suspension & Hitch",
+                        "items": [
+                              "Steering Box & Kingpins",
+                              "Springs, Air Bags & Shocks",
+                              "Driveshafts & Differential",
+                              "Exhaust & DPF/SCR",
+                              "Hitch, 5th Wheel & 7-Way Plug",
+                              "Wheels, Rims & Lug Nuts - All Positions",
+                              "Slack Adjusters & Brake Adjustment",
+                              "Landing Gear / Trailer Items (if attached)"
+                        ]
+                  },
+                  {
+                        "title": "4. Defect & Repair Certification (DVIR Chain)",
+                        "items": [
+                              "Defects Found Listed in Notes (or check: No Defects Found)",
+                              "Repairs Certified Complete - See Repair Certification Block Below",
+                              "Next Driver Reviewed Report Before Driving"
+                        ]
+                  }
+            ],
+            "hasBattery": true,
+            "hasTiresBrakes": true,
+            "hasCodes": true,
+            "hasRecs": true,
+            "extras": [
+                  [
+                        "x_govpsi",
+                        "Air Governor Cut-Out (psi)"
+                  ],
+                  [
+                        "x_coolfrz",
+                        "Coolant Freeze Protection (deg F)"
+                  ],
+                  [
+                        "x_bfmoist",
+                        "Brake Fluid Moisture (%)"
+                  ]
+            ],
+            "tirePositions": [
+                  "Steer Axle - Left",
+                  "Steer Axle - Right",
+                  "Drive Axle - Left Outer",
+                  "Drive Axle - Left Inner",
+                  "Drive Axle - Right Outer",
+                  "Drive Axle - Right Inner",
+                  "Rear / Tag Axle - Left",
+                  "Rear / Tag Axle - Right",
+                  "Spare"
+            ],
+            "certBlock": "fleet",
+            "certStatement": "I certify that the defects listed on this report have been corrected and the vehicle is in safe operating condition (49 CFR 396.11 / 396.13)."
+      },
+      "pretrip": {
+            "id": "pretrip",
+            "tab": "Pre-Trip",
+            "title": "PRE-TRIP INSPECTION",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Customer Name"
+                  ],
+                  [
+                        "cust_phone",
+                        "Phone"
+                  ],
+                  [
+                        "date_time",
+                        "Date / Time"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "mileage",
+                        "Mileage"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "plate",
+                        "Plate"
+                  ],
+                  [
+                        "dest",
+                        "Destination / Trip Length"
+                  ],
+                  [
+                        "tech",
+                        "Technician"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. Tires, Wheels & Spare",
+                        "items": [
+                              "Tread Depth - All Tires",
+                              "Tire Pressure Set to Spec",
+                              "Lug Nuts Tight / None Missing",
+                              "No Cuts, Bulges or Uneven Wear",
+                              "Spare Tire Present & Inflated",
+                              "Jack & Lug Wrench Present",
+                              "Tire Age (DOT Date) Checked"
+                        ]
+                  },
+                  {
+                        "title": "2. Fluids & Under Hood",
+                        "items": [
+                              "Engine Oil Level & Condition",
+                              "Coolant Level",
+                              "Brake Fluid Level",
+                              "Transmission Fluid Level",
+                              "Power Steering Fluid",
+                              "Windshield Washer Fluid",
+                              "Belts & Hoses Condition",
+                              "Battery Terminals Clean & Tight",
+                              "No Visible Leaks Under Vehicle",
+                              "Coolant Freeze Protection Tested (deg F)",
+                              "Brake Fluid Moisture Tested"
+                        ]
+                  },
+                  {
+                        "title": "3. Lights, Wipers & Visibility",
+                        "items": [
+                              "Headlights - Low & High Beam",
+                              "Tail, Brake & Turn Signals",
+                              "Hazard Flashers",
+                              "Wiper Blades & Washer Spray",
+                              "Windshield Clean, No Cracks in View",
+                              "Mirrors Adjusted & Clean",
+                              "Horn Works",
+                              "Reverse Lights",
+                              "TPMS Light Off & Pressures Set"
+                        ]
+                  },
+                  {
+                        "title": "4. Brakes, Steering & Road Feel",
+                        "items": [
+                              "Brake Pedal Firm, No Fade",
+                              "No Pull or Noise When Braking",
+                              "Parking Brake Holds",
+                              "Steering Free Play & Response",
+                              "No Warning Lights on Dash",
+                              "Fuel Level Adequate for Trip"
+                        ]
+                  },
+                  {
+                        "title": "5. Emergency & Trip Kit",
+                        "items": [
+                              "Jumper Cables / Jump Pack",
+                              "Flashlight & Phone Charger",
+                              "First Aid Kit",
+                              "Water, Blanket & Basic Tools",
+                              "Registration & Insurance Card Present",
+                              "Roadside Assistance Info On Hand"
+                        ]
+                  },
+                  {
+                        "title": "6. Road Test & Trip-Ready Verdict",
+                        "items": [
+                              "Short Road Test Completed",
+                              "Heat & A/C Ready for Trip Weather",
+                              "Fuel Full or EV Charge Sufficient for Route"
+                        ]
+                  }
+            ],
+            "hasBattery": true,
+            "hasTiresBrakes": true,
+            "hasCodes": false,
+            "hasRecs": false,
+            "extras": [
+                  [
+                        "x_coolfrz",
+                        "Coolant Freeze Protection (deg F)"
+                  ],
+                  [
+                        "x_bfmoist",
+                        "Brake Fluid Moisture (%)"
+                  ]
+            ],
+            "verdictOptions": [
+                  "Ready",
+                  "Ready After Items Marked NOW Are Fixed",
+                  "Not Ready"
+            ],
+            "verdictInputs": []
+      },
+      "hybrid": {
+            "id": "hybrid",
+            "tab": "Hybrid & EV",
+            "title": "HYBRID / EV INSPECTION",
+            "fields": [
+                  [
+                        "cust_name",
+                        "Customer Name"
+                  ],
+                  [
+                        "cust_phone",
+                        "Phone"
+                  ],
+                  [
+                        "date_time",
+                        "Date / Time"
+                  ],
+                  [
+                        "vehicle",
+                        "Year / Make / Model"
+                  ],
+                  [
+                        "mileage",
+                        "Mileage"
+                  ],
+                  [
+                        "vin",
+                        "VIN"
+                  ],
+                  [
+                        "plate",
+                        "Plate"
+                  ],
+                  [
+                        "tech",
+                        "Technician"
+                  ],
+                  [
+                        "cust_concern",
+                        "Customer Concern / Reason for Visit"
+                  ],
+                  [
+                        "ro_no",
+                        "R.O. / Job #"
+                  ],
+                  [
+                        "color",
+                        "Vehicle Color"
+                  ],
+                  [
+                        "cust_email",
+                        "Customer Email"
+                  ]
+            ],
+            "sections": [
+                  {
+                        "title": "1. High-Voltage Battery & Safety (visual / scan only - no HV disassembly)",
+                        "items": [
+                              "Hybrid Battery State of Health (scan)",
+                              "Battery Block Voltage Spread",
+                              "BMS Codes & Subcodes Recorded on Codes Line",
+                              "Orange HV Cables & Connectors - No Damage Seen",
+                              "Service Plug / Disconnect Fully Seated",
+                              "HV Battery Case - No Damage, Corrosion or Water Signs",
+                              "Battery Cooling Fan Runs & Filter Clean",
+                              "Charge Port & Cable Condition (EV / PHEV)"
+                        ]
+                  },
+                  {
+                        "title": "2. Cooling & Power Electronics",
+                        "items": [
+                              "Inverter Coolant Level & Condition",
+                              "Inverter Coolant Pump Operation Heard",
+                              "Engine Coolant Level & Condition",
+                              "Engine Coolant Freeze Protection Tested (deg F)",
+                              "DC-DC Converter Output (V)",
+                              "12V Auxiliary Battery (see Battery Test)"
+                        ]
+                  },
+                  {
+                        "title": "3. Drive, Regen & Brakes",
+                        "items": [
+                              "Electric Motor / Transaxle Noise Normal",
+                              "Regenerative Braking Feel Normal",
+                              "Friction Brakes - Pads & Rotor Rust (hybrids sit more)",
+                              "Brake Fluid Moisture Tested",
+                              "READY Light On, No Hybrid Warnings"
+                        ]
+                  }
+            ],
+            "hasBattery": true,
+            "hasTiresBrakes": true,
+            "hasCodes": true,
+            "hasRecs": true,
+            "extras": [
+                  [
+                        "x_soh",
+                        "Hybrid Battery State of Health (%)"
+                  ],
+                  [
+                        "x_blockspread",
+                        "Battery Block Voltage Spread"
+                  ],
+                  [
+                        "x_coolfrz",
+                        "Engine Coolant Freeze Protection (deg F)"
+                  ],
+                  [
+                        "x_bfmoist",
+                        "Brake Fluid Moisture (%)"
+                  ],
+                  [
+                        "x_dcdc",
+                        "DC-DC Converter Output (V)"
+                  ]
+            ]
       }
-    };
+};
 
     var currentFormId = 'mpi';
     var inspStore = {};
@@ -5464,8 +6705,19 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
     } catch (e) {}
     function saveInsp() { try { localStorage.setItem('redemption_inspections_v1', JSON.stringify(inspStore)); } catch (e) {} }
     function getInspState(fid) {
-      if (!inspStore[fid]) inspStore[fid] = { inputs: {}, checks: {}, tires: {}, battery: {}, notes: '', sigTech: '', sigCust: '' };
-      return inspStore[fid];
+      if (!inspStore[fid]) inspStore[fid] = {};
+      var st = inspStore[fid];
+      st.inputs = st.inputs || {}; st.checks = st.checks || {}; st.tires = st.tires || {};
+      st.battery = st.battery || {}; st.codes = st.codes || {}; st.recs = st.recs || {};
+      st.sigDates = st.sigDates || {};
+      if (st.notes === undefined) st.notes = '';
+      if (st.techNotes === undefined) st.techNotes = '';
+      if (st.sigTech === undefined) st.sigTech = '';
+      if (st.sigCust === undefined) st.sigCust = '';
+      if (st.sigMgr === undefined) st.sigMgr = '';
+      if (st.sigCert === undefined) st.sigCert = '';
+      if (st.verdict === undefined) st.verdict = '';
+      return st;
     }
 
     function renderTabs() {
@@ -5479,19 +6731,28 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
 
     function updateSummary() {
       var form = FORMS[currentFormId], st = getInspState(currentFormId);
-      var total = 0, ok = 0, soon = 0, now = 0, na = 0;
+      var total = 0, ok = 0, soon = 0, now = 0, na = 0, rep = 0, repl = 0;
       for (var si = 0; si < form.sections.length; si++) {
         for (var ii = 0; ii < form.sections[si].items.length; ii++) {
           total++;
           var v = st.checks[si + '_' + ii];
-          if (v === 'OK') ok++; else if (v === 'SOON') soon++; else if (v === 'NOW') now++; else if (v === 'NA') na++;
+          if (v === 'OK') ok++; else if (v === 'SOON') soon++; else if (v === 'NOW') now++;
+          else if (v === 'NA') na++; else if (v === 'REPAIRED') rep++; else if (v === 'REPLACED') repl++;
         }
       }
       document.getElementById('formBadge').textContent = form.title;
-      document.getElementById('progressText').textContent = (ok + soon + now + na) + ' / ' + total + ' Checked';
+      document.getElementById('progressText').textContent = (ok + soon + now + na + rep + repl) + ' / ' + total + ' Checked';
       document.getElementById('cntOk').textContent = 'OK: ' + ok;
       document.getElementById('cntSoon').textContent = 'SOON: ' + soon;
       document.getElementById('cntNow').textContent = 'NOW: ' + now;
+      var hasDisp = (form.statusOptions || []).indexOf('REPAIRED') > -1;
+      var pr = document.getElementById('cntRepaired'), pl = document.getElementById('cntReplaced');
+      if (pr && pl) {
+        pr.style.display = hasDisp ? '' : 'none';
+        pl.style.display = hasDisp ? '' : 'none';
+        pr.textContent = 'REPAIRED: ' + rep;
+        pl.textContent = 'REPLACED: ' + repl;
+      }
     }
 
     function initSigPad(canvasId, stateKey) {
@@ -5524,23 +6785,29 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
       canvas.addEventListener('touchend', end);
     }
 
+    function escA(s) { return (s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
+    function escT(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    var BAT_FIELDS = [['rated_cca','Rated CCA'],['meas_cca','Measured CCA'],['static_v','Resting Voltage (V)'],['alt_v','Alternator Output (V)'],['term','Terminal Condition'],['hold','Hold-Down Secure'],['cables','Cables / Corrosion'],['result','Result (Pass / Retest / Replace)'],['age','Battery Age / Date Code']];
+    var TIRE_FIELDS = [['tread','Tread /32"'],['psi','PSI'],['mm','Pad (mm)'],['rotor','Rotor/Drum (mm)'],['dot','DOT Code']];
+    var DEFAULT_TIRE_POS = ['Left Front (LF)','Right Front (RF)','Left Rear (LR)','Right Rear (RR)','Spare'];
+
     function renderForm() {
       var form = FORMS[currentFormId], st = getInspState(currentFormId), html = '';
       html += '<section class="card"><div class="card-body"><div class="grid-4">';
       for (var fi = 0; fi < form.fields.length; fi++) {
         var fk = form.fields[fi][0], fl = form.fields[fi][1];
-        var fv = (st.inputs[fk] || '').replace(/"/g, '&quot;');
-        html += '<div><label class="lbl">' + fl + '</label><input data-field="' + fk + '" type="text" value="' + fv + '" placeholder="' + fl + '"></div>';
+        html += '<div><label class="lbl">' + fl + '</label><input data-field="' + fk + '" type="text" value="' + escA(st.inputs[fk]) + '" placeholder="' + fl + '"></div>';
       }
       html += '</div></div></section>';
 
+      var opts = form.statusOptions || ['OK','SOON','NOW','NA'];
       for (var si = 0; si < form.sections.length; si++) {
         var sec = form.sections[si];
         html += '<section class="card"><div class="card-head">' + sec.title + '</div><div>';
         for (var ii = 0; ii < sec.items.length; ii++) {
           var key = si + '_' + ii, cur = st.checks[key] || '';
           html += '<div class="chk-item"><span style="font-size:13.5px; font-weight:600;">' + sec.items[ii] + '</span><div class="btn-row">';
-          ['OK','SOON','NOW','NA'].forEach(function(opt) {
+          opts.forEach(function(opt) {
             var cls = cur === opt ? 'active-' + opt.toLowerCase() : '';
             html += '<button type="button" data-chk="' + key + '" data-val="' + opt + '" class="status-btn ' + cls + '">' + (opt === 'NA' ? 'N/A' : opt) + '</button>';
           });
@@ -5549,37 +6816,95 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
         html += '</div></section>';
       }
 
+      if (form.extras && form.extras.length) {
+        html += '<section class="card"><div class="card-head">Measurements &amp; Write-Ins</div><div class="card-body"><div class="grid-4">' +
+          form.extras.map(function(x) {
+            return '<div><label class="lbl">' + x[1] + '</label><input data-field="' + x[0] + '" type="text" value="' + escA(st.inputs[x[0]]) + '"></div>';
+          }).join('') + '</div></div></section>';
+      }
+
+      if (form.hasCodes) {
+        html += '<section class="card"><div class="card-head">Diagnostic Codes</div><div class="card-body"><div class="grid-2">' +
+          '<div><label class="lbl">DTC Codes Found (all systems scanned)</label><input data-code="dtc" type="text" value="' + escA(st.codes.dtc) + '"></div>' +
+          '<div><label class="lbl">Freeze-Frame / Code Notes</label><input data-code="freeze" type="text" value="' + escA(st.codes.freeze) + '"></div>' +
+          '</div></div></section>';
+      }
+
       if (form.hasBattery) {
-        html += '<section class="card"><div class="card-head">Battery &amp; Charging Test</div><div class="card-body"><div class="grid-4">' +
-          [['rated_cca','Rated CCA'],['meas_cca','Measured CCA'],['static_v','Static/Load V'],['alt_v','Alternator V']].map(function(b) {
-            return '<div><label class="lbl">' + b[1] + '</label><input data-bat="' + b[0] + '" type="text" value="' + (st.battery[b[0]] || '').replace(/"/g, '&quot;') + '"></div>';
+        html += '<section class="card"><div class="card-head">Battery Test</div><div class="card-body"><div class="grid-4">' +
+          BAT_FIELDS.map(function(b) {
+            return '<div><label class="lbl">' + b[1] + '</label><input data-bat="' + b[0] + '" type="text" value="' + escA(st.battery[b[0]]) + '"></div>';
           }).join('') + '</div></div></section>';
       }
 
       if (form.hasTiresBrakes) {
-        html += '<section class="card"><div class="card-head">Tires (/32&quot;) &amp; Brakes (mm)</div><div class="card-body"><div class="grid-2">' +
-          ['Left Front (LF)','Right Front (RF)','Left Rear (LR)','Right Rear (RR)'].map(function(pos, idx) {
+        var positions = form.tirePositions || DEFAULT_TIRE_POS;
+        html += '<section class="card"><div class="card-head">Tires &amp; Brakes Measurements</div><div class="card-body"><div class="grid-2">' +
+          positions.map(function(pos, idx) {
             return '<div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px; background:#f8fafc;">' +
               '<div style="font-size:12px; font-weight:800; color:#0f2439; margin-bottom:6px;">' + pos + '</div>' +
               '<div class="grid-3">' +
-              '<div><label class="lbl">Tread /32"</label><input data-tire="' + idx + '_tread" type="text" value="' + (st.tires[idx+'_tread'] || '').replace(/"/g, '&quot;') + '" placeholder="8"></div>' +
-              '<div><label class="lbl">PSI</label><input data-tire="' + idx + '_psi" type="text" value="' + (st.tires[idx+'_psi'] || '').replace(/"/g, '&quot;') + '" placeholder="35"></div>' +
-              '<div><label class="lbl">Pad (mm)</label><input data-tire="' + idx + '_mm" type="text" value="' + (st.tires[idx+'_mm'] || '').replace(/"/g, '&quot;') + '" placeholder="9"></div>' +
+              TIRE_FIELDS.map(function(tf) {
+                return '<div><label class="lbl">' + tf[1] + '</label><input data-tire="' + idx + '_' + tf[0] + '" type="text" value="' + escA(st.tires[idx + '_' + tf[0]]) + '"></div>';
+              }).join('') +
               '</div></div>';
           }).join('') + '</div></div></section>';
       }
 
+      if (form.hasRecs) {
+        html += '<section class="card"><div class="card-head">Recommendations Summary (in priority order)</div><div class="card-body">' +
+          [['now','1. NOW - safety / needed now'],['soon','2. SOON - plan next visit'],['watch','3. WATCH - monitor']].map(function(r) {
+            return '<label class="lbl">' + r[1] + '</label><textarea data-rec="' + r[0] + '" rows="2" style="margin-bottom:10px;">' + escT(st.recs[r[0]]) + '</textarea>';
+          }).join('') +
+          '</div></section>';
+      }
+
+      if ((form.verdictOptions && form.verdictOptions.length) || (form.verdictInputs && form.verdictInputs.length) || form.verdictNote) {
+        html += '<section class="card"><div class="card-head">Verdict / Outcome</div><div class="card-body">';
+        if (form.verdictOptions && form.verdictOptions.length) {
+          html += '<div class="btn-row" style="margin-bottom:10px;">' + form.verdictOptions.map(function(vo) {
+            return '<button type="button" data-verdict="' + escA(vo) + '" class="status-btn ' + (st.verdict === vo ? 'active-verdict' : '') + '" style="min-width:0; padding:8px 12px;">' + vo + '</button>';
+          }).join('') + '</div>';
+        }
+        if (form.verdictInputs && form.verdictInputs.length) {
+          html += '<div class="grid-2">' + form.verdictInputs.map(function(vi) {
+            return '<div><label class="lbl">' + vi[1] + '</label><input data-field="' + vi[0] + '" type="text" value="' + escA(st.inputs[vi[0]]) + '"></div>';
+          }).join('') + '</div>';
+        }
+        if (form.verdictNote) html += '<p style="font-size:13px; margin:10px 0 0;">' + form.verdictNote + '</p>';
+        html += '</div></section>';
+      }
+
+      if (form.certBlock) {
+        html += '<section class="card"><div class="card-head">' + (form.certBlock === 'fleet' ? 'Repair Certification (DVIR)' : 'Certification') + '</div><div class="card-body">' +
+          '<p style="font-size:13px; font-style:italic; margin-top:0;">' + form.certStatement + '</p>';
+        if (form.certBlock === 'fleet') {
+          html += '<div class="grid-2">' +
+            '<div><label class="lbl">Certified By (print name)</label><input data-field="cert_name" type="text" value="' + escA(st.inputs.cert_name) + '"></div>' +
+            '<div><label class="lbl">Next Driver Review - Reviewed By (driver print name)</label><input data-field="next_driver" type="text" value="' + escA(st.inputs.next_driver) + '"></div>' +
+            '</div>';
+        }
+        html += '</div></section>';
+      }
+
+      var sigLabels = form.sigLabels || ['Technician Signature', 'Customer Signature'];
+      var pads = [['sigTech', sigLabels[0]], ['sigCust', sigLabels[1]]];
+      if (form.certBlock === '172') pads.push(['sigMgr', 'Service Manager / Owner Signature']);
+      if (form.certBlock === 'fleet') pads.push(['sigCert', 'Certified By Signature']);
       html += '<section class="card"><div class="card-head">Technician Notes &amp; Digital Signatures</div><div class="card-body">' +
-        '<label class="lbl">Findings / Notes</label><textarea id="notesInput" rows="3" placeholder="Enter notes, recommendations, or codes..." style="margin-bottom:12px;">' + (st.notes || '') + '</textarea>' +
+        '<label class="lbl">Findings / Notes</label><textarea id="notesInput" rows="4" placeholder="Enter notes, recommendations, or codes..." style="margin-bottom:12px;">' + escT(st.notes) + '</textarea>' +
+        (form.techNotes ? '<label class="lbl">Technician\'s Notes (note Section / Item for each entry)</label><textarea id="techNotesInput" rows="5" placeholder="e.g. Section 4 / Item 43 - ..." style="margin-bottom:12px;">' + escT(st.techNotes) + '</textarea>' : '') +
         '<div class="grid-2">' +
-        '<div><div style="display:flex; justify-content:space-between; margin-bottom:4px;"><label class="lbl" style="margin:0;">Technician Signature</label><button type="button" data-clearsig="sigTech" class="no-print" style="border:none; background:none; color:#dc2626; font-size:11px; font-weight:700; cursor:pointer;">Clear</button></div><canvas id="sigTechCanvas" class="sig-pad"></canvas></div>' +
-        '<div><div style="display:flex; justify-content:space-between; margin-bottom:4px;"><label class="lbl" style="margin:0;">Customer Signature</label><button type="button" data-clearsig="sigCust" class="no-print" style="border:none; background:none; color:#dc2626; font-size:11px; font-weight:700; cursor:pointer;">Clear</button></div><canvas id="sigCustCanvas" class="sig-pad"></canvas></div>' +
+        pads.map(function(p) {
+          return '<div><div style="display:flex; justify-content:space-between; margin-bottom:4px;"><label class="lbl" style="margin:0;">' + p[1] + '</label><button type="button" data-clearsig="' + p[0] + '" class="no-print" style="border:none; background:none; color:#dc2626; font-size:11px; font-weight:700; cursor:pointer;">Clear</button></div>' +
+            '<canvas id="' + p[0] + 'Canvas" class="sig-pad"></canvas>' +
+            '<label class="lbl" style="margin-top:6px;">Date</label><input data-sigdate="' + p[0] + '" type="text" value="' + escA(st.sigDates[p[0]]) + '" placeholder="Date"></div>';
+        }).join('') +
         '</div></div></section>';
 
       document.getElementById('formContainer').innerHTML = html;
       updateSummary();
-      initSigPad('sigTechCanvas', 'sigTech');
-      initSigPad('sigCustCanvas', 'sigCust');
+      pads.forEach(function(p) { initSigPad(p[0] + 'Canvas', p[0]); });
     }
 
     document.getElementById('tabBar').addEventListener('click', function(e) {
@@ -5598,10 +6923,21 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
         saveInsp();
         var btns = chk.parentElement.querySelectorAll('.status-btn');
         for (var i = 0; i < btns.length; i++) {
-          btns[i].classList.remove('active-ok','active-soon','active-now','active-na');
+          btns[i].classList.remove('active-ok','active-soon','active-now','active-na','active-repaired','active-replaced');
           if (btns[i].getAttribute('data-val') === st.checks[k]) btns[i].classList.add('active-' + st.checks[k].toLowerCase());
         }
         updateSummary();
+        return;
+      }
+      var vd = e.target.closest('[data-verdict]');
+      if (vd) {
+        var vv = vd.getAttribute('data-verdict');
+        st.verdict = (st.verdict === vv) ? '' : vv;
+        saveInsp();
+        var vbtns = vd.parentElement.querySelectorAll('[data-verdict]');
+        for (var j = 0; j < vbtns.length; j++) {
+          vbtns[j].classList.toggle('active-verdict', vbtns[j].getAttribute('data-verdict') === st.verdict);
+        }
         return;
       }
       var clr = e.target.closest('[data-clearsig]');
@@ -5617,7 +6953,11 @@ gtag('event', 'affiliate_click', { store: stores[i][1], link_domain: host }); re
       if (t.dataset.field) { st.inputs[t.dataset.field] = t.value; saveInsp(); }
       else if (t.dataset.bat) { st.battery[t.dataset.bat] = t.value; saveInsp(); }
       else if (t.dataset.tire) { st.tires[t.dataset.tire] = t.value; saveInsp(); }
+      else if (t.dataset.code) { st.codes[t.dataset.code] = t.value; saveInsp(); }
+      else if (t.dataset.rec) { st.recs[t.dataset.rec] = t.value; saveInsp(); }
+      else if (t.dataset.sigdate) { st.sigDates[t.dataset.sigdate] = t.value; saveInsp(); }
       else if (t.id === 'notesInput') { st.notes = t.value; saveInsp(); }
+      else if (t.id === 'techNotesInput') { st.techNotes = t.value; saveInsp(); }
     });
     document.getElementById('btnPrint').addEventListener('click', function() { window.print(); });
     document.getElementById('btnClearAsk').addEventListener('click', function() { document.getElementById('clearBanner').classList.remove('hidden'); });
